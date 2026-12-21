@@ -1,0 +1,304 @@
+/* FokoLab design layer, 21 Dec 2026.
+   Loaded last on every page. It changes how FokoLab looks, never what it computes:
+   no element is hidden or moved out of the document, and no script hook is renamed.
+   Palette from the FokoLab marks (teal #1c6672, rust #a85c35, sand #d7a35f,
+   sage #6f8f5c, purple #725f95) and the Plant Logic deep green #0e3f33 / gold #c98e26,
+   shared with chilperic.github.io. Fonts are self-hosted (SIL OFL, assets/fonts/OFL.txt).
+   Light mode re-tokens the whole application; dark mode restyles the shell only and
+   leaves the laboratories to their own dark palette; high-contrast mode is untouched. */
+@import url("../assets/fonts/fonts.css");
+
+:root{
+  --fk-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --fk-serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --fk-sans:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fk-teal:#1c6672; --fk-teal-2:#14525c; --fk-rust:#a85c35; --fk-sand:#d7a35f; --fk-sage:#6f8f5c;
+  --fk-purple:#725f95; --fk-deep:#0e3f33; --fk-gold:#c98e26;
+  --fk-paper:#ffffff; --fk-bg:#f7f6f1; --fk-surface:#f1f0e9; --fk-ink:#14211f; --fk-muted:#55625e;
+  --fk-line:#e2e2d8; --fk-line-2:#cfd2c6; --fk-teal-soft:#e4eff0; --fk-focus:#c98e26;
+  --fk-shadow:0 1px 2px rgb(20 33 31 / .05), 0 12px 32px -14px rgb(14 63 51 / .25);
+  --fk-radius:16px; --fk-wrap:1220px;
+}
+html[data-appearance="dark"]{
+  --fk-paper:#121a19; --fk-bg:#0d1413; --fk-surface:#17211f; --fk-ink:#e7ece9; --fk-muted:#a3b0ab;
+  --fk-line:#26322f; --fk-line-2:#34423e; --fk-teal:#7cc8cc; --fk-teal-2:#9bd8db; --fk-teal-soft:#13282b;
+  --fk-shadow:0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -14px rgb(0 0 0 / .7);
+}
+
+/* ---------- light mode: re-token the application ---------- */
+html[data-appearance="light"]:root,
+html[data-appearance="light"]:root[data-theme],
+html[data-appearance="light"] body,
+html[data-appearance="light"] body[data-foko-integrated]{
+  --focus:#c98e26 !important; --lab-accent-fallback:#1c6672;
+  --ink:#14211f !important; --text:#14211f !important; --muted:#55625e !important; --faint:#7d8783 !important;
+  --surface:#ffffff !important; --panel:#ffffff !important; --surface-soft:#f7f6f1 !important; --panel2:#f7f6f1 !important;
+  --surface-tint:#e4eff0 !important; --canvas:#f7f6f1 !important; --bg:#f7f6f1 !important; --paper:#ffffff !important;
+  --line:#e2e2d8 !important; --line-strong:#cfd2c6 !important; --soft:#f1f0e9 !important;
+  --brand:#1c6672 !important; --brand-strong:#14525c !important; --brand-soft:#e4eff0 !important;
+  --accent:#1c6672 !important; --accent-strong:#14525c !important; --accent2:#a85c35 !important;
+  --signal:#a85c35 !important; --signal-strong:#8a4826 !important; --signal-soft:#f6ebe3 !important;
+  --nav:#0e3f33 !important; --nav-2:#14525c !important;
+  --foko-ink:#14211f !important; --foko-muted:#55625e !important; --foko-line:#e2e2d8 !important;
+  --foko-paper:#ffffff !important; --foko-wash:#f7f6f1 !important; --foko-action:#1c6672 !important; --foko-radius:14px !important;
+  --fl-bg:#f7f6f1 !important; --fl-card:#ffffff !important; --fl-ink:#14211f !important; --fl-muted:#55625e !important;
+  --fl-line:#dcded3 !important; --fl-accent:#1c6672 !important; --fl-soft:#eef3f1 !important; --fl-focus:#c98e26 !important;
+  --rx-ink:#14211f !important; --rx-muted:#55625e !important; --rx-line:#e2e2d8 !important; --rx-accent:#1c6672 !important;
+  --shadow:0 1px 2px rgb(20 33 31 / .05), 0 14px 36px -16px rgb(14 63 51 / .22) !important;
+  --shadow-soft:0 1px 2px rgb(20 33 31 / .05), 0 8px 22px -14px rgb(14 63 51 / .2) !important;
+  --font:var(--fk-sans) !important; --sans:var(--fk-sans) !important;
+}
+html[data-appearance="light"] body{background:var(--fk-bg) !important; color:var(--fk-ink)}
+
+/* ---------- typography (all modes except high contrast) ---------- */
+html:not([data-appearance="contrast"]) body{font-family:var(--fk-sans); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+html:not([data-appearance="contrast"]) main :is(h1,h2):not(.fk-plain){font-family:var(--fk-display) !important; font-weight:600 !important; letter-spacing:-.012em !important; font-optical-sizing:auto}
+html:not([data-appearance="contrast"]) main h1{line-height:1.08}
+html:not([data-appearance="contrast"]) :focus-visible{outline:3px solid var(--fk-focus) !important; outline-offset:3px}
+::selection{background:#d7a35f55}
+
+/* ---------- header ---------- */
+html:not([data-appearance="contrast"]) body .foko-header{
+  height:68px !important; gap:22px !important; padding:0 clamp(16px,3vw,36px) !important;
+  background:color-mix(in srgb, var(--fk-paper) 84%, transparent) !important;
+  -webkit-backdrop-filter:saturate(1.5) blur(16px); backdrop-filter:saturate(1.5) blur(16px);
+  color:var(--fk-ink) !important; border-bottom:1px solid var(--fk-line) !important; box-shadow:none !important;
+  font-family:var(--fk-sans) !important;
+}
+html:not([data-appearance="contrast"]) body .foko-header .foko-brand{color:var(--fk-ink) !important; font:600 23px/1 var(--fk-display) !important; letter-spacing:-.02em !important; gap:10px !important}
+html:not([data-appearance="contrast"]) body .foko-header .foko-brand img{width:36px !important; height:36px !important}
+html:not([data-appearance="contrast"]) body .foko-primary-nav{gap:2px !important; height:auto !important; align-items:center !important}
+html:not([data-appearance="contrast"]) body .foko-primary-nav>a{
+  height:38px; padding:0 15px !important; border-radius:999px; border:0 !important; background:transparent;
+  color:var(--fk-muted) !important; font:550 14.5px/1 var(--fk-sans) !important;
+}
+html:not([data-appearance="contrast"]) body .foko-primary-nav>a:hover{background:var(--fk-surface) !important; color:var(--fk-ink) !important}
+html:not([data-appearance="contrast"]) body .foko-primary-nav>a[aria-current]{background:var(--fk-ink) !important; color:var(--fk-paper) !important}
+html:not([data-appearance="contrast"]) body .foko-header-actions{gap:10px !important}
+html:not([data-appearance="contrast"]) body .foko-header .foko-experiments{color:var(--fk-muted) !important; font:550 13.5px var(--fk-sans) !important; text-decoration:none}
+html:not([data-appearance="contrast"]) body .foko-header .foko-experiments:hover{color:var(--fk-teal) !important}
+html:not([data-appearance="contrast"]) body .foko-header button{
+  background:var(--fk-paper) !important; color:var(--fk-ink) !important; border:1px solid var(--fk-line-2) !important;
+  border-radius:999px !important; min-height:38px !important; padding:6px 14px !important; font:550 13px var(--fk-sans) !important; box-shadow:none !important;
+}
+html:not([data-appearance="contrast"]) body .foko-header button:hover{border-color:var(--fk-teal) !important; color:var(--fk-teal) !important}
+html:not([data-appearance="contrast"]) body .foko-header .foko-search-trigger{min-width:170px; justify-content:space-between; display:inline-flex; align-items:center; background:var(--fk-surface) !important; border-color:transparent !important; color:var(--fk-muted) !important}
+html:not([data-appearance="contrast"]) body .foko-header kbd{font:600 11px var(--fk-sans) !important; color:var(--fk-muted) !important; background:var(--fk-paper); border:1px solid var(--fk-line-2); border-radius:6px; padding:2px 6px; margin-left:14px !important}
+html:not([data-appearance="contrast"]) body .foko-header .foko-profile-trigger{padding:3px 12px 3px 3px !important; display:inline-flex; align-items:center; gap:8px}
+html:not([data-appearance="contrast"]) body .foko-header .foko-profile-trigger img{width:32px !important; height:32px !important; border-radius:50% !important; object-fit:cover}
+
+/* context strip under the header */
+html:not([data-appearance="contrast"]) body .foko-context{
+  min-height:50px !important; padding:7px clamp(16px,3vw,36px) !important; gap:6px !important;
+  background:var(--fk-bg) !important; border-bottom:1px solid var(--fk-line) !important; font:550 13px var(--fk-sans) !important;
+}
+html:not([data-appearance="contrast"]) body .foko-context>a{color:var(--fk-muted) !important; padding:6px 12px !important; border-radius:999px; text-decoration:none !important; font-size:13.5px !important}
+html:not([data-appearance="contrast"]) body .foko-context>a:hover{background:var(--fk-paper); color:var(--fk-ink) !important}
+html:not([data-appearance="contrast"]) body .foko-context>a[aria-current]{background:var(--fk-teal-soft) !important; color:var(--fk-teal) !important; font-weight:650 !important; border:0 !important; box-shadow:none !important}
+html:not([data-appearance="contrast"]) body .foko-context .foko-context-label{font:650 11px var(--fk-sans) !important; letter-spacing:.08em !important; color:var(--fk-muted) !important; border-right:1px solid var(--fk-line-2) !important; padding:0 14px 0 6px !important; margin-right:4px}
+html:not([data-appearance="contrast"]) body .foko-context .foko-switch-lab{
+  background:var(--fk-ink) !important; color:var(--fk-paper) !important; border:0 !important; border-radius:999px !important;
+  padding:7px 14px !important; min-height:34px !important; font:600 13px var(--fk-sans) !important; box-shadow:none !important;
+}
+
+/* dialogs opened from the header */
+html:not([data-appearance="contrast"]) body .foko-dialog{border:1px solid var(--fk-line) !important; border-radius:20px !important; box-shadow:0 30px 80px -20px rgb(14 33 31 / .45) !important; font-family:var(--fk-sans)}
+html:not([data-appearance="contrast"]) body .foko-dialog::backdrop{background:rgb(14 31 29 / .45); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+html:not([data-appearance="contrast"]) body .foko-dialog h2{font-family:var(--fk-display) !important; font-weight:600 !important}
+
+/* ---------- application controls (light mode) ---------- */
+html[data-appearance="light"] body :is(button,.btn,.button){border-radius:10px}
+html[data-appearance="light"] body :is(button.primary,.btn-primary,button[type=submit],#linkedRun,#benchRun,#u-run){background:var(--fk-teal) !important; border-color:var(--fk-teal) !important; color:#fff !important}
+html[data-appearance="light"] body :is(button.primary,.btn-primary,button[type=submit],#linkedRun,#benchRun,#u-run):hover{background:var(--fk-teal-2) !important}
+html[data-appearance="light"] body :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){border-radius:10px; border-color:var(--fk-line-2)}
+html[data-appearance="light"] body :is(input,select,textarea):focus{border-color:var(--fk-teal)}
+html[data-appearance="light"] body input[type=range],html[data-appearance="light"] body .playback :is(input[type=range],select){accent-color:var(--fk-teal) !important}
+
+/* footer used on every page */
+html:not([data-appearance="contrast"]) body .fl-site-footer{
+  box-sizing:border-box !important; width:auto !important; max-width:none !important; margin:56px 0 0 !important; padding:26px clamp(16px,3vw,36px) !important;
+  border-top:1px solid var(--fk-line) !important; background:var(--fk-paper); font:500 13.5px var(--fk-sans) !important; color:var(--fk-muted) !important;
+  display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:center;
+}
+html:not([data-appearance="contrast"]) body .fl-site-footer a{color:var(--fk-muted) !important; text-decoration:none !important; font-weight:550 !important}
+html:not([data-appearance="contrast"]) body .fl-site-footer a:hover{color:var(--fk-teal) !important}
+
+/* =================================================================
+   Home page (index.html)
+   ================================================================= */
+html body .fk-home a{color:inherit; text-decoration:none !important}
+html body .fk-home :is(h2,h3){color:inherit}
+.fk-home{font-family:var(--fk-sans); color:var(--fk-ink) !important; background:var(--fk-bg)}
+.fk-wrap{max-width:var(--fk-wrap); margin:0 auto; padding:0 clamp(18px,3vw,32px)}
+.fk-kicker{font:650 13px/1.2 var(--fk-sans); letter-spacing:.02em; color:var(--fk-rust) !important; margin:0 0 14px}
+html[data-appearance="dark"] .fk-kicker{color:#e7a07a !important}
+.fk-home h2{font-size:clamp(1.9rem,3.2vw,2.7rem); line-height:1.1; margin:0; color:var(--fk-ink) !important; text-wrap:balance}
+.fk-home h3{font-family:var(--fk-display); font-weight:600; letter-spacing:-.01em; margin:0}
+
+/* hero */
+.fk-hero{padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,70px); background:
+  radial-gradient(900px 520px at 88% 30%, color-mix(in srgb, var(--fk-sand) 20%, transparent), transparent 70%),
+  radial-gradient(700px 460px at 62% 100%, color-mix(in srgb, var(--fk-teal) 13%, transparent), transparent 70%), var(--fk-bg)}
+.fk-hero-grid{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:clamp(28px,4vw,64px); align-items:center}
+.fk-hero h1{font-size:clamp(2.5rem,5.2vw,4.3rem); margin:0 0 22px; color:var(--fk-ink) !important; text-wrap:balance}
+.fk-hero h1 em{font-style:normal; color:var(--fk-teal) !important}
+.fk-lede{font:400 clamp(1.08rem,1.5vw,1.25rem)/1.62 var(--fk-serif); color:var(--fk-muted) !important; max-width:56ch; margin:0}
+.fk-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px}
+.fk-btn{display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 22px; border-radius:999px; border:1.5px solid var(--fk-line-2);
+  background:var(--fk-paper); color:var(--fk-ink) !important; font:600 15px var(--fk-sans); text-decoration:none; transition:transform .15s, box-shadow .15s, border-color .15s}
+.fk-btn:hover{transform:translateY(-1px); box-shadow:var(--fk-shadow); border-color:var(--fk-teal)}
+.fk-btn-primary{background:var(--fk-teal); border-color:var(--fk-teal); color:#fff !important}
+html[data-appearance="dark"] .fk-btn-primary{color:#0d1413 !important}
+.fk-find{all:unset; box-sizing:border-box; margin-top:26px; display:flex; align-items:center; gap:12px; width:min(100%,470px); min-height:52px; padding:0 10px 0 18px;
+  border-radius:14px; background:var(--fk-paper); border:1px solid var(--fk-line); box-shadow:var(--fk-shadow); color:var(--fk-muted) !important; font:500 15px var(--fk-sans); cursor:text}
+.fk-find:hover{border-color:var(--fk-teal)}
+.fk-find:focus-visible{outline:3px solid var(--fk-focus); outline-offset:3px}
+.fk-find>span:nth-child(2){flex:1}
+.fk-find kbd{font:600 12px var(--fk-sans); border:1px solid var(--fk-line-2); border-radius:7px; padding:3px 8px; color:var(--fk-muted) !important}
+.fk-find-icon{width:16px; height:16px; border:2px solid currentColor; border-radius:50%; position:relative; flex:none}
+.fk-find-icon::after{content:""; position:absolute; width:7px; height:2px; background:currentColor; right:-6px; bottom:-3px; transform:rotate(45deg); border-radius:2px}
+
+/* the wheel of scales */
+.fk-wheel{position:relative; width:min(100%,560px); aspect-ratio:1; justify-self:center; margin:10px 0 30px}
+.fk-wheel-art{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.fk-orbit{fill:none; stroke:var(--fk-line-2); stroke-width:1.5; stroke-dasharray:2 7; stroke-linecap:round}
+.fk-orbit-in{stroke:color-mix(in srgb, var(--fk-teal) 30%, transparent); stroke-dasharray:none; stroke-width:1; fill:color-mix(in srgb, var(--fk-paper) 70%, transparent)}
+.fk-spiral{fill:none; stroke:var(--fk-teal); stroke-width:3.4; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:0; animation:fk-draw 2.4s cubic-bezier(.6,.1,.2,1) both}
+.fk-spiral-b{fill:none; stroke:var(--fk-rust); stroke-width:2.5; stroke-linecap:round; stroke-dasharray:100; animation:fk-draw 2.4s .5s cubic-bezier(.6,.1,.2,1) both}
+@keyframes fk-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.fk-wheel-caption{position:absolute; left:50%; top:70%; transform:translateX(-50%); margin:0; text-align:center; font:italic 400 15px/1.25 var(--fk-serif); color:var(--fk-muted) !important}
+.fk-node{position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:8px; width:128px;
+  text-decoration:none; color:var(--fk-ink) !important; text-align:center; animation:fk-pop .6s both; z-index:1}
+.fk-node:nth-of-type(2){animation-delay:.15s}.fk-node:nth-of-type(3){animation-delay:.3s}.fk-node:nth-of-type(4){animation-delay:.45s}
+.fk-node:nth-of-type(5){animation-delay:.6s}.fk-node:nth-of-type(6){animation-delay:.75s}.fk-node:nth-of-type(7){animation-delay:.9s}
+@keyframes fk-pop{from{opacity:0; transform:translate(-50%,-40%) scale(.9)}to{opacity:1; transform:translate(-50%,-50%)}}
+.fk-node img{width:76px; height:76px; padding:6px; border-radius:50%; background:var(--fk-paper); box-shadow:0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent), var(--fk-shadow); transition:transform .25s, box-shadow .25s}
+.fk-node:hover img,.fk-node:focus-visible img{transform:scale(1.08); box-shadow:0 0 0 3px var(--c), var(--fk-shadow)}
+.fk-node span{font:650 13.5px/1.2 var(--fk-sans)}
+.fk-node small{display:block; font:650 10.5px/1.3 var(--fk-sans); letter-spacing:.09em; text-transform:uppercase; color:var(--c) !important; margin-bottom:2px}
+html[data-appearance="dark"] .fk-node small{color:color-mix(in srgb, var(--c) 55%, white) !important}
+@media (prefers-reduced-motion:reduce){.fk-spiral,.fk-spiral-b,.fk-node{animation:none}}
+
+/* sections */
+.fk-section{padding:clamp(56px,7vw,96px) 0}
+.fk-head{display:flex; justify-content:space-between; align-items:flex-end; gap:20px 48px; flex-wrap:wrap; margin-bottom:36px}
+.fk-head>p{max-width:50ch; margin:0; color:var(--fk-muted) !important; font:400 1.06rem/1.6 var(--fk-serif)}
+
+/* laboratories: bento */
+.fk-bento{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
+.fk-lab{grid-column:span 3; position:relative; display:flex; flex-direction:column; gap:16px; padding:24px; border-radius:var(--fk-radius); text-decoration:none; color:var(--fk-ink) !important; overflow:hidden;
+  background:linear-gradient(160deg, color-mix(in srgb, var(--c) 9%, var(--fk-paper)), var(--fk-paper) 62%); border:1px solid color-mix(in srgb, var(--c) 18%, var(--fk-line));
+  transition:transform .2s, box-shadow .2s, border-color .2s}
+.fk-lab:hover{transform:translateY(-3px); box-shadow:var(--fk-shadow); border-color:color-mix(in srgb, var(--c) 55%, transparent)}
+.fk-lab:nth-child(3),.fk-lab:nth-child(4),.fk-lab:nth-child(5){grid-column:span 4}
+.fk-lab img{width:56px; height:56px}
+.fk-lab small{display:block; font:650 11px var(--fk-sans); letter-spacing:.08em; text-transform:uppercase; color:var(--c) !important; margin-bottom:6px}
+html[data-appearance="dark"] .fk-lab small{color:color-mix(in srgb, var(--c) 55%, white) !important}
+.fk-lab h3{font-size:1.32rem; line-height:1.2}
+.fk-lab p{margin:8px 0 0; color:var(--fk-muted) !important; font:400 15px/1.55 var(--fk-sans)}
+.fk-go{display:inline-flex; align-items:center; gap:6px; margin-top:14px; font:650 14px var(--fk-sans); color:var(--fk-teal) !important}
+.fk-go::after{content:"→"; transition:transform .2s}
+.fk-lab:hover .fk-go::after,.fk-panel:hover .fk-go::after{transform:translateX(4px)}
+.fk-lab-xl{grid-column:span 6; flex-direction:row; align-items:flex-start; gap:22px; padding:30px; min-height:240px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, var(--fk-paper)), color-mix(in srgb, var(--c2,var(--c)) 7%, var(--fk-paper)))}
+.fk-lab-xl img{width:96px; height:96px; flex:none}
+.fk-lab-xl h3{font-size:clamp(1.5rem,2.2vw,1.9rem)}
+.fk-lab-xl p{font-size:16px; max-width:44ch}
+.fk-lab-xl::after{content:""; position:absolute; right:-60px; bottom:-60px; width:220px; height:220px; border-radius:50%; border:28px solid color-mix(in srgb, var(--c) 10%, transparent)}
+.fk-more{display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 0}
+.fk-more a{display:inline-flex; align-items:center; min-height:38px; padding:0 16px; border-radius:999px; border:1px solid var(--fk-line-2); color:var(--fk-ink) !important; text-decoration:none; font:600 14px var(--fk-sans); background:var(--fk-paper)}
+.fk-more a:hover{border-color:var(--fk-teal); color:var(--fk-teal) !important}
+.fk-more a:first-child{background:var(--fk-ink); color:var(--fk-paper) !important; border-color:var(--fk-ink)}
+
+/* methods loop */
+.fk-loop-band{background:var(--fk-paper); border-block:1px solid var(--fk-line)}
+.fk-loop{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; position:relative}
+.fk-loop::before{content:""; position:absolute; left:24px; right:24px; top:22px; height:2px; background:linear-gradient(90deg, var(--fk-teal), var(--fk-sage), var(--fk-sand), var(--fk-rust)); opacity:.5}
+.fk-loop>li{position:relative; display:flex; flex-direction:column; gap:10px}
+.fk-step{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--fk-paper); border:2px solid var(--fk-teal); color:var(--fk-teal) !important; font:600 19px var(--fk-display); position:relative}
+.fk-loop>li:nth-child(2) .fk-step{border-color:var(--fk-sage); color:#4f6b3f !important}
+.fk-loop>li:nth-child(3) .fk-step{border-color:var(--fk-sand); color:#8a6420 !important}
+.fk-loop>li:nth-child(4) .fk-step{border-color:var(--fk-rust); color:var(--fk-rust) !important}
+html[data-appearance="dark"] .fk-loop>li .fk-step{color:var(--fk-ink) !important}
+.fk-loop h3{font-size:1.45rem; margin-top:6px}
+.fk-loop p{margin:0 0 6px; color:var(--fk-muted) !important; font:400 15px/1.5 var(--fk-serif)}
+.fk-loop a{display:grid; grid-template-columns:40px 1fr; gap:2px 12px; align-items:center; padding:12px 14px; border-radius:14px; border:1px solid var(--fk-line); background:var(--fk-bg); text-decoration:none; color:var(--fk-ink) !important; transition:border-color .2s, transform .2s, background .2s}
+.fk-loop a:hover{border-color:var(--fk-teal); background:var(--fk-paper); transform:translateX(3px)}
+.fk-loop a img{grid-row:span 2; width:40px; height:40px}
+.fk-loop a b{font:650 14.5px var(--fk-sans)}
+.fk-loop a span{font:400 13px/1.4 var(--fk-sans); color:var(--fk-muted) !important}
+
+/* deep band */
+.fk-deep{background:radial-gradient(800px 400px at 10% 0%, #16584a 0%, transparent 70%), var(--fk-deep); color:#e8f1ed !important}
+.fk-deep h2,.fk-deep h3{color:#fff !important}
+.fk-deep .fk-kicker{color:#e0b257 !important}
+.fk-trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.fk-panel{display:flex; flex-direction:column; gap:12px; padding:26px; border-radius:var(--fk-radius); background:rgb(255 255 255 / .06); border:1px solid rgb(255 255 255 / .14); color:#e8f1ed !important; text-decoration:none; transition:background .2s, transform .2s}
+.fk-panel:hover{background:rgb(255 255 255 / .11); transform:translateY(-3px)}
+.fk-panel img{width:54px; height:54px; border-radius:50%; background:#fbfaf6; padding:3px}
+.fk-panel h3{font-size:1.4rem; color:#fff !important}
+.fk-panel p{margin:0; color:#b9d3c9 !important; font:400 15.5px/1.6 var(--fk-serif); flex:1}
+.fk-panel .fk-go{color:#e0b257 !important}
+.fk-more-deep a{background:transparent; color:#e8f1ed !important; border-color:rgb(255 255 255 / .25)}
+.fk-more-deep a:first-child{background:#fff; color:var(--fk-deep) !important; border-color:#fff}
+.fk-more-deep a:hover{border-color:#e0b257; color:#e0b257 !important}
+
+/* home footer */
+html:not([data-appearance="contrast"]) body .fl-site-footer.fk-footer{margin:0 !important; justify-content:space-between; align-items:center; padding:28px clamp(18px,4vw,48px) !important}
+.fk-foot-brand{display:flex; align-items:center; gap:12px}
+.fk-foot-brand img{width:38px; height:38px}
+.fk-foot-brand b{display:block; font:600 18px var(--fk-display); color:var(--fk-ink) !important}
+.fk-foot-brand small{font:500 12.5px var(--fk-sans); color:var(--fk-muted) !important}
+.fk-footer nav{display:flex; flex-wrap:wrap; gap:6px 20px}
+
+/* responsive */
+@media (max-width:1020px){
+  .fk-hero-grid{grid-template-columns:1fr}
+  .fk-wheel{width:min(100%,520px)}
+  .fk-lab,.fk-lab-xl,.fk-lab:nth-child(n){grid-column:span 6}
+  .fk-loop{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px}
+  .fk-loop::before{display:none}
+  .fk-trio{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .fk-bento{grid-template-columns:1fr}
+  .fk-lab,.fk-lab-xl,.fk-lab:nth-child(n){grid-column:auto}
+  .fk-lab-xl{flex-direction:column; min-height:0; padding:24px}
+  .fk-lab-xl img{width:72px; height:72px}
+  .fk-loop{grid-template-columns:1fr}
+  .fk-node{width:92px}
+  .fk-node img{width:54px; height:54px; padding:4px}
+  .fk-node span{font-size:11.5px}
+  .fk-node small{font-size:9px}
+  .fk-wheel-caption{font-size:12.5px}
+  .fk-find kbd{display:none}
+  .fk-btn{min-height:44px; padding:0 18px; font-size:14.5px}
+}
+
+/* header on small screens */
+@media (max-width:1100px){
+  html:not([data-appearance="contrast"]) body .foko-header .foko-search-trigger{min-width:0}
+  html:not([data-appearance="contrast"]) body .foko-header .foko-profile-trigger>span{display:none}
+  html:not([data-appearance="contrast"]) body .foko-header .foko-profile-trigger{padding:3px !important}
+}
+@media (max-width:760px){
+  html:not([data-appearance="contrast"]) body .foko-header{height:60px !important; gap:8px !important}
+  html:not([data-appearance="contrast"]) body .foko-header .foko-brand{font-size:20px !important}
+  html:not([data-appearance="contrast"]) body .foko-header .foko-brand img{width:30px !important; height:30px !important}
+  html:not([data-appearance="contrast"]) body .foko-header-actions{gap:6px !important; min-width:0}
+  html:not([data-appearance="contrast"]) body .foko-header button{padding:5px 11px !important; min-height:36px !important}
+  html:not([data-appearance="contrast"]) body .foko-header .foko-profile-trigger{padding:2px !important}
+  html:not([data-appearance="contrast"]) body .foko-header .foko-profile-trigger img{width:30px !important; height:30px !important}
+}
+
+/* dark mode: keep home links in the design colours */
+html[data-appearance="dark"] body .fk-home :is(a.fk-node,a.fk-btn,a.fk-lab,.fk-loop a,.fk-more a){color:var(--fk-ink) !important}
+html[data-appearance="dark"] body .fk-home a.fk-btn-primary{color:#0d1413 !important}
+html[data-appearance="dark"] body .fk-home .fk-more a:first-child{color:var(--fk-paper) !important}
+html[data-appearance="dark"] body .fk-home .fk-go{color:var(--fk-teal) !important}
+html[data-appearance="dark"] body .fk-home .fk-deep .fk-go{color:#e0b257 !important}
+html[data-appearance="dark"] body .fk-home .fk-loop a b{color:var(--fk-ink) !important}
+
+/* dark mode: the shared interaction surfaces had no dark values and showed white bars */
+html[data-appearance="dark"] body{--foko-paper:#17211f; --foko-wash:#121a19; --foko-line:#2b3835; --foko-ink:#e7ece9; --foko-muted:#a3b0ab}
+html[data-appearance="dark"] body .foko-commandbar{background:var(--foko-paper) !important}

@@ -1,3 +1,12 @@
+## Design refresh — 21 December 2026
+
+Visual redesign only; no model, solver, example or export code changed.
+
+- New home page (`site/index.html`): the laboratories arranged by biological scale around the FokoLab spiral, a laboratory grid, the methods grouped as one modelling loop, and a band for the analysis studio, experiment library and book. Every link of the previous home page is kept, and the Model Atlas is now linked from it.
+- New design layer `site/shared/foko-design.css`, loaded last on every page: FokoLab teal, rust, sand, sage and purple with the Plant Logic deep green and gold, shared with chilperic.github.io; Fraunces headings, Inter interface text and Source Serif 4 reading text, self-hosted in `site/assets/fonts/` (SIL OFL). Light mode re-tokens the application; dark mode restyles the shell; high-contrast mode is untouched.
+- Header, lab bar, dialogs and footer restyled; header no longer overflows on phones.
+- Checks run before and after: `tests/browser_regression.py` 78/79 → 79/79 (the homepage Atlas check now passes), `npm test` passes, and all 76 pages load with the same JavaScript errors as before (two pre-existing, on `evolution.html` and `continuum/approaches.html`).
+
 ## 80.4.2 — Restore the complete 80.3 experience
 
 Restores the native organ-growth, transport and evolution animation renderers, controls, parameter panels, examples, plots and data exports from 80.3. The Research Hub and corrected acknowledgements remain. Model equation sections and source downloads are excluded; original scientific calculations run on a separate private server. The newer private C3–C4 research core remains separately preserved and is not silently substituted into these legacy simulations.
