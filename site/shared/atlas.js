@@ -99,8 +99,8 @@
     prof.append(ph); prof.onclick = () => d.querySelector('.foko-profile-trigger')?.click();
     s.append(brand, labs, quick, here, el('span', 'at-flex'), find, saved, prof);
     d.body.prepend(s);
-    if (!d.querySelector('link[href*="shared/mosaic.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = href('shared/mosaic.css?v=3'); d.head.append(l); }
-    if (!d.querySelector('script[src*="shared/mosaic.js"]')) { const sc = el('script'); sc.src = href('shared/mosaic.js?v=3'); d.head.append(sc); }
+    if (!d.querySelector('link[href*="shared/mosaic.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = href('shared/mosaic.css?v=4'); d.head.append(l); }
+    if (!d.querySelector('script[src*="shared/mosaic.js"]')) { const sc = el('script'); sc.src = href('shared/mosaic.js?v=4'); d.head.append(sc); }
   }
 
 
@@ -199,7 +199,7 @@
     const slot = d.getElementById('atlasMosaic');
     if (slot) whenMosaic(() => { const wrap = el('div', 'hm-mosaic'); slot.replaceWith(wrap); root.FokoMosaic.mount(wrap); });
     d.addEventListener('click', (e) => { const a = e.target.closest('[data-mosaic]'); if (a && root.FokoMosaic) { e.preventDefault(); root.FokoMosaic.open(a.dataset.mosaic); } });
-    if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=3'); d.head.append(s); }
+    if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=4'); d.head.append(s); }
   }
   const ready = () => (d.querySelector('.foko-header') || !d.querySelector('script[src*="integration/shell.js"]'));
   if (ready()) boot(); else { let done = false; const go = () => { if (!done) { done = true; boot(); } }; root.addEventListener('foko:integrated-ready', go, { once: true }); setTimeout(go, 1500); }

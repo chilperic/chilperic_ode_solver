@@ -329,8 +329,13 @@
       }
       function frame(ts) { if (!running) return; c.t = ts; mot.frame(c, s); c.g.globalAlpha = 1; requestAnimationFrame(frame); }
       size();
-      if (reduce) { for (let k = 0; k < 900; k++) mot.frame(c, s); c.g.globalAlpha = 1; }
-      else {
+      if (reduce || cv.dataset.calm) { for (let k = 0; k < 900; k++) mot.frame(c, s); c.g.globalAlpha = 1; }
+      if (cv.dataset.calm && !reduce) {
+        /* calm: a still picture that comes alive only while its window is hovered or focused */
+        const host = cv.closest(cv.dataset.calm) || cv.parentElement;
+        const on = () => { if (!running) { running = true; requestAnimationFrame(frame); } }, off = () => { running = false; };
+        host.addEventListener("pointerenter", on); host.addEventListener("pointerleave", off); host.addEventListener("focusin", on); host.addEventListener("focusout", off);
+      } else if (!reduce) {
         new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting && !document.hidden; if (running && !was) requestAnimationFrame(frame); }).observe(cv);
         document.addEventListener("visibilitychange", () => { if (document.hidden) running = false; });
       }
@@ -445,8 +450,12 @@
     }
     const still = () => { for (let k = 0; k < (sys.f3 ? 900 : 450); k++) step(1); };
     size();
-    if (reduce) still();
-    else {
+    if (reduce || cv.dataset.calm) still();
+    if (cv.dataset.calm && !reduce) {
+      const host = cv.closest(cv.dataset.calm) || cv.parentElement;
+      const on = () => { if (!running) { running = true; requestAnimationFrame(frame); } }, off = () => { running = false; };
+      host.addEventListener("pointerenter", on); host.addEventListener("pointerleave", off); host.addEventListener("focusin", on); host.addEventListener("focusout", off);
+    } else if (!reduce) {
       new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting && !document.hidden; if (running && !was) requestAnimationFrame(frame); }).observe(cv);
       document.addEventListener("visibilitychange", () => { if (document.hidden) running = false; });
     }
