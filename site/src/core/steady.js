@@ -1,4 +1,4 @@
-/* Foko Lab steady-state numerical core.
+/* Codyledon steady-state numerical core.
  * Pure numerical functions only: no DOM, storage, plotting, or network access.
  */
 (function (root, factory) {

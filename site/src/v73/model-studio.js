@@ -1,4 +1,4 @@
-/* Foko Lab Model Studio — one editable ODE project, simulations, sweeps and plot evidence. */
+/* Codyledon Model Studio — one editable ODE project, simulations, sweeps and plot evidence. */
 (function (root) {
   'use strict';
   const Project = root.FokoProjectCore, ODE = root.FokoODECore, IR = root.FokoModelIR, Importer = root.FokoModelImport, PLOT = root.FokoPlotLifecycle, LIVE3D = root.FokoLive3D;

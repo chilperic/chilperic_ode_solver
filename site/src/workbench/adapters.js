@@ -1,4 +1,4 @@
-/* Foko Lab v72.11 Workbench adapter registry.
+/* Codyledon v72.11 Workbench adapter registry.
  * Stable contract: preset -> validated config -> one browser-computed result ->
  * distinct compatible plots, metrics, warnings and provenance.
  * The adapters call the same pure numerical cores as the focused reference labs.

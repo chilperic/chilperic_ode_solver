@@ -1,4 +1,4 @@
-/* Foko Lab v72.5 curve-fitting numerical core.
+/* Codyledon v72.5 curve-fitting numerical core.
  * Pure numerical functions: no DOM, storage, or plotting dependencies.
  */
 (function (root) {

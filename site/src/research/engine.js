@@ -1,4 +1,4 @@
-/* FokoLab research-workflow engine. Pure, bounded, dependency-injected calculations.
+/* Codyledon research-workflow engine. Pure, bounded, dependency-injected calculations.
  * The ODE solver and scalar expression allowlist are shared with Model Studio.
  * No eval, network access, DOM, or implicit alteration of user input.
  */

@@ -1,4 +1,4 @@
-/* Foko Lab live 3D scientific view builders.
+/* Codyledon live 3D scientific view builders.
  * Pure specification helpers: workspaces own playback; the shared plot lifecycle owns rendering.
  */
 (function (root) {

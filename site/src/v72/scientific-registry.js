@@ -1,4 +1,4 @@
-/* Foko Lab v78.2.0 central scientific example and plot compatibility registry.
+/* Codyledon v78.2.0 central scientific example and plot compatibility registry.
  *
  * Goals:
  * - one source of truth for example provenance and plot compatibility;

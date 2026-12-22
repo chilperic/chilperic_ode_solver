@@ -1,4 +1,4 @@
-/* Foko Lab Agent Lab custom-rule sandbox (v24)
+/* Codyledon Agent Lab custom-rule sandbox (v24)
    Runs user-provided local rules away from the UI thread. It is still a browser
    prototype sandbox, not a security boundary against hostile code. The main
    thread terminates the worker on timeout. */

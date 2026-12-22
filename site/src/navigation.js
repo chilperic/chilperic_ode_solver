@@ -162,7 +162,7 @@
     link.href = pathPrefix() + 'cv.html';
     link.setAttribute('aria-label', 'About the creator — Dr. Chilperic Armel Foko Kuate');
     link.title = 'About the creator';
-    link.innerHTML = '<img alt="Dr. Chilperic Armel Foko Kuate, creator of Foko Lab" decoding="async" src="' + pathPrefix() + 'assets/profile-chilperic.webp?v=79.2.0">';
+    link.innerHTML = '<img alt="Dr. Chilperic Armel Foko Kuate, creator of Codyledon" decoding="async" src="' + pathPrefix() + 'assets/profile-chilperic.webp?v=79.2.0">';
     actions.appendChild(link);
   }
 

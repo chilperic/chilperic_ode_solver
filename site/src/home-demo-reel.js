@@ -1,5 +1,5 @@
-/* Foko Lab interactive home-page demo reel.
- * Every result shown by this module is computed by a real Foko Lab core.
+/* Codyledon interactive home-page demo reel.
+ * Every result shown by this module is computed by a real Codyledon core.
  * The module contains model inputs and rendering helpers, never hard-coded output curves.
  */
 (function (root) {

@@ -1,3 +1,4 @@
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/Fraunces-normal-latin.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/space-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -35,8 +36,8 @@ html.atlas body>.foko-header,html.atlas body>.foko-context,html.atlas .rx-nav,ht
 .at-spine,.at-spine *{box-sizing:border-box}
 .at-brand{color:#fffdf8 !important}
 .at-home{color:var(--at-spine-ink) !important}
-.at-brand{display:flex; align-items:center; gap:10px; padding:22px 22px 16px; font:600 24px/1 var(--at-display); letter-spacing:-.02em}
-.at-brand img{width:34px; height:34px; border-radius:9px; background:#fffdf8; padding:3px}
+.at-brand{display:flex; align-items:center; gap:10px; padding:22px 22px 16px; font:500 24px/1 'Fraunces',Georgia,serif; letter-spacing:-.01em}
+.at-brand img{width:34px; height:34px; border-radius:9px}
 .at-spine .at-find{white-space:nowrap; min-height:0 !important; box-shadow:none !important; margin:0 16px 14px; display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:12px;
   background:var(--at-spine-2) !important; color:var(--at-spine-mute) !important; border:1px solid #24493f !important; font:500 13.5px var(--at-sans) !important; cursor:pointer}
 .at-find kbd{font:600 11px var(--at-sans); color:var(--at-spine-mute); border:1px solid #2f574c; border-radius:6px; padding:1px 6px}
@@ -467,3 +468,9 @@ html.atlas .hm-mosaic .mz-wall{grid-auto-rows:160px}
 html.atlas .hm-open h1{font-size:clamp(1.9rem,2.8vw,2.5rem) !important}
 
 html.atlas .mz .mz-search:is(*,#at-x){background:#fff !important; border:1px solid rgb(148 163 184 / .4) !important; border-radius:10px !important; padding:0 14px !important}
+
+/* Codyledon emblem in the home hero */
+.hm-emblem{position:absolute; right:clamp(24px,7vw,120px); top:50%; transform:translateY(-50%); height:min(92%,470px); width:auto; z-index:0; pointer-events:none}
+.hm-open>*:not(.hm-emblem){position:relative; z-index:1}
+@media (max-width:980px){.hm-emblem{opacity:.22; right:-40px; height:80%}}
+html.atlas .at-brand,html.atlas .at-brand span{font-family:'Fraunces',Georgia,serif !important; font-weight:500 !important; letter-spacing:-.01em !important}

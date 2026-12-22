@@ -1,4 +1,4 @@
-/* Foko Lab home-page research model definitions.
+/* Codyledon home-page research model definitions.
  * Model-specific right-hand sides only; integration is delegated to FokoODECore.
  */
 (function (root, factory) {

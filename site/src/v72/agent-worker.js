@@ -1,4 +1,4 @@
-/* Foko Lab v78.2.0 Agent ensemble worker.
+/* Codyledon v78.2.0 Agent ensemble worker.
  * The representative run is computed incrementally. Each published lattice
  * frame is the current state of the numerical runner at that moment; frames
  * are deliberately paced so the browser can paint them instead of receiving

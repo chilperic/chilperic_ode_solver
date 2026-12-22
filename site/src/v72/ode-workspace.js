@@ -1,4 +1,4 @@
-/* Foko Lab v72 ODE workspace controller.
+/* Codyledon v72 ODE workspace controller.
  * Sole owner of ODE Two-up / Focus state. Plot selection never changes layout.
  */
 (function (root) {

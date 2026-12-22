@@ -1,4 +1,4 @@
-/* FokoLab Atlas page architecture (Dec 2026). Runs after the integration shell, which still
+/* Codyledon Atlas page architecture (Dec 2026). Runs after the integration shell, which still
    provides search, the lab switcher and the profile dialogs; this file replaces how pages
    are framed: a left spine, a plate at the top of every page, and a studio for every lab.
    No scientific code, input or output is changed; lab controls are moved, not rebuilt. */
@@ -81,9 +81,9 @@
   /* ── spine ── */
   /* ── top bar: no list navigation; every destination opens as a wall of live windows (shared/mosaic.js) ── */
   function spine() {
-    const s = el('nav', 'at-spine at-top'); s.setAttribute('aria-label', 'FokoLab');
+    const s = el('nav', 'at-spine at-top'); s.setAttribute('aria-label', 'Codyledon');
     const brand = el('a', 'at-brand'); brand.href = href('index.html');
-    const img = el('img'); img.src = href('assets/brand/foko-lab-micro.svg'); img.alt = ''; brand.append(img, el('span', '', 'FokoLab'));
+    const img = el('img'); img.src = href('assets/brand/codyledon-icon.svg'); img.alt = ''; brand.append(img, el('span', '', 'Codyledon'));
     const open = (k) => () => { if (root.FokoMosaic) root.FokoMosaic.open(k); };
     const labs = el('button', 'at-labs'); labs.type = 'button'; labs.setAttribute('aria-haspopup', 'dialog');
     const ic = el('span', 'at-labs-ic'); for (let i = 0; i < 9; i++) ic.append(el('i')); labs.append(ic, el('span', '', 'Laboratories')); labs.onclick = open('all');
@@ -105,7 +105,7 @@
 
 
   const visible = (n) => n && n.offsetParent !== null;
-  const plateNo = () => ({ home: 'FokoLab', model: 'Model', analyze: 'Analyze', learn: 'Learn', about: 'About' })[area];
+  const plateNo = () => ({ home: 'Codyledon', model: 'Model', analyze: 'Analyze', learn: 'Learn', about: 'About' })[area];
 
   /* ── plate for runtime pages: move the existing title, kicker and lead into a new plate ── */
   function pagePlate() {

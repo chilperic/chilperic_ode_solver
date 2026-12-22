@@ -1,4 +1,4 @@
-/* Foko Lab v72.11 authored Workbench controller.
+/* Codyledon v72.11 authored Workbench controller.
  * Renders a stable adapter contract; it does not move or repair legacy DOM.
  */
 (function (root) {

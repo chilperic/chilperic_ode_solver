@@ -1,4 +1,4 @@
-/* Foko Lab advanced-methods reference core.
+/* Codyledon advanced-methods reference core.
  * Deterministic, bounded teaching computations; no external services or fabricated results.
  */
 (function (root) {
@@ -164,7 +164,7 @@
     {id:'beta-binomial-rare-event',module:'bayesian',title:'Rare-event uncertainty',family:'Bayesian inference & UQ',summary:'Zero observed events with a weak regularizing prior and explicit posterior prediction.',params:{alpha:.5,beta:.5,successes:0,trials:25}},
     {id:'decay-design',module:'design',title:'Exponential-decay observation design',family:'Experiment design & identifiability',summary:'Local two-parameter Fisher information and D-optimal sampling times.',params:{amplitude:2,rate:.6,duration:8,points:25}},
     {id:'slow-decay-design',module:'design',title:'Slow-decay identifiability design',family:'Experiment design & identifiability',summary:'Shows how nominal kinetics alter locally informative observation times.',params:{amplitude:2,rate:.15,duration:20,points:31}},
-    {id:'manifest-complete',module:'standards',title:'Reproducible study manifest',family:'Standards & reproducibility',summary:'A bounded schema checklist with a normalized manifest export.',params:{model_id:'fadns.study.001',seed:'20260719',units:'SI with declared exceptions',algorithm:'seeded bounded CMA-ES',provenance:'Synthetic teaching configuration derived from the Foko Lab example catalog.'}},
+    {id:'manifest-complete',module:'standards',title:'Reproducible study manifest',family:'Standards & reproducibility',summary:'A bounded schema checklist with a normalized manifest export.',params:{model_id:'fadns.study.001',seed:'20260719',units:'SI with declared exceptions',algorithm:'seeded bounded CMA-ES',provenance:'Synthetic teaching configuration derived from the Codyledon example catalog.'}},
     {id:'pitchfork-branches',module:'continuation',title:'Supercritical pitchfork branches',family:'Continuation & bifurcation',summary:'Analytic branches and local stability over a finite parameter interval.',params:{normal_form:'pitchfork',mu_start:-2,mu_end:2,points:161}},
     {id:'saddle-node-branches',module:'continuation',title:'Saddle-node fold branches',family:'Continuation & bifurcation',summary:'Canonical fold branches with stable/unstable classification.',params:{normal_form:'saddle-node',mu_start:-1,mu_end:3,points:161}},
     {id:'heat-diffusion',module:'spatial-pde',title:'1D diffusion pulse',family:'Spatial PDE',summary:'CFL-guarded explicit finite differences with mass and profile diagnostics.',params:{diffusivity:.08,grid_points:61,steps:240,dt:.00008}},

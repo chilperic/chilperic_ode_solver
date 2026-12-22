@@ -1,4 +1,4 @@
-/* Foko Lab browser-scale sensitivity core.
+/* Codyledon browser-scale sensitivity core.
  * Pure, DOM-free estimators around deterministic scalar/vector evaluators.
  * Browser: window.FokoSensitivityCore. Node: require(...).
  */
