@@ -1,3 +1,7 @@
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/space-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(../assets/fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* FokoLab Atlas (Dec 2026)
    A new page architecture, not a restyle: a left spine replaces the old top bar and
    context strip, every page opens on a plate (title + live motif from its own subject),
@@ -5,19 +9,22 @@
    where the figure owns the stage and the parameters live in a drawer. */
 
 :root{
-  --at-spine:#0f2a24; --at-spine-2:#163a32; --at-spine-ink:#e9efe9; --at-spine-mute:#9db5ab;
-  --at-paper:#f6f3ec; --at-sheet:#fffdf8; --at-ink:#10201c; --at-mute:#5a6863; --at-rule:#e3ddcf; --at-rule-2:#d2cab8;
-  --at-teal:#1c6672; --at-gold:#c98e26; --at-rust:#a85c35; --at-green:#48703f; --at-violet:#6a5a9a;
-  --at-accent:var(--at-teal);
-  --at-display:"Fraunces",Georgia,serif; --at-serif:"Source Serif 4",Georgia,serif; --at-sans:"Inter",ui-sans-serif,system-ui,sans-serif;
+  /* night-sky palette: navy plates and spine, luminous subject colours, crisp white sheets */
+  --at-spine:#060d1f; --at-spine-2:#111d3a; --at-spine-ink:#eef2ff; --at-spine-mute:#8d9bc4;
+  --at-night:#0b1630; --at-night-2:#14254d; --at-night-ink:#f4f6ff; --at-night-mute:#b5c0e0;
+  --at-paper:#f3f5fa; --at-sheet:#ffffff; --at-ink:#0b1630; --at-mute:#56617f; --at-rule:#e1e6f0; --at-rule-2:#c9d1e3;
+  --at-sky:#2f9bd6; --at-leaf:#2fa86a; --at-sun:#e89a16; --at-coral:#f0603f; --at-iris:#7c5cf0;
+  --at-teal:var(--at-sky); --at-gold:#f2b84b; --at-rust:var(--at-coral); --at-green:var(--at-leaf); --at-violet:var(--at-iris);
+  --at-accent:var(--at-sky); --at-glow:#6ec3f4;
+  --at-display:"Space Grotesk",Inter,ui-sans-serif,system-ui,sans-serif; --at-serif:"Inter",ui-sans-serif,system-ui,sans-serif; --at-sans:"Inter",ui-sans-serif,system-ui,sans-serif; --at-mono:"JetBrains Mono",ui-monospace,monospace;
   --at-spine-w:264px; --at-drawer-w:380px;
 }
-html[data-appearance="dark"]{--at-paper:#0d1413; --at-sheet:#121a19; --at-ink:#e7ece9; --at-mute:#a3b0ab; --at-rule:#26322f; --at-rule-2:#34423e; --at-spine:#08130f; --at-spine-2:#10201b}
-body[data-atlas-area="model"]{--at-accent:var(--at-teal)}
-body[data-atlas-area="analyze"]{--at-accent:var(--at-violet)}
-body[data-atlas-area="learn"]{--at-accent:var(--at-gold)}
-body[data-atlas-area="about"]{--at-accent:var(--at-rust)}
-body[data-atlas-area="home"]{--at-accent:var(--at-green)}
+html[data-appearance="dark"]{--at-paper:#070d1d; --at-sheet:#0f1a33; --at-ink:#eef2ff; --at-mute:#9aa6c8; --at-rule:#1e2b4d; --at-rule-2:#2b3a62}
+body[data-atlas-area="model"]{--at-accent:var(--at-sky); --at-glow:#6ec3f4}
+body[data-atlas-area="analyze"]{--at-accent:var(--at-iris); --at-glow:#a78bfa}
+body[data-atlas-area="learn"]{--at-accent:var(--at-sun); --at-glow:#f2b84b}
+body[data-atlas-area="about"]{--at-accent:var(--at-coral); --at-glow:#ff8a65}
+body[data-atlas-area="home"]{--at-accent:var(--at-leaf); --at-glow:#7bd389}
 
 /* ── spine ─────────────────────────────────────────────────────────────── */
 html.atlas body{padding-left:var(--at-spine-w) !important; background:var(--at-paper) !important}
@@ -276,3 +283,143 @@ html.atlas:not([data-appearance="contrast"]) body[data-atlas-kind="page"] main :
 html.atlas:not([data-appearance="contrast"]) body[data-atlas-kind="page"] main :is(article,.card,.directory-item,.example-card):hover{box-shadow:0 18px 40px -26px rgb(16 32 28 / .45) !important}
 html.atlas body[data-atlas-kind="page"] main{padding-left:clamp(24px,4vw,64px) !important; padding-right:clamp(24px,4vw,64px) !important; margin:0 !important; background:transparent !important}
 html.atlas .at-plate .at-btn,html.atlas .at-studio-bar .at-btn{width:auto !important; flex:none !important; display:inline-flex !important}
+
+/* ladder figure: separate claims, separate evidence */
+.at-ladder{list-style:none; margin:8px 0 22px; padding:0; display:grid; gap:10px}
+.at-ladder li{position:relative; margin-left:calc((var(--i) - 1) * 4%); padding:18px 20px 18px 66px; background:var(--at-sheet); border-radius:16px; border-left:4px solid var(--at-accent)}
+.at-ladder li::before{content:counter(list-item, decimal-leading-zero); position:absolute; left:18px; top:16px; font:600 26px/1 var(--at-display); color:var(--at-accent); opacity:.85}
+.at-ladder b{display:block; font:600 19px/1.25 var(--at-display); color:var(--at-ink); margin-bottom:4px}
+.at-ladder span{font:400 15.5px/1.55 var(--at-sans); color:var(--at-mute)}
+.at-ladder code{font-size:.92em; background:var(--at-paper); padding:1px 6px; border-radius:6px}
+.at-ledger{display:grid; grid-template-columns:200px 1fr; margin:6px 0 0; border-top:1px solid var(--at-ink)}
+.at-ledger dt,.at-ledger dd{margin:0; padding:16px 0; border-bottom:1px solid var(--at-rule)}
+.at-ledger dt{font:600 17px/1.3 var(--at-display); color:var(--at-ink); padding-right:20px}
+.at-ledger dd{font:400 16.5px/1.65 var(--at-serif); color:var(--at-ink)}
+@media (max-width:760px){.at-ledger{grid-template-columns:1fr}.at-ledger dt{border-bottom:0; padding-bottom:0}.at-ladder li{margin-left:0}}
+
+
+/* ── night plates: every page opens under a navy sky with its subject glowing ── */
+html.atlas .at-plate,html.atlas .hm-open{background:radial-gradient(120% 140% at 85% 10%,var(--at-night-2) 0%,var(--at-night) 55%,#070f24 100%) !important; color:var(--at-night-ink) !important; border-bottom:0 !important}
+html.atlas .at-plate h1,html.atlas .hm-open h1{color:#ffffff !important}
+html.atlas .at-plate .at-plate-lead,html.atlas .hm-lead{color:var(--at-night-mute) !important}
+html.atlas .at-plate .at-plate-no,html.atlas .hm-open .at-plate-no{color:var(--at-glow) !important}
+html.atlas .at-plate .at-plate-no::before,html.atlas .hm-open .at-plate-no::before{background:var(--at-glow) !important}
+html.atlas .at-plate-meta,html.atlas .hm-open .at-plate-meta{color:var(--at-night-mute) !important}
+html.atlas .at-plate-meta b{color:#fff !important}
+html.atlas .at-plate .at-btn,html.atlas .hm-open .at-btn{background:rgb(255 255 255 / .08) !important; border:1px solid rgb(255 255 255 / .22) !important; color:#fff !important}
+html.atlas .at-plate .at-btn:hover,html.atlas .hm-open .at-btn:hover{background:rgb(255 255 255 / .16) !important; border-color:var(--at-glow) !important}
+html.atlas .at-plate .at-btn.primary,html.atlas .hm-open .at-btn.primary{background:var(--at-glow) !important; border-color:var(--at-glow) !important; color:var(--at-night) !important}
+html.atlas .at-plate .at-status{background:rgb(255 255 255 / .07) !important; border-color:rgb(255 255 255 / .16) !important; color:var(--at-night-mute) !important}
+html.atlas .at-plate .at-status::before{background:var(--at-glow) !important}
+html.atlas .at-plate .at-links a{background:transparent !important; border-color:rgb(255 255 255 / .22) !important; color:#dfe6ff !important}
+html.atlas .at-plate>canvas.flow,html.atlas .hm-open>canvas.flow{-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%) !important; mask-image:linear-gradient(90deg,transparent,#000 35%) !important}
+html.atlas .hm-open h1 em{color:var(--at-glow) !important}
+/* spine: deeper navy, subject dots glow */
+html.atlas .at-spine{border-right:1px solid #18264a}
+html.atlas .at-link[aria-current="page"]{border-left-color:var(--at-glow) !important; background:#13224a !important}
+html.atlas .at-brand img{background:#fff}
+/* sheets: white on cool paper, accent hairline */
+html.atlas .at-person,html.atlas .at-plates article,html.atlas .at-ladder li{box-shadow:0 1px 0 var(--at-rule),0 14px 30px -24px rgb(11 22 48 / .35); border:0 !important}
+html.atlas .at-person .at-initials{background:color-mix(in srgb,var(--at-accent) 14%,#fff) !important}
+html.atlas .at-ledger{border-top-color:var(--at-ink)}
+/* the run capsule matches the night plates */
+html.atlas:not([data-appearance="contrast"]) body nav.fl-command{background:color-mix(in srgb,var(--at-night) 95%,transparent) !important}
+html.atlas:not([data-appearance="contrast"]) body nav.fl-command :is(button.fl-primary-run,#u-run,#linkedRun,#benchRun,#fl-x-run).fl-primary-run{background:var(--at-glow) !important; color:var(--at-night) !important; box-shadow:0 0 0 6px color-mix(in srgb,var(--at-glow) 18%,transparent) !important}
+/* home cabinet at night */
+html.atlas .hm-spec{background:radial-gradient(120% 90% at 50% 20%,#18295a,#0b1630 70%) !important; border:0 !important}
+html.atlas .hm-tag{background:rgb(255 255 255 / .06) !important; border:1px solid rgb(255 255 255 / .12) !important; backdrop-filter:blur(6px)}
+html.atlas .hm-tag b{color:#fff !important}
+html.atlas .hm-tag small,html.atlas .hm-tag span{color:var(--at-night-mute) !important}
+html.atlas .hm-research{background:radial-gradient(120% 140% at 90% 0%,#1d3366,#0b1630 70%) !important}
+html.atlas .hm-research .at-btn.primary{background:#f2b84b !important; border-color:#f2b84b !important; color:#0b1630 !important}
+
+/* legacy colour tokens follow the night-sky palette, so every remaining old surface changes too */
+html.atlas:not([data-appearance="contrast"]):not([data-appearance="dark"]){
+  --fk-bg:#f3f5fa !important; --fk-surface:#eef1f8 !important; --fk-paper:#ffffff !important; --fk-ink:#0b1630 !important; --fk-muted:#56617f !important;
+  --fk-line:#e1e6f0 !important; --fk-line-2:#c9d1e3 !important; --fk-teal:#1f86c2 !important; --fk-teal-2:#176a9c !important; --fk-teal-soft:#e6f3fb !important;
+  --fk-gold:#e89a16 !important; --fk-rust:#f0603f !important; --fk-sage:#2fa86a !important; --fk-purple:#7c5cf0 !important; --fk-deep:#0b1630 !important; --fk-focus:#f2b84b !important;
+  --fl-ink:#0b1630; --fl-line:#e1e6f0; --fl-card:#ffffff; --fl-soft:#eef1f8; --fl-accent:#1f86c2; --fl-muted:#56617f; --fl-bg:#f3f5fa; --fl-focus:#f2b84b;
+  --foko-teal:#1f86c2; --foko-teal-dark:#176a9c; --foko-cyan:#2f9bd6; --foko-magenta:#7c5cf0; --foko-line:#e1e6f0; --foko-muted:#56617f; --foko-ink:#0b1630;
+  --foko-surface:#ffffff; --foko-paper:#ffffff; --foko-orange:#f0603f; --foko-wash:#eef1f8; --foko-action:#0b1630; --action-accent:#1f86c2; --action-hover:#eef1f8; --action-bg:rgb(11 22 48 / .06)}
+html.atlas:not([data-appearance="contrast"]) body[data-atlas-kind="lab"] :is(.analysis-card,.u-plotcard,.plot-card,.experiment-period,.foko-input-jumps){background:#f1f4fa !important}
+html.atlas .at-plate .at-studio-bar .at-btn.primary{background:var(--at-glow) !important; color:var(--at-night) !important; border-color:var(--at-glow) !important}
+
+
+/* ── instrument sheets: square corners, a hairline frame and a luminous index rule on the left,
+      replacing the old soft rounded white cards everywhere ── */
+html.atlas:not([data-appearance="contrast"]) body :is(.at-sheet,#at-x){border-radius:3px !important; border:1px solid var(--at-rule-2) !important; border-left:3px solid var(--at-accent) !important;
+  background:var(--at-sheet) !important; box-shadow:0 18px 40px -34px rgb(11 22 48 / .55) !important}
+html.atlas:not([data-appearance="contrast"]) body :is(.at-sheet,#at-x) .at-sheet{border-left-width:1px !important; border-left-color:var(--at-rule-2) !important; box-shadow:none !important; background:#f7f9fd !important}
+html.atlas:not([data-appearance="contrast"]) body :is(.at-sheet,#at-x) :is(h2,h3):first-child,
+html.atlas:not([data-appearance="contrast"]) body :is(.at-sheet,#at-x) > :first-child :is(h2,h3){font-family:var(--at-display) !important; letter-spacing:-.01em}
+html.atlas:not([data-appearance="contrast"]) body :is(.at-sheet,#at-x) :is(.eyebrow,.kicker,.u-kicker,small.eyebrow){font-family:ui-monospace,"JetBrains Mono",monospace !important; letter-spacing:.12em !important; color:var(--at-accent) !important}
+html.atlas:not([data-appearance="contrast"]) body a:is(.at-sheet,#at-x):hover{border-color:var(--at-accent) !important; transform:translateY(-2px); transition:transform .18s, border-color .18s}
+html.atlas:not([data-appearance="contrast"]) body :is(.at-sheet,#at-x) :is(canvas,svg){border-radius:2px}
+html[data-appearance="dark"].atlas body :is(.at-sheet,#at-x) .at-sheet{background:#0b1530 !important}
+html.atlas [hidden].at-dup{display:none !important}
+/* body headings carry the display face and an index dash, so pages read as plates in one atlas */
+html.atlas body[data-atlas-kind="page"] main :is(h2):not(.at-sheet *){font-family:var(--at-display) !important; font-size:clamp(1.6rem,2.4vw,2.2rem) !important; letter-spacing:-.015em}
+html.atlas body[data-atlas-kind="page"] main h2:not(.at-sheet *)::before{content:""; display:block; width:38px; height:3px; margin-bottom:14px; background:var(--at-accent); border-radius:2px}
+/* the spine area groups: no heavy rules */
+html.atlas .at-spine details{border:0 !important}
+
+
+/* ═══ modern type: Space Grotesk display, Inter text, JetBrains Mono for labels and numbers ═══ */
+html.atlas body,html.atlas body :is(p,li,td,th,dd,dt,label,input,select,textarea,button,a,span,small,figcaption,summary,legend){font-family:var(--at-sans) !important}
+html.atlas body :is(h1,h2,h3,h4,.at-plate h1,.hm-open h1,.at-brand b){font-family:var(--at-display) !important; font-weight:650 !important; letter-spacing:-.025em !important; font-style:normal !important}
+html.atlas body :is(h1){letter-spacing:-.035em !important; line-height:1.02 !important}
+html.atlas body :is(h1,h2,h3) em{font-style:normal !important; font-weight:400 !important}
+html.atlas body :is(.eyebrow,.kicker,.u-kicker,.at-plate-no,.at-plate-meta,.at-spine .at-group-label,.hm-tag small,code,kbd,output,.mono,[class*="readout"],[class*="metric"] b,.at-status){font-family:var(--at-mono) !important; font-feature-settings:"zero" 1}
+html.atlas body :is(.eyebrow,.kicker,.u-kicker,.at-plate-no){text-transform:uppercase; letter-spacing:.14em !important; font-size:.72rem !important; font-weight:600 !important}
+html.atlas body :is(input[type="number"],output,td){font-variant-numeric:tabular-nums}
+
+/* ═══ clickables: one modern button family, coloured by subject ═══ */
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk,.at-read) :is(button,.button,.button-link,a.btn,[role="button"],input[type="button"],input[type="submit"]):not(.at-spine *):not(nav.fl-command *):not([role="tab"]):not(.at-link):is(*,#at-x){
+  border-radius:10px !important; border:1px solid color-mix(in srgb,var(--at-accent) 26%,transparent) !important;
+  background:color-mix(in srgb,var(--at-accent) 9%,#fff) !important; color:color-mix(in srgb,var(--at-accent) 80%,#0b1630) !important;
+  font-family:var(--at-sans) !important; font-weight:600 !important; letter-spacing:-.005em !important; box-shadow:none !important;
+  transition:background .15s,border-color .15s,transform .15s,box-shadow .15s !important}
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk,.at-read) :is(button,.button,.button-link,a.btn,[role="button"]):not(.at-spine *):not(nav.fl-command *):not([role="tab"]):hover:is(*,#at-x){
+  background:color-mix(in srgb,var(--at-accent) 16%,#fff) !important; border-color:var(--at-accent) !important; transform:translateY(-1px)}
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk,.at-read) :is(button.primary,.button.primary,.button-link.primary,.primary-action,[aria-pressed="true"],.is-active,.active,[aria-current="true"]):is(button,a,[role="button"]):not(.at-spine *):not(nav.fl-command *):is(*,#at-x){
+  background:linear-gradient(180deg,color-mix(in srgb,var(--at-accent) 88%,#fff),var(--at-accent)) !important; color:#fff !important; border-color:var(--at-accent) !important;
+  box-shadow:0 8px 20px -10px var(--at-accent) !important}
+html.atlas body :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--at-accent) !important; outline-offset:2px !important}
+/* tabs: an underline indicator in the subject colour, no pills */
+html.atlas:not([data-appearance="contrast"]) body :is(main,#workbench,.at-drawer) [role="tablist"]:is(*,#at-x){background:transparent !important; border:0 !important; border-bottom:1px solid var(--at-rule-2) !important; border-radius:0 !important; gap:4px !important; padding:0 !important; box-shadow:none !important}
+html.atlas:not([data-appearance="contrast"]) body :is(main,#workbench,.at-drawer) [role="tab"]:is(*,#at-x){background:transparent !important; border:0 !important; border-bottom:2px solid transparent !important; border-radius:0 !important; color:var(--at-mute) !important; font-weight:600 !important; box-shadow:none !important; padding:10px 14px !important; margin-bottom:-1px !important}
+html.atlas:not([data-appearance="contrast"]) body :is(main,#workbench,.at-drawer) [role="tab"]:is([aria-selected="true"],.active,.is-active):is(*,#at-x){color:var(--at-ink) !important; border-bottom-color:var(--at-accent) !important; background:transparent !important}
+/* links read as links: subject colour, animated underline */
+html.atlas body :is(main,.at-read) p a:not([class]):is(*,#at-x){color:var(--at-accent) !important; text-decoration:none !important; background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat; transition:background-size .2s}
+html.atlas body :is(main,.at-read) p a:not([class]):hover{background-size:100% 2px}
+/* inputs: soft filled fields, subject-coloured focus */
+html.atlas:not([data-appearance="contrast"]) body :is(main,.at-drawer,#workbench) :is(input[type="text"],input[type="number"],input[type="search"],select,textarea):is(*,#at-x){background:#f3f5fa !important; border:1px solid transparent !important; border-bottom:1px solid var(--at-rule-2) !important; border-radius:8px 8px 2px 2px !important; padding:8px 10px !important}
+html.atlas:not([data-appearance="contrast"]) body :is(main,.at-drawer,#workbench) :is(input,select,textarea):focus:is(*,#at-x){border-bottom-color:var(--at-accent) !important; background:#fff !important; box-shadow:0 2px 0 0 var(--at-accent) !important}
+html.atlas body input[type="range"]{accent-color:var(--at-accent)}
+html.atlas body :is(input[type="checkbox"],input[type="radio"]){accent-color:var(--at-accent)}
+/* plate & dock take the subject colour */
+html.atlas .at-plate .at-btn,html.atlas .hm-open .at-btn{border-radius:10px !important; font-family:var(--at-sans) !important}
+html.atlas .at-plate .at-btn.primary,html.atlas .hm-open .at-btn.primary{background:var(--at-glow) !important; border-color:var(--at-glow) !important; color:#06101f !important; box-shadow:0 10px 30px -12px var(--at-glow) !important}
+html.atlas:not([data-appearance="contrast"]) body nav.fl-command{border-radius:16px !important}
+html.atlas:not([data-appearance="contrast"]) body nav.fl-command :is(button,a){border-radius:10px !important}
+html.atlas .at-sheet,html.atlas :is(.at-sheet,#at-x){border-radius:12px !important}
+html.atlas .at-spine{font-family:var(--at-sans)}
+html.atlas .at-link[aria-current="page"]{border-left-color:var(--at-glow) !important}
+html.atlas body :is(main,.at-drawer) :is(.eyebrow,.kicker,.u-kicker,[class*="step-label"]):is(*,#at-x){color:var(--at-accent) !important}
+html.atlas body .at-plate :is(.at-btn,#at-x){background:rgb(255 255 255 / .08) !important; border:1px solid rgb(255 255 255 / .22) !important; color:#fff !important}
+html.atlas body .at-plate :is(.at-btn.primary,#at-x.primary){background:var(--at-glow) !important; border-color:var(--at-glow) !important; color:#06101f !important}
+html.atlas .hm-open h1{font-size:clamp(2.6rem,5vw,4.4rem) !important; max-width:13ch}
+html.atlas .at-plate h1{font-size:clamp(2.2rem,4vw,3.6rem) !important}
+html.atlas body[data-atlas-kind="lab"] .at-plate h1{font-size:clamp(2rem,3.4vw,3rem) !important}
+
+/* ═══ calmer type scale (he found the display type too big) ═══ */
+html.atlas body{font-size:15px}
+html.atlas .hm-open h1{font-size:clamp(2rem,3.2vw,2.75rem) !important; max-width:18ch; font-weight:600 !important; line-height:1.08 !important}
+html.atlas .hm-open h1 em{display:inline !important}
+html.atlas .at-plate h1{font-size:clamp(1.75rem,2.6vw,2.3rem) !important; font-weight:600 !important; line-height:1.1 !important}
+html.atlas body[data-atlas-kind="lab"] .at-plate h1{font-size:clamp(1.6rem,2.2vw,2rem) !important}
+html.atlas body :is(main,.at-read) h2:is(*,#at-x){font-size:clamp(1.25rem,1.6vw,1.5rem) !important; font-weight:600 !important}
+html.atlas body :is(main,.at-read,.at-drawer) h3:is(*,#at-x){font-size:1.05rem !important; font-weight:600 !important}
+html.atlas .hm-lead,html.atlas .at-plate .at-plate-lead{font-size:1rem !important; line-height:1.6 !important; max-width:60ch}
+html.atlas .hm-open{padding-top:64px !important; padding-bottom:56px !important}
+html.atlas .at-plate{padding-top:36px !important; padding-bottom:32px !important}

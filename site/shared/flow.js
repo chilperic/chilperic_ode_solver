@@ -382,6 +382,12 @@
     rust: ["#a85c35", "#d98b5f", "#725f95", "#c98e26"],
     violet: ["#725f95", "#9d8cc4", "#4a9be0", "#c98e26"],
     light: ["#ffffff", "#e0b257", "#a6d49a", "#7cc8cc"],
+    nteal: ["#6ec3f4", "#9fe3ff", "#f2b84b", "#ffffff"],
+    ngreen: ["#7bd389", "#c4f1a8", "#f2b84b", "#9fe3ff"],
+    ngold: ["#f2b84b", "#ffd98a", "#ff8a65", "#ffffff"],
+    nrust: ["#ff8a65", "#ffc2a8", "#f2b84b", "#a78bfa"],
+    nviolet: ["#a78bfa", "#d4c6ff", "#6ec3f4", "#f2b84b"],
+    nmixed: ["#6ec3f4", "#f2b84b", "#7bd389", "#ff8a65", "#a78bfa"],
   };
   function rk(sys, s, dt) {
     if (sys.f3) {

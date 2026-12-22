@@ -33,6 +33,20 @@
   const inNav = (a) => NAV.find((x) => x[3].some((g) => g[1].some((l) => l[1].split('?')[0] === a)));
   const area = path === 'index.html' ? 'home' : (inNav(path) || [d.body.dataset.fokoArea || 'model'])[0];
   d.body.dataset.atlasArea = area;
+  /* one colour per subject: [accent on paper, glow on night] */
+  const SUBJECT = [
+    [/^(plants|leaf)\//, 'plant', '#14945a', '#5be39a'], [/^tcells\//, 'immune', '#e2482c', '#ff8a6b'],
+    [/^lipids\//, 'metabolism', '#d98a00', '#ffc24d'], [/^agent/, 'agents', '#c2367f', '#ff7ac0'],
+    [/^(living|labs)/, 'living', '#0b9488', '#4fe0cf'], [/^(continuum|evolution|population-genetics)/, 'evolution', '#6d4ee8', '#a98bff'],
+    [/^ode/, 'dynamics', '#1f7fd1', '#6cc4ff'], [/^(random|stochastic)/, 'chance', '#3f55e0', '#8fa0ff'],
+    [/^(steady|bifurcation)/, 'equilibria', '#d1294f', '#ff7491'], [/^(reaction|network|crn)/, 'networks', '#0a8fb3', '#55d6f5'],
+    [/^(analysis-studio|statistics|fitting|sensitivity|optimization)/, 'inference', '#7a49e0', '#b796ff'],
+    [/^decision/, 'decision', '#b5531f', '#ff9a5c'],
+    [/^(learn|lesson|book|programme|docs|mastery|guided|handbook)/, 'learning', '#c98500', '#ffcc4d'],
+    [/^(research|plant-logic)/, 'research', '#14945a', '#5be39a'],
+  ];
+  const subj = SUBJECT.find(([re]) => re.test(path));
+  if (subj) { d.body.dataset.subject = subj[1]; d.body.style.setProperty('--at-accent', subj[2]); d.body.style.setProperty('--at-glow', subj[3]); }
 
   /* motif: each page draws from its own subject (shared/flow.js) */
   const MOTIF = {
@@ -60,7 +74,7 @@
     if (host.querySelector('canvas.flow')) return;
     const [sys, pal] = MOTIF[path] || ['network', 'teal'];
     const cv = el('canvas', 'flow'); cv.setAttribute('aria-hidden', 'true');
-    Object.assign(cv.dataset, { system: sys, palette: pal, alpha: '.55', x: '.62', scale: '1' });
+    Object.assign(cv.dataset, { system: sys, palette: 'n' + pal, alpha: '.55', x: '.62', scale: '1' });
     host.prepend(cv);
   };
 
@@ -112,7 +126,7 @@
     plate.append(h1);
     if (next && next.tagName === 'P' && next.textContent.trim().length < 420 && !next.querySelector('input,button,select')) { next.classList.add('at-plate-lead'); plate.append(next); }
     main.before(plate);
-    if (old && old !== main && !old.textContent.trim() && !old.querySelector('img,svg,canvas,input,button,select,a')) old.hidden = true;
+    if (old && old !== main && !old.id && !old.textContent.trim() && !old.querySelector('img,svg,canvas,input,button,select,a')) old.hidden = true;
     motif(plate);
   }
 
@@ -154,6 +168,28 @@
     else new MutationObserver(mirror).observe(d.querySelector('.fl-command-status'), { childList: true, characterData: true, subtree: true });
   }
 
+  /* ── instrument sheets: every legacy rounded card becomes one square, ruled instrument panel;
+        a title already shown on the plate is not repeated in the body ── */
+  function sheets() {
+    const scope = d.querySelector('main') || d.body;
+    const plateTitle = (d.querySelector('.at-plate h1') || {}).textContent;
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const pass = () => {
+      scope.querySelectorAll('*').forEach((n) => {
+        if (n.classList.contains('at-sheet') || n.closest('.at-plate,.at-drawer,nav.fl-command,.at-spine,[data-atlas-keep]')) return;
+        if (/^(BUTTON|INPUT|SELECT|TEXTAREA|CANVAS|SVG|IMG|TD|TH|LI|PRE|CODE|LABEL|SUMMARY)$/i.test(n.tagName)) return;
+        const cs = getComputedStyle(n);
+        if (n.offsetWidth > 180 && n.offsetHeight > 60 && parseFloat(cs.borderTopLeftRadius) >= 8 && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') n.classList.add('at-sheet');
+      });
+      if (plateTitle) scope.querySelectorAll('h1').forEach((h) => {
+        if (h.closest('.at-plate') || norm(h.textContent) !== norm(plateTitle)) return;
+        const box = h.closest('.page-heading,.u-heading,header') || h; box.classList.add('at-dup'); box.hidden = true;
+      });
+    };
+    pass(); let t = 0; [400, 1200, 2600, 5000].forEach((ms) => setTimeout(pass, ms)); root.addEventListener('load', () => setTimeout(pass, 50));
+    new MutationObserver(() => { clearTimeout(t); t = setTimeout(pass, 120); }).observe(scope, { childList: true, subtree: true });
+  }
+
   function boot() {
     d.documentElement.classList.add('atlas');
     spine();
@@ -164,6 +200,7 @@
     else if (path === 'index.html' || path === 'plant-logic.html') d.body.dataset.atlasKind = 'home';
     else if (isLab) { d.body.dataset.atlasKind = 'lab'; studio(tool); }
     else { d.body.dataset.atlasKind = 'page'; pagePlate(); }
+    sheets();
     if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js'); d.head.append(s); }
   }
   const ready = () => (d.querySelector('.foko-header') || !d.querySelector('script[src*="integration/shell.js"]'));

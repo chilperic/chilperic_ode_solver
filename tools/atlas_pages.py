@@ -95,6 +95,94 @@ def contributors():
 
 
 
+def ladder(rows):
+    """A stepped figure: each rung is a separate claim that needs its own evidence."""
+    out = ['<ol class="at-ladder">']
+    for i, (t, x) in enumerate(rows, 1):
+        out.append(f'<li style="--i:{i}"><b>{e(t)}</b><span>{x}</span></li>')
+    return "".join(out) + "</ol>"
+
+
+def ledger(rows):
+    """Label/description rows, for scope statements."""
+    return '<dl class="at-ledger">' + "".join(f"<dt>{e(t)}</dt><dd>{x}</dd>" for t, x in rows) + "</dl>"
+
+
+def trust():
+    page("trust.html", title="Scientific scope and numerical evidence", kicker="About · methods & evidence",
+         lead="A rendered plot is not a validation certificate. Model assumptions, numerical execution, observation semantics and empirical adequacy are separate claims.",
+         actions=[("Current execution record", "release-evidence.json"), ("Preservation evidence", "preservation.json"), ("Publication boundary", "publication.html")],
+         sections=[
+             ("claims", "Four claims, four kinds of evidence", ladder([
+                 ("Model assumptions", "What the equations say about the system, and what they leave out."),
+                 ("Numerical execution", "Whether the computer solves those equations correctly: analytic limits, conserved quantities, reference runs."),
+                 ("Observation semantics", "What a measured quantity means in the model: units, noise, what the instrument actually sees."),
+                 ("Empirical adequacy", "Whether the model agrees with independent data it was not fitted to."),
+             ]) + "<p>Each rung needs its own evidence. A passing test on one rung says nothing about the rungs above it.</p>"),
+             ("original", "Original numerical tools are retained",
+              '<p>Use the method-specific diagnostics in the <a href="optimization.html">optimization</a>, <a href="sensitivity.html">sensitivity</a>, <a href="fitting.html">fitting</a>, <a href="statistics.html">statistics</a> and other original laboratories. Their original source implementations have not been replaced with smaller demonstrations.</p>'),
+             ("biology", "What each biological experiment is, and is not", ledger([
+                 ("Plant resources", "Finite carbon, water and nitrogen ledgers; explicit precipitation, irrigation, tissue turnover, mineralization, leaching, single-season senescence and seed-bank carry-over. Net carbon production is a leaf-carbon-dependent phenomenological response. Root hydraulics, stomatal optimization, leaf area dynamics and calibrated yield prediction are not implemented."),
+                 ("Leaf physiology", "A fixed-kinetics C3 Rubisco/light limitation calculation, and a separate dynamic heat-balance experiment with prescribed transpiration. These are not a coupled C3/C4/CAM research physiology model."),
+                 ("Adaptation", "A newly authored finite-season fitness proxy and weak-mutation Moran substitutions. The season samples a stated window of the environmental cycle. C3/intermediate/C4 shading is an illustrative trait legend, not an inferred boundary or evidence of an evolutionary pathway."),
+                 ("T cells", "A finite-generation ODE teaching model. Original agent and connected-research workflows remain available. Neither is a replacement for full Smith–Martin, Cyton or patient-data inference."),
+             ])),
+             ("lipids", "Fatty-acid interpretation remains qualified",
+              "<p>The original 18-state FADNS and four-pool fatty-acid equations are unchanged. Total FAS occupancy and numerical reference comparisons can test those equations’ implementation. They do not validate a calibrated mechanism or establish bistability.</p>"
+              "<p>The relationship between the source research bistability claim and a browser uniqueness argument is not resolved here. The original full equations, parameter assumptions, admissible domain and independent analysis would have to be compared. No equation or tolerance was changed merely to obtain an expected number of steady states.</p>"),
+             ("tests", "How to read the tests",
+              "<p>Analytic limits, conserved quantities, independently executed Python calculations and known-answer core probes are stronger than import-only checks. Nevertheless, their scope is bounded. Historical test totals are retained only as historical documents in the author package and do not certify this release.</p>"),
+         ],
+         more=[("Publication boundary", "publication.html"), ("Downloads & verification", "recovery.html"), ("Check this installation", "verify.html")])
+
+
+def publication():
+    page("publication.html", title="Publication and research boundaries", kicker="About · publication notes",
+         lead="The public website includes a derivative of <i>Scientific Mastery V6.17 Design Revision</i>. The scientific chapters, section links, worked practice destinations and appendices keep the same physical page numbers.",
+         actions=[("Open the book", "book.html"), ("Publication record (JSON)", "materials/publication-status.json")],
+         sections=[
+             ("distributed", "What is distributed", "<p>Author-planning pages 6–9 are omitted from the public companion. Scientific pages retain their original numbering.</p>"),
+             ("sources", "Three distinct model sources", ledger([
+                 ("New teaching reductions", "Seasonal plant resources, two-trait evolutionary fitness, the leaf thermal experiment, generation-resolved cell examples and the mathematical demonstrations. Equations, illustrative parameter choices and limits are available in each laboratory."),
+                 ("Retained public research reductions", "The 18-state FADNS and four-state fatty-acid models, plus original research-inspired agent and connected-workflow examples. Their presence does not make them complete calibrated research implementations."),
+                 ("Unpublished plant research", "Interactive simulations and selected results are available online. Full source and calibration datasets are not included in public downloads."),
+             ])),
+             ("attribution", "Code and source attribution",
+              "<p>Existing source acknowledgements, creator pages and collaborator attribution are retained. References to notebooks in the book describe the book’s source ecosystem; they do not assert that those notebook files are bundled in this website.</p>"
+              "<p>The exact source/public PDF hashes are recorded in the publication record. A hash verifies file identity, not scientific validity or distribution rights.</p>"),
+         ],
+         more=[("Methods & evidence", "trust.html"), ("Acknowledgements", "contributors.html")])
+
+
+def integration_notes():
+    page("integration-notes.html", title="Your scientific workspace", kicker="About · platform & source",
+         lead="Build a model, compare experiments and carry the results into analysis.",
+         actions=[("Open the laboratories", "labs.html"), ("Your experiments", "saved-experiments.html")],
+         sections=[
+             ("workflow", "Four habits the platform is built around", ladder([
+                 ("Choose a question", "Explore 28 workspaces and 374 runnable examples. Living systems, stochastic processes and evolution share navigation and experiment records, while each model retains its own equations, units and assumptions."),
+                 ("Keep a reproducible record", "Save model conditions, random seeds, outputs and observations together. Browser storage belongs to this device; exported records let you preserve or share an experiment."),
+                 ("Interpret with the model in view", "Equations and parameter descriptions stay beside each laboratory. Illustrative scenarios are distinct from observations. Descriptive curve fitting does not establish biological validity or mechanistic calibration."),
+                 ("Run it locally", "Download and extract the public website source, then run <code>python3 -m http.server 8000</code> inside its FokoLab directory and open http://localhost:8000. The package contains the browser models and Python exports; the full book is not included."),
+             ])),
+             ("links", "Where to go next", '<div class="at-links"><a href="trust.html">Methods and model scope</a><a href="recovery.html#exports">Download scope and public source</a><a href="book.html">Book &amp; chapter companions</a><a href="verify.html">Check this installation</a></div>'),
+         ],
+         more=[("Methods & evidence", "trust.html"), ("Downloads & verification", "recovery.html")])
+
+
+def recovery():
+    page("recovery.html", title="Downloads & verification", kicker="About · platform & source",
+         lead="What you can run here, what you can download, and what stays private. Software checks show that the code does what it says; they do not validate the biology.",
+         actions=[("Check this installation", "verify.html"), ("Public recovery test record", "recovery-tests.json")],
+         sections=[
+             ("online", "Run online", "<p>Plant and leaf simulations run online. Their unpublished research source is not part of any public download. Cell, lipid, random-process and general evolution teaching labs remain available where their public source is meant to be shared.</p>"
+              '<div class="at-links"><a href="plants/index.html">Plant growth</a><a href="leaf/index.html">Leaf physiology</a><a href="tcells/index.html">Cell lineages</a><a href="lipids/index.html">Lipid reactions</a><a href="random.html">Random processes</a><a href="continuum/advanced.html">Evolution journey</a><a href="continuum/approaches.html">Evolution &amp; search</a></div>'),
+             ("boundary", "Research boundary", '<p>Detailed equations, parameter sets, calibration material and executable workflows for the unpublished C3–C4 project are kept outside this public release; access on request. The plant pages give simulations, model limitations and attribution.</p><div class="at-links"><a href="plant-logic.html">Plant Logic &amp; Trait Design</a><a href="experiments.html">Experiment catalogue</a><a href="book.html">Book companion</a></div>'),
+             ("exports", "Export options", '<p>Use the figure and result export controls in each laboratory. Full plant research code and calibration packages are not available for download.</p><div class="at-links"><a href="integration-notes.html">Public software and local setup</a></div>'),
+         ],
+         more=[("Methods & evidence", "trust.html"), ("Publication boundary", "publication.html")])
+
+
 SPECIMENS = [
     ("plant", "green", "Whole plants", "Carbon, water and nitrogen over a season", "plants/index.html"),
     ("venation", "green", "Leaves", "Gas exchange, electron transport, leaf heat", "leaf/index.html"),
@@ -123,13 +211,13 @@ def home():
     if "data-atlas-static" not in body_tag:
         body_tag = body_tag.replace("<body", '<body data-atlas-static="true"', 1)
     tiles = "".join(
-        f'<a class="hm-spec" href="{p}"><canvas class="flow" aria-hidden="true" data-system="{s}" data-palette="{pal}" data-alpha=".8" data-x=".5" data-y=".5" data-scale="1.05"></canvas>'
+        f'<a class="hm-spec" href="{p}"><canvas class="flow" aria-hidden="true" data-system="{s}" data-palette="n{pal}" data-alpha=".9" data-x=".5" data-y=".5" data-scale="1.05"></canvas>'
         f'<span class="hm-tag"><small>Specimen {i:02d}</small><b>{e(t)}</b><span>{e(x)}</span></span></a>'
         for i, (s, pal, t, x, p) in enumerate(SPECIMENS, 1))
     qs = "".join(f'<li><a href="{p}"><span class="hm-q">{e(q)}</span><span class="hm-lab">{e(l)} →</span></a></li>' for q, l, p in QUESTIONS)
     doc = (f'{head}{body_tag}<nav aria-label="Skip navigation" class="fl-skip-nav"><a class="fl-skip" href="#main-content">Skip to content</a></nav>'
            '<main id="main-content" class="hm">'
-           '<section class="hm-open"><canvas class="flow" aria-hidden="true" data-system="network" data-palette="mixed" data-alpha=".55" data-x=".72" data-scale="1.1"></canvas>'
+           '<section class="hm-open"><canvas class="flow" aria-hidden="true" data-system="network" data-palette="nmixed" data-alpha=".7" data-x=".72" data-scale="1.1"></canvas>'
            '<p class="at-plate-no">FokoLab · an open modelling laboratory</p>'
            '<h1>Build a model of a living system.<em> Then put it to the test.</em></h1>'
            '<p class="hm-lead">Molecules, cells, leaves, whole plants and evolving populations, each as a working laboratory in your browser. Change an assumption, run the simulation, and see what the evidence can and cannot tell you.</p>'
@@ -140,7 +228,7 @@ def home():
            f'<div class="hm-grid">{tiles}</div></section>'
            '<section class="hm-ask" aria-labelledby="ask"><header><p class="at-sec-no">Start from a question</p><h2 id="ask">What do you want to find out?</h2></header>'
            f'<ol>{qs}</ol></section>'
-           '<section class="hm-research"><canvas class="flow" aria-hidden="true" data-system="venation" data-palette="gold" data-alpha=".55" data-x=".8" data-scale="1"></canvas>'
+           '<section class="hm-research"><canvas class="flow" aria-hidden="true" data-system="venation" data-palette="ngold" data-alpha=".7" data-x=".8" data-scale="1"></canvas>'
            '<div><p class="at-sec-no">Current research</p><h2>Plant Logic &amp; Trait Design</h2>'
            '<p>Which traits should a crop plant carry under climate stress? Mechanistic models from one leaf to a whole season, asked one question at a time.</p>'
            '<div class="at-plate-actions"><a class="at-btn primary" href="plant-logic.html">Read the project</a><a class="at-btn" href="research.html">All research</a></div></div></section>'
@@ -155,3 +243,7 @@ def home():
 if __name__ == "__main__":
     contributors()
     home()
+    trust()
+    publication()
+    integration_notes()
+    recovery()
