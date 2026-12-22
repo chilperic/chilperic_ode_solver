@@ -73,8 +73,7 @@ def emblem(ox=0,oy=0):
         def chev(px,py,qx,qy,col):
             a=math.atan2(qy-py,qx-px); mx2,my2=(px+qx)/2,(py+qy)/2
             return f'<path d="M{mx2-6*math.cos(a-.55):.1f} {my2-6*math.sin(a-.55):.1f}L{mx2:.1f} {my2:.1f}L{mx2-6*math.cos(a+.55):.1f} {my2-6*math.sin(a+.55):.1f}" stroke="{col}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-        o.append(chev(x0,300+oy,ap,ay,BG)); o.append(chev(ap,ay,x0,344+oy,BG))
-        o.append(f'<circle cx="{ap}" cy="{ay}" r="3.6" fill="{BG}" stroke="{GOLD}" stroke-width="1.8"/>')
+        o.append(f'<circle cx="{ap}" cy="{ay}" r="2.6" fill="{BG}" stroke="{GOLD}" stroke-width="1.5"/>')
     # the slash is a gradient flow: arrows down the root toward the minimum
     for i in (1,3):
         (px,py),(qx,qy)=path[i],path[i+1]; a=math.atan2(qy-py,qx-px); mx2,my2=(px+qx)/2,(py+qy)/2

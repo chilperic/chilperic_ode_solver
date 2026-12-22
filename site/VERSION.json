@@ -1,5 +1,5 @@
 {
-  "version": "80.22.2",
+  "version": "80.22.3",
   "release": "Logo: each code bracket < > is a saddle of a flow (stable and unstable manifolds, hyperbolic orbits); the root slash is a gradient flow into the minimum",
   "built": "2026-12-22",
   "baseline_commit": "1f48d4c",
