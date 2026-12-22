@@ -428,3 +428,43 @@ body[data-page-key="research"] .rx-nav{display:none !important}
 .fk-doc .fk-chips a{padding:7px 14px; border-radius:999px; border:1px solid var(--fk-line-2); background:var(--fk-paper); color:var(--fk-ink); text-decoration:none; font:550 13.5px var(--fk-sans)}
 .fk-doc .fk-chips a:hover{border-color:var(--fk-teal); color:var(--fk-teal)}
 .fk-doc a{color:var(--fk-teal)}
+
+/* ── One laboratory system (22 Dec 2026) ─────────────────────────────────────
+   Three generations of lab markup (v72 work-panel, u-lab, instrument desk) share
+   the same surfaces, radii, headings and controls from here on. */
+html:not([data-appearance="contrast"]) body :is(.work-panel.controls,.experiment-dock,.u-parameters>.u-card,.u-card,.panel,.analysis-workspace,.u-plotcard,.v72-inspector-card){
+  background:var(--fk-paper) !important; border:1px solid var(--fk-line) !important; border-radius:16px !important; box-shadow:var(--fk-shadow) !important}
+html:not([data-appearance="contrast"]) body :is(.analysis-card,.examples-section,.foko-input-jumps,.experiment-period,.u-tablewrap){
+  border-radius:12px !important; border:1px solid var(--fk-line) !important; box-shadow:none !important}
+html:not([data-appearance="contrast"]) body .experiment-dock{border-top:1px solid var(--fk-line) !important}
+html:not([data-appearance="contrast"]) body :is(.work-panel.controls,.experiment-dock){padding:16px !important}
+html:not([data-appearance="contrast"]) body .u-parameters>.u-card,html:not([data-appearance="contrast"]) body .u-mobile-parameters{padding:14px 18px !important}
+/* settings sub-boxes: quiet surface instead of lavender */
+html:not([data-appearance="contrast"]) body .experiment-period{background:var(--fk-surface) !important; padding:14px !important}
+html:not([data-appearance="contrast"]) body .experiment-period :is(h3,strong){font:650 13.5px var(--fk-sans) !important; color:var(--fk-ink) !important}
+html:not([data-appearance="contrast"]) body .experiment-period label{font:600 11px var(--fk-sans) !important; letter-spacing:.06em; text-transform:uppercase; color:var(--fk-muted) !important}
+/* panel headings speak in the display face */
+html:not([data-appearance="contrast"]) body :is(.panel-head h2,.experiment-dock-head h2,.analysis-card h3,.u-heading h1,.u-resulthead h2,.fl-lab-title){font-family:var(--fk-display) !important; font-weight:600 !important; letter-spacing:-.01em !important}
+html:not([data-appearance="contrast"]) body .u-heading h1{font-size:clamp(30px,3.2vw,42px) !important}
+html:not([data-appearance="contrast"]) body .experiment-dock-head :is(p,small,span):first-child{font:650 11.5px var(--fk-sans) !important; letter-spacing:.09em !important; text-transform:uppercase; color:var(--fk-teal) !important}
+/* details/summary rows in settings */
+html:not([data-appearance="contrast"]) body :is(.u-card,.experiment-dock,.work-panel) summary{font:650 14px var(--fk-sans) !important; color:var(--fk-ink) !important; padding:8px 0 !important; cursor:pointer}
+html:not([data-appearance="contrast"]) body :is(.u-card,.experiment-dock,.work-panel) details+details{border-top:1px solid var(--fk-line)}
+/* inputs */
+html:not([data-appearance="contrast"]) body :is(#workbench,#fl-main) :is(input[type=number],input[type=text],input[type=search],select):not([hidden]){
+  border:1px solid var(--fk-line-2) !important; border-radius:10px !important; background:var(--fk-paper) !important; color:var(--fk-ink) !important; font:500 14px var(--fk-sans) !important; min-height:36px}
+html:not([data-appearance="contrast"]) body :is(#workbench,#fl-main) :is(input,select):focus{border-color:var(--fk-teal) !important; box-shadow:0 0 0 3px var(--fk-teal-soft) !important; outline:none !important}
+html:not([data-appearance="contrast"]) body :is(#workbench,#fl-main) input[type=range]{accent-color:var(--fk-teal)}
+/* buttons inside labs: one radius, one weight */
+html:not([data-appearance="contrast"]) body :is(#workbench,#fl-main,.fl-command) button{border-radius:10px !important; font-family:var(--fk-sans) !important; font-weight:600 !important}
+html:not([data-appearance="contrast"]) body :is(#workbench,#fl-main) button:not(.primary):not(.u-primary):not([aria-pressed="true"]):not([aria-selected="true"]):not(.active){border-color:var(--fk-line-2) !important}
+/* the u-lab example strip and the instrument tab row read as toolbars */
+html:not([data-appearance="contrast"]) body .u-commandbar{background:var(--fk-paper) !important; border:1px solid var(--fk-line) !important; border-radius:16px !important; margin:0 24px 14px !important; padding:12px 16px !important; box-shadow:var(--fk-shadow) !important}
+html:not([data-appearance="contrast"]) body .u-commandbar label{font:650 11px var(--fk-sans) !important; letter-spacing:.06em !important; text-transform:uppercase !important; color:var(--fk-muted) !important}
+html:not([data-appearance="contrast"]) body .u-heading{margin:0 24px 14px !important; padding:22px 0 16px !important}
+
+html:not([data-appearance="contrast"]) body .fl-lab-title{font-size:26px !important; line-height:1.15 !important}
+html:not([data-appearance="contrast"]) body .foko-commandbar{gap:6px !important; padding:6px !important; background:var(--fk-surface) !important; border:1px solid var(--fk-line) !important; border-radius:14px !important; width:max-content}
+html:not([data-appearance="contrast"]) body .foko-commandbar button{border:0 !important; background:transparent !important; min-height:34px !important}
+html:not([data-appearance="contrast"]) body .foko-commandbar button:hover{background:var(--fk-paper) !important}
+html:not([data-appearance="contrast"]) body .lab-section-links a{padding:5px 12px; border-radius:999px; background:var(--fk-teal-soft); text-decoration:none !important; font:600 12.5px var(--fk-sans)}

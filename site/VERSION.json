@@ -1,10 +1,10 @@
 {
-  "version": "80.7.0",
-  "release": "Activity-aware region diagnostics, conditional legends and project audit",
-  "built": "2026-10-07",
-  "baseline_commit": "04dff98",
+  "version": "80.15.0",
+  "release": "Redesign: shared design layer, topic motifs, Plant Logic page and page-by-page consistency pass",
+  "built": "2026-12-22",
+  "baseline_commit": "1f48d4c",
   "legacy_branch": "legacy/80.1.0-user-approved",
   "distribution": "GitHub Pages",
-  "updated": "2026-10-07",
+  "updated": "2026-12-22",
   "verification": "science-80.7.json"
 }
