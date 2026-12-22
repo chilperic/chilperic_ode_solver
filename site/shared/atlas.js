@@ -79,37 +79,30 @@
   };
 
   /* ── spine ── */
+  /* ── top bar: no list navigation; every destination opens as a wall of live windows (shared/mosaic.js) ── */
   function spine() {
-    const s = el('nav', 'at-spine'); s.setAttribute('aria-label', 'FokoLab');
+    const s = el('nav', 'at-spine at-top'); s.setAttribute('aria-label', 'FokoLab');
     const brand = el('a', 'at-brand'); brand.href = href('index.html');
     const img = el('img'); img.src = href('assets/brand/foko-lab-micro.svg'); img.alt = ''; brand.append(img, el('span', '', 'FokoLab'));
-    const menu = el('button', 'at-menu', 'Menu'); menu.type = 'button'; menu.setAttribute('aria-expanded', 'false');
-    menu.onclick = () => { const o = s.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); };
-    const find = el('button', 'at-find'); find.type = 'button'; find.append(el('span', '', 'Search'), el('kbd', '', 'Ctrl K'));
-    find.onclick = () => { const t = d.querySelector('.foko-search-trigger'); if (t) t.click(); };
-    const areas = el('div', 'at-areas');
-    const home = el('a', 'at-home'); home.href = href('index.html'); home.append(el('span', 'at-dot'), d.createTextNode('Home'));
-    home.firstChild.style.background = '#48703f'; if (area === 'home') home.setAttribute('aria-current', 'page');
-    areas.append(home);
-    for (const [key, label, color, groups] of NAV) {
-      const det = el('details', 'at-area'); if (key === area) det.open = true;
-      const sum = el('summary'); const dot = el('span', 'at-dot'); dot.style.background = color; sum.append(dot, d.createTextNode(label)); det.append(sum);
-      for (const [g, links] of groups) {
-        if (g) det.append(el('div', 'at-group', g));
-        for (const [t, p] of links) { const a = el('a', 'at-link', t); a.href = href(p); if (p.split('?')[0] === path) a.setAttribute('aria-current', 'page'); det.append(a); }
-      }
-      areas.append(det);
-    }
-    const foot = el('div', 'at-foot');
-    const saved = el('a', '', 'Saved runs'); saved.href = href('saved-experiments.html');
-    const sw = el('button', '', 'Switch laboratory'); sw.type = 'button'; sw.onclick = () => d.querySelector('.foko-switch-lab')?.click();
-    const prof = el('button'); prof.type = 'button'; const ph = el('img'); ph.src = href('assets/profile-chilperic.webp'); ph.alt = '';
-    prof.append(ph, el('span', '', 'Dr. Foko · profile & CVs')); prof.onclick = () => d.querySelector('.foko-profile-trigger')?.click();
-    foot.append(saved, sw, prof);
-    s.append(brand, menu, find, areas, foot);
+    const open = (k) => () => { if (root.FokoMosaic) root.FokoMosaic.open(k); };
+    const labs = el('button', 'at-labs'); labs.type = 'button'; labs.setAttribute('aria-haspopup', 'dialog');
+    const ic = el('span', 'at-labs-ic'); for (let i = 0; i < 9; i++) ic.append(el('i')); labs.append(ic, el('span', '', 'Laboratories')); labs.onclick = open('all');
+    const quick = el('div', 'at-quick');
+    [['living', 'Living systems', '#5be39a'], ['evolution', 'Evolution', '#a98bff'], ['dynamics', 'Dynamics', '#6cc4ff'], ['inference', 'Inference', '#ff7ac0'], ['learn', 'Learn', '#ffcc4d'], ['about', 'About', '#ff9a5c']]
+      .forEach(([k, t, c]) => { const b = el('button', 'at-q', t); b.type = 'button'; b.style.setProperty('--g', c); b.onclick = open(k); quick.append(b); });
+    const here = el('span', 'at-here'); const tool = (root.FokoIntegration && root.FokoIntegration.tools || []).find((t) => t[1] === path);
+    const title = tool ? tool[0] : (d.querySelector('h1') || {}).textContent || '';
+    if (path !== 'index.html' && title) { here.append(el('small', '', 'You are in'), el('b', '', title.trim().slice(0, 42))); here.onclick = open(d.body.dataset.subject && ({ plant: 'living', immune: 'living', metabolism: 'living', agents: 'living', living: 'living', evolution: 'evolution', dynamics: 'dynamics', chance: 'dynamics', equilibria: 'dynamics', networks: 'maths', inference: 'inference', decision: 'inference', learning: 'learn', research: 'about' })[d.body.dataset.subject] || 'all'); here.tabIndex = 0; here.setAttribute('role', 'button'); }
+    const find = el('button', 'at-find'); find.type = 'button'; find.append(el('span', '', 'Find'), el('kbd', '', 'Ctrl K')); find.onclick = open('all');
+    const saved = el('a', 'at-saved', 'Saved runs'); saved.href = href('saved-experiments.html');
+    const prof = el('button', 'at-prof'); prof.type = 'button'; prof.title = 'Dr. Foko · profile & CVs'; const ph = el('img'); ph.src = href('assets/profile-chilperic.webp'); ph.alt = 'Dr. Foko: profile and CVs';
+    prof.append(ph); prof.onclick = () => d.querySelector('.foko-profile-trigger')?.click();
+    s.append(brand, labs, quick, here, el('span', 'at-flex'), find, saved, prof);
     d.body.prepend(s);
-    d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s.classList.contains('open')) { s.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
+    if (!d.querySelector('link[href*="shared/mosaic.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = href('shared/mosaic.css?v=3'); d.head.append(l); }
+    if (!d.querySelector('script[src*="shared/mosaic.js"]')) { const sc = el('script'); sc.src = href('shared/mosaic.js?v=3'); d.head.append(sc); }
   }
+
 
   const visible = (n) => n && n.offsetParent !== null;
   const plateNo = () => ({ home: 'FokoLab', model: 'Model', analyze: 'Analyze', learn: 'Learn', about: 'About' })[area];
@@ -201,7 +194,12 @@
     else if (isLab) { d.body.dataset.atlasKind = 'lab'; studio(tool); }
     else { d.body.dataset.atlasKind = 'page'; pagePlate(); }
     sheets();
-    if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js'); d.head.append(s); }
+    /* home: the wall of windows is the navigation; any [data-mosaic] link opens the overlay */
+    const whenMosaic = (fn) => { if (root.FokoMosaic) return fn(); let n = 0; const iv = setInterval(() => { if (root.FokoMosaic || ++n > 80) { clearInterval(iv); if (root.FokoMosaic) fn(); } }, 60); };
+    const slot = d.getElementById('atlasMosaic');
+    if (slot) whenMosaic(() => { const wrap = el('div', 'hm-mosaic'); slot.replaceWith(wrap); root.FokoMosaic.mount(wrap); });
+    d.addEventListener('click', (e) => { const a = e.target.closest('[data-mosaic]'); if (a && root.FokoMosaic) { e.preventDefault(); root.FokoMosaic.open(a.dataset.mosaic); } });
+    if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=3'); d.head.append(s); }
   }
   const ready = () => (d.querySelector('.foko-header') || !d.querySelector('script[src*="integration/shell.js"]'));
   if (ready()) boot(); else { let done = false; const go = () => { if (!done) { done = true; boot(); } }; root.addEventListener('foko:integrated-ready', go, { once: true }); setTimeout(go, 1500); }

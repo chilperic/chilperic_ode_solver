@@ -400,6 +400,7 @@
     return [x + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), y + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])];
   }
   function start(cv) {
+    if (cv.dataset.flowOn) return; cv.dataset.flowOn = "1";
     const pal = PAL[cv.dataset.palette || "mixed"] || PAL.mixed;
     if (window.FokoMotifs && FokoMotifs.has(cv.dataset.system)) return FokoMotifs.start(cv, cv.dataset.system, pal, ".42");
     const sys = SYS[cv.dataset.system || "pp"]; if (!sys) return;
@@ -451,6 +452,7 @@
     }
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (reduce) still(); }, 200); });
   }
+  window.FokoFlow = { start };
   const go = () => document.querySelectorAll("canvas.flow").forEach(start);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
 })();
