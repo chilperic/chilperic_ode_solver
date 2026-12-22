@@ -1,6 +1,7 @@
 """One integrated emblem: a germinating seedling built from his subjects.
 seed coat = code braces { }, the seed inside = a T cell, left cotyledon veins = a metabolic cycle,
-right cotyledon veins = a phylogeny, roots = gradient descent into a landscape (optimisation),
+right cotyledon veins = a phylogeny, roots write </> (code): the main root is the slash and descends a
+landscape by gradient steps (optimisation), ground = a fatty-acid chain (lipid metabolism),
 light = a control loop: summing junction, light in, feedback from the leaf."""
 import math, json, subprocess, glob
 from pathlib import Path
@@ -41,17 +42,23 @@ def along(px,py,L,ang,f,g):
     a=math.radians(ang);ux,uy=math.cos(a),math.sin(a);nx,ny=-uy,ux; return (px+L*f*ux+L*g*nx,py+L*f*uy+L*g*ny)
 def emblem(ox=0,oy=0):
     o=[]; cx=200+ox
-    # optimisation: landscape below ground, roots descend it
-    mx,my=232+ox,345+oy
+    # code: below ground the roots write </>. The main root is the slash; it descends a landscape by
+    # gradient steps (optimisation) to the gold minimum; two lateral roots bend into the angle brackets.
+    mx,my=cx-34,346+oy
     for k,(a,b) in enumerate(((78,30),(58,22),(40,15),(24,9),(11,4.5))):
-        o.append(f'<ellipse cx="{mx}" cy="{my}" rx="{a}" ry="{b}" fill="none" stroke="{TEAL}" stroke-opacity="{.18+.1*k:.2f}" stroke-width="1"/>')
-    o.append(f'<path d="M{cx-150} {250+oy}H{cx+150}" stroke="{CR}" stroke-opacity=".18" stroke-width="1"/>')
-    # roots: main root = gradient-descent path (polyline with steps), side roots fine
-    path=[(cx,282+oy),(cx+4,300+oy),(cx+14,314+oy),(cx+22,326+oy),(cx+28,336+oy),(mx,my)]
-    o.append(f'<path d="{P(path)}" stroke="{CR}" stroke-opacity=".85" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
+        o.append(f'<ellipse cx="{mx}" cy="{my}" rx="{a}" ry="{b}" fill="none" stroke="{TEAL}" stroke-opacity="{.16+.09*k:.2f}" stroke-width="1"/>')
+    # ground = a fatty-acid chain in skeletal form (the lipid project): a zigzag carbon backbone ending in COOH
+    zz=[(cx-138+i*17,(250 if i%2 else 243)+oy) for i in range(17)]
+    o.append(f'<path d="{P(zz)}" stroke="{CR}" stroke-opacity=".32" stroke-width="1.3" fill="none" stroke-linejoin="round"/>')
+    ex,ey=zz[-1]; o.append(f'<path d="M{ex} {ey}L{ex+9} {ey-12}M{ex+3} {ey+1}L{ex+12} {ey-11}M{ex} {ey}L{ex+15} {ey+3}" stroke="{CR}" stroke-opacity=".4" stroke-width="1.2" fill="none"/>')
+    ol=T('mono','O',9,ex+9,ey-14); oh=T('mono','OH',9,ex+17,ey+7)
+    o.append(f'<path d="{ol["d"]}" fill="{CR}" fill-opacity=".5"/><path d="{oh["d"]}" fill="{CR}" fill-opacity=".5"/>')
+    path=[(cx,284+oy),(cx-4,298+oy),(cx-11,311+oy),(cx-19,323+oy),(cx-26,334+oy),(mx,my)]
+    o.append(f'<path d="{P(path)}" stroke="{CR}" stroke-opacity=".9" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
     o.append(''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2" fill="{CR}"/>' for x,y in path[1:-1])+f'<circle cx="{mx}" cy="{my}" r="4.2" fill="{GOLD}"/>')
-    for sx,sy,ex,ey in ((cx-6,286,cx-34,318),(cx-3,292,cx-12,332),(cx+8,304,cx+40,312)):
-        o.append(f'<path d="M{sx} {sy+oy}Q{(sx+ex)/2-4:.0f} {(sy+ey)/2+oy+6:.0f} {ex} {ey+oy}" stroke="{CR}" stroke-opacity=".4" stroke-width="1.1" fill="none" stroke-linecap="round"/>')
+    # the brackets < and > stand either side of the root's slash
+    for (x0,ap,sg) in ((cx-54,cx-80,-1),(cx+20,cx+46,1)):
+        o.append(f'<path d="M{x0} {300+oy}L{ap} {322+oy}L{x0} {344+oy}" stroke="{GOLD}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
     # stem
     top=(cx,158+oy)
     o.append(f'<path d="M{cx} {246+oy}C{cx-6} {220+oy} {cx+7} {190+oy} {top[0]} {top[1]}" stroke="{LEAF}" stroke-width="6" fill="none" stroke-linecap="round"/>')
@@ -130,20 +137,22 @@ def emblem_svg(bg=True, light=False):
             f'{back}<g transform="translate(26 8) scale(.87)">{body}</g></svg>\n')
 
 def icon_svg():
-    """Small sizes: stem, the two cotyledons, the seed braces and the cell; no fine detail."""
-    o = [f'<rect width="64" height="64" rx="15" fill="{BG}"/>',
-         f'<path d="M32 46C31 39 33 31 32 25" stroke="{LEAF}" stroke-width="3.4" fill="none" stroke-linecap="round"/>',
-         f'<path d="{P(leafpts(32, 25, 25, -158, .46), True)}" fill="{LEAF}"/>',
-         f'<path d="{P(leafpts(32, 25, 25, -22, .46), True)}" fill="{LEAF2}"/>',
-         f'<path d="M23 42q-4 0-4 4t-3 4q3 0 3 4t4 4M41 42q4 0 4 4t3 4q-3 0-3 4t-4 4" stroke="{GOLD}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-         f'<circle cx="32" cy="50" r="5.2" fill="{VIO}" stroke="{PINK}" stroke-width="1.8"/>']
+    """Small sizes: the two cotyledons, the seed braces and the cell, and the roots' </> below; no fine detail."""
+    o = [f'<rect width="64" height="64" rx="15" fill="{BG}"/>', '<g transform="translate(0 -7)">',
+         f'<path d="M32 44C31 38 33 31 32 25" stroke="{LEAF}" stroke-width="3.4" fill="none" stroke-linecap="round"/>',
+         f'<path d="{P(leafpts(32, 25, 24, -158, .46), True)}" fill="{LEAF}"/>',
+         f'<path d="{P(leafpts(32, 25, 24, -22, .46), True)}" fill="{LEAF2}"/>',
+         f'<path d="M24 38q-3.5 0-3.5 3.5t-3 3.5q3 0 3 3.5t3.5 3.5M40 38q3.5 0 3.5 3.5t3 3.5q-3 0-3 3.5t-3.5 3.5" stroke="{GOLD}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+         f'<circle cx="32" cy="45" r="4.8" fill="{VIO}" stroke="{PINK}" stroke-width="1.7"/>', '</g>',
+         f'<path d="M24 50L19 55L24 60M40 50L45 55L40 60" stroke="{GOLD}" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+         f'<path d="M34.5 50L29.5 60" stroke="{CR}" stroke-width="2.1" stroke-linecap="round"/>']
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Codyledon"><title>Codyledon</title>{"".join(o)}</svg>\n'
 
 def lockup_svg(light=False):
     bgc = "#fbf8f2" if light else BG; ink = INK_LIGHT if light else CR
     o = [f'<rect width="1000" height="400" fill="{bgc}"/>', themed(emblem(10, 0), light)]
     g = T('fraunces', 'Codyledon', 96, 430, 222); o.append(f'<path d="{g["d"]}" fill="{ink}"/>')
-    t = T('mono', 'CODE · CELLS · PLANTS · EVOLUTION · OPTIMISATION · CONTROL', 11.5, 434, 262)
+    t = T('mono', 'CODE · CELLS · PLANTS · LIPIDS · EVOLUTION · OPTIMISATION · CONTROL', 11.5, 434, 262)
     o.append(f'<path d="{t["d"]}" fill="{"#5b6f78" if light else MUTE}"/>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-label="Codyledon"><title>Codyledon</title>{"".join(o)}</svg>\n'
 

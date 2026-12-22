@@ -83,7 +83,7 @@
   function spine() {
     const s = el('nav', 'at-spine at-top'); s.setAttribute('aria-label', 'Codyledon');
     const brand = el('a', 'at-brand'); brand.href = href('index.html');
-    const img = el('img'); img.src = href('assets/brand/codyledon-icon.svg'); img.alt = ''; brand.append(img, el('span', '', 'Codyledon'));
+    const img = el('img'); img.src = href('assets/brand/codyledon-icon.svg?v=2'); img.alt = ''; brand.append(img, el('span', '', 'Codyledon'));
     const open = (k) => () => { if (root.FokoMosaic) root.FokoMosaic.open(k); };
     const labs = el('button', 'at-labs'); labs.type = 'button'; labs.setAttribute('aria-haspopup', 'dialog');
     const ic = el('span', 'at-labs-ic'); for (let i = 0; i < 9; i++) ic.append(el('i')); labs.append(ic, el('span', '', 'Laboratories')); labs.onclick = open('all');

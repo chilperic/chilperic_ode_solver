@@ -5,7 +5,7 @@ globalThis.math=require(path.join(root,'site/assets/vendor/mathjs/math-15.2.0.js
 for(const f of ['core/ode.js','core/steady.js','core/sensitivity.js','core/studio-compute.js','models/model-cards.js','core/ask.js'])require(path.join(root,'site/src',f));
 const {CARDS}=globalThis.FokoModelCards;const A=globalThis.FokoAsk;let fail=0;const out=[];
 const ok=(c,msg)=>{if(!c)fail++;out.push((c?'PASS ':'FAIL ')+msg);};
-const py=process.env.PYTHON||'python3';let havePy=true;try{execFileSync(py,['-c','import scipy']);}catch{havePy=false;}
+const py=process.env.PYTHON||'python3';let havePy=true;try{execFileSync(py,['-c','import scipy'],{stdio:'ignore'});}catch{havePy=false;}
 for(const card of CARDS){
   const sim=A.simulate(card);ok(sim.result.ok&&sim.checks.every(c=>c.pass),`${card.id} simulate (${sim.record.settings.solverUsed}, ${sim.result.diagnostics.accepted} steps) checks: ${sim.checks.map(c=>c.text).join('; ')}`);
   if(havePy){const f=`/tmp/askpy/${card.id}.py`;fs.writeFileSync(f,A.pythonScript(card,sim.record));const r=JSON.parse(execFileSync(py,[f]).toString());
