@@ -435,7 +435,7 @@ html.atlas .at-spine.at-top{position:fixed; inset:0 0 auto 0; width:auto; height
 .at-top .at-labs{display:inline-flex; align-items:center; gap:9px; height:38px; padding:0 14px 0 10px; border-radius:11px; border:0; background:#fff; color:#06101f}
 .at-top .at-labs:hover{background:#e8f6ff}
 .at-labs-ic{display:grid; grid-template-columns:repeat(3,5px); gap:2px}
-.at-labs-ic i{width:5px; height:5px; border-radius:1.5px; background:#06101f; animation:at-ic 2.4s ease-in-out infinite}
+.at-labs-ic i{width:5px; height:5px; border-radius:1.5px; background:#06101f}
 .at-labs-ic i:nth-child(1){background:#14945a}.at-labs-ic i:nth-child(5){background:#1f7fd1}.at-labs-ic i:nth-child(9){background:#6d4ee8}.at-labs-ic i:nth-child(3){background:#d98a00}.at-labs-ic i:nth-child(7){background:#c2367f}
 .at-labs-ic i:nth-child(2){animation-delay:.2s}.at-labs-ic i:nth-child(4){animation-delay:.4s}.at-labs-ic i:nth-child(6){animation-delay:.6s}.at-labs-ic i:nth-child(8){animation-delay:.8s}
 @keyframes at-ic{0%,100%{transform:none}50%{transform:translateY(-2px)}}

@@ -224,7 +224,7 @@ def home():
            '<div class="at-plate-actions"><a class="at-btn primary" href="labs.html" data-mosaic="all">Open a laboratory</a><a class="at-btn" href="studio.html">Build your own model</a><a class="at-btn" href="examples.html">Model Atlas</a></div>'
            '<ul class="at-plate-meta"><li><b>40</b> laboratories</li><li><b>554</b> documented examples</li><li><b>0</b> installs: everything computes in this tab</li></ul></section>'
            '<section class="hm-wall" aria-labelledby="wall"><header><p class="at-sec-no">Every laboratory, live</p><h2 id="wall">Pick a window</h2>'
-           '<p>Each window runs a small simulation from its subject. Filter by subject and the others fall away.</p></header>'
+           '<p>Each window shows a simulation from its subject; hover a window to run it. Filter by subject or type to search.</p></header>'
            f'<div id="atlasMosaic" class="hm-grid">{tiles}</div></section>'
            '<section class="hm-research"><canvas class="flow" aria-hidden="true" data-system="venation" data-palette="ngold" data-alpha=".7" data-x=".8" data-scale="1"></canvas>'
            '<div><p class="at-sec-no">Current research</p><h2>Plant Logic &amp; Trait Design</h2>'

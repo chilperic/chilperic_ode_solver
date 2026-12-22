@@ -62,15 +62,15 @@
     if (e.here) a.setAttribute('aria-current', 'page');
     const bar = el('span', 'mz-bar'); bar.append(el('i'), el('i'), el('i'), el('code', '', e.p.replace(/\/index\.html$/, '/').replace(/\.html$/, '')));
     const view = el('span', 'mz-view'); const cv = el('canvas', 'flow');
-    Object.assign(cv.dataset, { system: e.m, palette: S[3], alpha: '.9' }); cv.setAttribute('aria-hidden', 'true'); view.append(cv);
+    Object.assign(cv.dataset, { system: e.m, palette: S[3], alpha: '.9', calm: '.mz-win' }); cv.setAttribute('aria-hidden', 'true'); view.append(cv);
     const cap = el('span', 'mz-cap'); const tag = el('small', 'mz-tag', S[0]); cap.append(tag, el('b', '', e.t), el('span', 'mz-desc', e.desc || ''));
     const go = el('span', 'mz-go', e.here ? 'You are here' : 'Open'); cap.append(go);
     a.append(bar, view, cap);
-    a.addEventListener('pointermove', (ev) => { if (reduce) return; const r = a.getBoundingClientRect(); const x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5; a.style.setProperty('--tx', (x * 8).toFixed(2) + 'deg'); a.style.setProperty('--ty', (-y * 8).toFixed(2) + 'deg'); });
+    a.addEventListener('pointermove', (ev) => { return; const r = a.getBoundingClientRect(); const x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5; a.style.setProperty('--tx', (x * 8).toFixed(2) + 'deg'); a.style.setProperty('--ty', (-y * 8).toFixed(2) + 'deg'); });
     a.addEventListener('pointerleave', () => { a.style.setProperty('--tx', '0deg'); a.style.setProperty('--ty', '0deg'); });
     return a;
   }
-  const startFlows = (scope) => { const go = () => scope.querySelectorAll('canvas.flow').forEach((c) => root.FokoFlow && root.FokoFlow.start(c)); if (root.FokoFlow) go(); else { if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=3'); d.head.append(s); } let n = 0; const iv = setInterval(() => { if (root.FokoFlow || ++n > 60) { clearInterval(iv); if (root.FokoFlow) go(); } }, 100); } };
+  const startFlows = (scope) => { const go = () => scope.querySelectorAll('canvas.flow').forEach((c) => root.FokoFlow && root.FokoFlow.start(c)); if (root.FokoFlow) go(); else { if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=4'); d.head.append(s); } let n = 0; const iv = setInterval(() => { if (root.FokoFlow || ++n > 60) { clearInterval(iv); if (root.FokoFlow) go(); } }, 100); } };
 
   /* filtering: windows that leave fall away, the rest slide (FLIP) to their new place */
   function filterWall(wall, key, q) {
@@ -90,7 +90,7 @@
       root.dispatchEvent(new Event('resize'));
       const n = wins.filter((w) => !w.hidden).length; const c = wall.parentElement.querySelector('.mz-count'); if (c) c.textContent = n + (n === 1 ? ' window' : ' windows');
     };
-    if (reduce || !leaving.length) settle(); else setTimeout(settle, 380);
+    if (reduce || !leaving.length) settle(); else setTimeout(settle, 160);
   }
 
   function build(opts = {}) {

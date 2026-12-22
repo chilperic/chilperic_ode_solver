@@ -16,10 +16,10 @@
 .mz-win{--c:#1f7fd1;--g:#6cc4ff;--tx:0deg;--ty:0deg;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;
   background:radial-gradient(120% 100% at 70% 0%,#17264f,#0a1228 70%);border:1px solid rgb(255 255 255 / .08);
   box-shadow:0 1px 0 rgb(255 255 255 / .06) inset,0 18px 36px -24px rgb(6 12 30 / .8);
-  transform:rotateX(var(--ty)) rotateY(var(--tx));transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s,border-color .25s,translate .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  transition:transform .2s ease,box-shadow .2s,border-color .2s,translate .28s ease-out,opacity .2s}
 .mz-win.mz-big{grid-column:span 2;grid-row:span 2}
 .mz-win.mz-wide{grid-column:span 2}
-.mz-win:hover,.mz-win:focus-visible{border-color:var(--g);box-shadow:0 0 0 1px var(--g),0 26px 50px -24px var(--c);outline:none}
+.mz-win:hover,.mz-win:focus-visible{transform:translateY(-2px);border-color:var(--g);box-shadow:0 0 0 1px var(--g),0 26px 50px -24px var(--c);outline:none}
 .mz-win[aria-current="page"]{border-color:var(--g)}
 .mz-bar{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;background:rgb(255 255 255 / .05);border-bottom:1px solid rgb(255 255 255 / .06);flex:none}
 .mz-bar i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255 / .18)}
@@ -38,10 +38,10 @@
 .mz-win:hover .mz-go,.mz-win:focus-visible .mz-go,.mz-win[aria-current="page"] .mz-go{opacity:1;transform:none}
 
 /* falling in: each window drops from above, tilted, and settles with a small bounce */
-@keyframes mz-fall{0%{opacity:0;transform:translateY(-110vh) rotate(var(--r))}70%{opacity:1;transform:translateY(10px) rotate(calc(var(--r) * -.15))}85%{transform:translateY(-4px) rotate(0)}100%{opacity:1;transform:none}}
-@keyframes mz-out{to{opacity:0;transform:translateY(60vh) rotate(calc(var(--r) * 2))}}
-.mz-win.mz-in{animation:mz-fall .8s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i) * 35ms)}
-.mz-win.mz-fall-out{animation:mz-out .38s cubic-bezier(.5,0,.9,.4) both;pointer-events:none}
+@keyframes mz-fall{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes mz-out{to{opacity:0;transform:scale(.97)}}
+.mz-win.mz-in{animation:mz-fall .32s ease-out both;animation-delay:calc(min(var(--i), 12) * 18ms)}
+.mz-win.mz-fall-out{animation:mz-out .16s ease-in both;pointer-events:none}
 .mz:not(:has(.mz-in)) .mz-win:not(.mz-in){opacity:0}
 @media (prefers-reduced-motion:reduce){.mz-win.mz-in,.mz-win.mz-fall-out{animation:none}.mz:not(:has(.mz-in)) .mz-win{opacity:1}}
 
