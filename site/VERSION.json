@@ -1,6 +1,6 @@
 {
-  "version": "80.21.0",
-  "release": "Stiff models now run in the browser: Rosenbrock 2(3) solver, Auto method that switches to it, tested against SciPy Radau; Robertson rate constants corrected",
+  "version": "80.22.0",
+  "release": "Ask a model: model cards with units and value sources, three questions on any model (simulate, steady states, sensitivity), run records and Python export; new subjects Plant water & energy, Metabolism & enzymes, Control",
   "built": "2026-12-22",
   "baseline_commit": "1f48d4c",
   "legacy_branch": "legacy/80.1.0-user-approved",

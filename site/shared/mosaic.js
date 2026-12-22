@@ -11,6 +11,9 @@
   /* subjects: label, colour on paper, glow on night, motif palette */
   const SUBJECTS = {
     living: ['Living systems', '#14945a', '#5be39a', 'ngreen'],
+    water: ['Plant water & energy', '#1f8a8a', '#6fe0d6', 'nteal'],
+    metabolism: ['Metabolism & enzymes', '#c27a00', '#ffc24d', 'ngold'],
+    control: ['Control', '#c2367f', '#ff7ac0', 'nrust'],
     evolution: ['Evolution', '#6d4ee8', '#a98bff', 'nviolet'],
     dynamics: ['Dynamics', '#1f7fd1', '#6cc4ff', 'nteal'],
     inference: ['Inference', '#c2367f', '#ff7ac0', 'nrust'],
@@ -34,6 +37,13 @@
   const PAGES = [
     ['Worked lessons', 'learn.html', 'Thirteen lessons with exercises', 'learn', 'phyllotaxis'], ['Scientific Mastery', 'mastery.html', 'The full career programme', 'learn', 'fern'],
     ['Handbook', 'book.html', 'The scientific reference', 'learn', 'venation'], ['Model Atlas', 'examples.html', '554 documented examples', 'learn', 'network'],
+    ['Ask a model', 'ask.html', 'One model, many questions: simulate, steady states, sensitivity, Python', 'authoring', 'phyllotaxis'],
+    ['Leaf energy balance', 'ask.html#model=leaf-energy&q=simulate', 'Radiation, convection, long-wave and transpiration set leaf temperature', 'water', 'venation'],
+    ['Stomata after a dry-air step', 'ask.html#model=stomata-vpd&q=simulate', 'Medlyn optimum with a lagging response: the water cost of slowness', 'water', 'venation'],
+    ['Enzyme with product inhibition', 'ask.html#model=mm-product&q=sensitivity', 'Michaelis–Menten kinetics slowed by its own product', 'metabolism', 'chains'],
+    ['Bistable autocatalysis', 'ask.html#model=schlogl&q=steady', 'Two stable states and the threshold between them', 'metabolism', 'bistable'],
+    ['Substrate channelling', 'ask.html#model=channel&q=simulate', 'Direct hand-over between two enzymes against loss to the bulk', 'metabolism', 'chains'],
+    ['Integral feedback', 'ask.html#model=integral-feedback&q=simulate', 'Why homeostasis returns exactly to its set point', 'control', 'hardex'],
     ['Research', 'research.html', 'Projects and preprints', 'about', 'plant'], ['Plant Logic & Trait Design', 'plant-logic.html', 'Research project pointer', 'about', 'phyllotaxis'],
     ['Methods & limitations', 'trust.html', 'What each claim rests on', 'about', 'galton'], ['Dr. Foko', 'cv.html', 'Profile and CVs', 'about', 'eigen'],
     ['Acknowledgements', 'contributors.html', 'People and sources', 'about', 'cells'], ['Contact', 'contact.html', 'Get in touch', 'about', 'brownian'],
@@ -43,17 +53,20 @@
     const I = root.FokoIntegration, here = location.pathname.replace(/^.*?\/site\//, '');
     const tools = (I && I.tools || []).map(([t, p, desc, g]) => ({ t, p, desc, s: GROUP[g] || 'teaching', m: MOTIF[p] || 'pp' }));
     const pages = PAGES.map(([t, p, desc, s, m]) => ({ t, p, desc, s, m }));
-  const ORDER = ['living', 'evolution', 'dynamics', 'authoring', 'inference', 'ml', 'maths', 'learn', 'about', 'teaching'];
+  const ORDER = ['living', 'water', 'metabolism', 'evolution', 'dynamics', 'control', 'authoring', 'inference', 'ml', 'maths', 'learn', 'about', 'teaching'];
     const all = [...tools, ...pages].map((e, i) => ({ e, i })).sort((a, b) => ORDER.indexOf(a.e.s) - ORDER.indexOf(b.e.s) || a.i - b.i).map((x) => x.e);
     all.forEach((e) => { e.here = e.p === here; });
     return all;
   }
   const el = (tag, cls, text) => { const n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
-  const HERO = { living: 'phyllotaxis', evolution: 'phylogeny', dynamics: 'lorenz', authoring: 'fern', inference: 'galton', ml: 'network', maths: 'eigen', learn: 'venation', about: 'turing', teaching: 'brownian' };
+  const HERO = { water: 'venation', metabolism: 'chains', control: 'hardex', living: 'phyllotaxis', evolution: 'phylogeny', dynamics: 'lorenz', authoring: 'fern', inference: 'galton', ml: 'network', maths: 'eigen', learn: 'venation', about: 'turing', teaching: 'brownian' };
   /* one line per subject, shown beside it in the map */
   const ABOUT = {
     living: 'Plants, leaves, cells and metabolism as working models.',
+    water: 'Leaf temperature, stomata and the water a leaf spends for its carbon.',
+    metabolism: 'Enzyme kinetics, switches and channelling, with their steady states.',
+    control: 'Feedback, set points and the control a cell or a plant can afford.',
     evolution: 'Populations, selection and the paths evolution can take.',
     dynamics: 'Equations in time: noise, steady states, bifurcations.',
     authoring: 'Write your own model, run it and export it.',
@@ -64,7 +77,7 @@
     about: 'The research, the methods behind each claim, the people.',
     teaching: 'Small reductions of big models, made for teaching.',
   };
-  const ORDER = ['living', 'evolution', 'dynamics', 'authoring', 'inference', 'ml', 'maths', 'learn', 'about', 'teaching'];
+  const ORDER = ['living', 'water', 'metabolism', 'evolution', 'dynamics', 'control', 'authoring', 'inference', 'ml', 'maths', 'learn', 'about', 'teaching'];
   const startFlows = (scope) => { const go = () => scope.querySelectorAll('canvas.flow').forEach((c) => root.FokoFlow && root.FokoFlow.start(c)); if (root.FokoFlow) go(); else { if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=4'); d.head.append(s); } let n = 0; const iv = setInterval(() => { if (root.FokoFlow || ++n > 60) { clearInterval(iv); if (root.FokoFlow) go(); } }, 100); } };
 
   /* The seed map: subjects grow along a stem on the left (ten choices, nothing else);

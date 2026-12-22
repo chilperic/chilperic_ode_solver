@@ -99,8 +99,8 @@
     prof.append(ph); prof.onclick = () => d.querySelector('.foko-profile-trigger')?.click();
     s.append(brand, labs, quick, here, el('span', 'at-flex'), find, saved, prof);
     d.body.prepend(s);
-    if (!d.querySelector('link[href*="shared/mosaic.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = href('shared/mosaic.css?v=5'); d.head.append(l); }
-    if (!d.querySelector('script[src*="shared/mosaic.js"]')) { const sc = el('script'); sc.src = href('shared/mosaic.js?v=5'); d.head.append(sc); }
+    if (!d.querySelector('link[href*="shared/mosaic.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = href('shared/mosaic.css?v=6'); d.head.append(l); }
+    if (!d.querySelector('script[src*="shared/mosaic.js"]')) { const sc = el('script'); sc.src = href('shared/mosaic.js?v=6'); d.head.append(sc); }
   }
 
 

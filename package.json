@@ -1,10 +1,10 @@
 {
   "name": "fokolab-integrated-update",
-  "version": "80.21.0",
+  "version": "80.22.0",
   "private": true,
   "description": "Static FokoLab application; Node is used only for optional developer verification.",
   "scripts": {
-    "test": "node tests/preservation-regression.mjs && node tests/additive-smoke.mjs && node tests/stiff-solver.mjs",
+    "test": "node tests/preservation-regression.mjs && node tests/additive-smoke.mjs && node tests/stiff-solver.mjs && node tests/ask-cards.mjs",
     "inventory": "node tools/release_inventory.mjs",
     "test:python": "python3 tests/python_comparison.py",
     "test:browser": "python3 tests/browser_regression.py"
