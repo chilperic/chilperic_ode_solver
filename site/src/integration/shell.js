@@ -55,3 +55,4 @@ function boot(){
 }
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })(globalThis);
+
