@@ -1,0 +1,58 @@
+% Graph-paper notebook style for the CVs and letters of Dr. Chilperic Armel Foko Kuate.
+% XeLaTeX only. Headings: Caveat (handwriting). Text: Nunito. Both are bundled in fonts/ (SIL OFL).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{graphbook}[2026/12/22 Graph-paper CV style]
+\RequirePackage[a4paper,left=74bp,right=40bp,top=33bp,bottom=52bp,footskip=26bp,headheight=0pt,headsep=0pt]{geometry}
+\RequirePackage{fontspec,xcolor,graphicx,enumitem,needspace,lastpage,fancyhdr,microtype,tikz,eso-pic}
+\RequirePackage[colorlinks=true]{hyperref}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Nunito}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\heavy{Nunito-ExtraBold}[Path=fonts/,Extension=.ttf]
+\newfontfamily\hand{Caveat-Bold}[Path=fonts/,Extension=.ttf]
+\definecolor{Paper}{HTML}{FCFDFE}\definecolor{Grid}{HTML}{E9EFF4}\definecolor{Margin}{HTML}{D98C8C}
+\definecolor{Strip}{HTML}{FFF8D3}\definecolor{Ink}{HTML}{192C3A}\definecolor{Navy}{HTML}{234B7A}
+\definecolor{Green}{HTML}{225F51}\definecolor{Slate}{HTML}{384859}
+\hypersetup{urlcolor=Navy,linkcolor=Navy,pdfauthor={Dr. Chilperic Armel Foko Kuate}}
+% ---- page: squared paper and the red margin line
+\AddToShipoutPictureBG{\begin{tikzpicture}[remember picture,overlay,x=1bp,y=1bp,shift={(current page.south west)}]
+  \fill[Paper] (0,0) rectangle (596,843);
+  \draw[Grid,line width=.4bp] foreach \i in {0,...,42} {(\i*13.95,0) -- ++(0,843)} foreach \i in {0,...,60} {(0,\i*13.95) -- ++(596,0)};
+  \draw[Margin,line width=1bp] (57.75,0) -- (57.75,843);
+\end{tikzpicture}}
+% ---- text
+\newcommand{\BodySize}{\fontsize{10}{12.1}\selectfont}
+\newcommand{\SmallSize}{\fontsize{9.4}{11.6}\selectfont}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.6pt}\raggedbottom\raggedright
+\hyphenpenalty=2000 \clubpenalty=10000 \widowpenalty=10000
+\setlist[itemize]{leftmargin=12pt,labelsep=6pt,labelwidth=6pt,itemsep=1.2pt,topsep=1.5pt,parsep=0pt,partopsep=0pt,label={\color{Navy}\textbullet}}
+\newcommand{\PageWord}{p.}
+\newcommand{\PageTotal}{\pageref*{LastPage}} % a combined file can point this at the last page of each part
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\fontsize{9}{11}\selectfont\color{Slate}Dr.\ Chilperic Armel Foko Kuate\enspace·\enspace\href{https://chilperic.github.io/}{Portfolio}\ifx\Updated\undefined\else\enspace·\enspace\Updated\fi}
+\fancyfoot[R]{{\hand\fontsize{12}{12}\selectfont\color{Slate}\PageWord\ \thepage\ / \PageTotal}}
+% ---- header block: \cvhead{handwritten line}{role}{sub-line}{contact line 1}
+\newif\ifphoto \ifdefined\WithPhoto\phototrue\else\photofalse\fi
+\newcommand{\Links}{\href{https://chilperic.github.io/}{Portfolio}\enspace/\enspace\href{https://github.com/chilperic}{GitHub}\enspace/\enspace\href{https://orcid.org/0000-0002-0140-7588}{ORCID}}
+\newcommand{\cvhead}[4]{\BodySize\color{Ink}%
+  \ifphoto\begin{minipage}[b]{\dimexpr\linewidth-84bp}\raggedright\else\begin{minipage}[b]{\linewidth}\raggedright\fi
+  {\hand\fontsize{17}{19}\selectfont\color{Navy}#1\par}\vspace{2pt}
+  {\heavy\fontsize{22.8}{26}\selectfont Dr.\ Chilperic Armel Foko Kuate\par}\vspace{1pt}
+  {\bfseries\fontsize{12.2}{15}\selectfont\color{Navy}#2\par}
+  {\SmallSize\color{Slate}#3\par}\vspace{3pt}
+  {\setlength{\fboxsep}{3bp}\colorbox{Strip}{\parbox{\dimexpr\linewidth-6bp}{\fontsize{8.8}{11}\selectfont\color{Slate}#4\\\Links}}}
+  \end{minipage}%
+  \ifphoto\hfill\begin{tikzpicture}[baseline=(p.south),x=1bp,y=1bp]
+    \node[inner sep=3bp,fill=white,draw=Grid!80!Slate,line width=.5bp] (p) {\includegraphics[width=66bp]{profile_photo.png}};
+    \fill[Strip!80!Margin,opacity=.75,rotate around={-5:(p.north)}] ([xshift=-15bp,yshift=-4bp]p.north) rectangle ([xshift=15bp,yshift=5bp]p.north);
+  \end{tikzpicture}\fi\par\vspace{5pt}}
+% ---- sections and entries
+\renewcommand{\section}[1]{\Needspace{5\baselineskip}\vspace{7pt}\pdfbookmark[1]{#1}{#1}%
+  {\leavevmode\llap{\makebox[0pt][c]{\hand\fontsize{16}{16}\selectfont\color{Margin}+}\hspace{16.25bp}}\hand\fontsize{18}{19}\selectfont\color{Navy}#1\par}\nopagebreak\vspace{0pt}}
+\newcommand{\entry}[3]{\Needspace{4\baselineskip}\vspace{3.5pt}{\bfseries\color{Navy}#1}\hfill\mbox{\color{Slate}#2}\par\nopagebreak\vspace{-1.6pt}{\SmallSize\color{Slate}#3\par}\nopagebreak}
+\newcommand{\Gap}{1pt} % extra space between skills; the three-page editions use more
+\newcommand{\skill}[3]{\Needspace{3\baselineskip}\vspace{\Gap}{\bfseries\color{Green}#1}\par\nopagebreak\vspace{-1.6pt}{\bfseries #2}\par\nopagebreak\vspace{-1.6pt}#3\par}
+\newcommand{\evidence}[3]{\Needspace{3\baselineskip}\vspace{\Gap}{\bfseries\color{Green}#1.}\enspace#2\par\nopagebreak\vspace{-1.6pt}{\SmallSize\color{Slate}#3\par}}
+\newcommand{\fact}[2]{\textbf{#1:} #2\par}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\gh}[2]{\href{https://github.com/chilperic/#1}{#2}}
+\endinput

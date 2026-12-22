@@ -1,6 +1,6 @@
 # CV editions — Dr. Chilperic Armel Foko Kuate
 
-**CV content updated: 4 October 2026. README updated: 5 October 2026.**
+**CV content, design and README updated: 22 December 2026.**
 
 | Edition | Without photo | With photo | Length |
 | --- | --- | --- | --- |
@@ -10,22 +10,21 @@
 
 These PDFs are ready to read or send; no document-building software is required. Each photo/no-photo pair has the same substantive content. The industry edition foregrounds modelling, scientific software and data analysis; the academic edition includes a fuller research and publication record.
 
-The existing supplied portrait is included without retouching or cropping. Its PNG conversion is lossless and its proportions are retained in the PDF. Education is reverse chronological; both master's degrees are labelled MSc; Baccalauréat 2009 is included. The Dr. title, resumed CCB appointment and visible update date are retained. Ongoing training is not described as a completed qualification.
+The supplied portrait is included without retouching or cropping. Education is reverse chronological; Baccalauréat 2009 is included. The visible update date is in the footer. Ongoing training is not described as a completed qualification.
 
 ## Editable sources
 
-Matching `.tex` files and `profile_photo.png` are in [sources/](sources/). To rebuild, use XeLaTeX with the Lato font and packages named in the source installed locally. Font binaries are not distributed.
+Everything is in [sources/](sources/): one `.tex` file per edition, `graphbook.sty` (the graph-paper style, with Caveat handwriting headings and Nunito text), `cv-common.tex` (facts shared by the English editions, so a date or publication is changed once) and the fonts (SIL Open Font License, licence files included). The German edition keeps its own text.
 
 ```bash
 cd sources
-xelatex -interaction=nonstopmode -halt-on-error industry_cv_with_photo.tex
-xelatex -interaction=nonstopmode -halt-on-error industry_cv_with_photo.tex
+xelatex industry_cv_with_photo.tex   # run three times so the page totals settle
 ```
 
-Substitute the matching source filename for another edition. Compile from this directory so that the portrait path resolves.
+`python3 tools/build_cvs.py` from the repository root rebuilds every edition, the copies in `assets/cv` and `docs`, and the hashes below; `--personal PATH` also refreshes `professional_cv` in the personal site.
 
 ## Verification
 
-[downloads.json](downloads.json) records all six filenames, PDF and source SHA-256 hashes, portrait provenance and page counts. The CV build checked source integrity, compilation, expected page counts, qualification labels, text overflow and presence/absence of the photograph. These document checks do not independently verify every biographical claim.
+[downloads.json](downloads.json) records all six filenames, PDF and source SHA-256 hashes, portrait provenance and page counts. The build stops on compilation errors, text overflow, missing characters or undefined references; pages were also inspected by eye. These document checks do not independently verify every biographical claim.
 
-The platform update preserves these verified PDFs and sources byte-for-byte. The website catalog is [../cv.html](../cv.html). Updating a CV or a README is not, by itself, evidence that the complete scientific application was deployed.
+The website catalog is [../cv.html](../cv.html). Updating a CV or a README is not, by itself, evidence that the complete scientific application was deployed.

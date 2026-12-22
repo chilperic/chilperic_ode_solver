@@ -1,0 +1,80 @@
+% Facts shared by every English edition. Change them here once; the German edition mirrors them.
+\newcommand{\Email}{\href{mailto:chilpericarmel@gmail.com}{chilpericarmel@gmail.com}}
+\newcommand{\Sep}{\enspace|\enspace}
+\newcommand{\LanguagesLine}{French (native), English (proficient), German (B1)}
+\newcommand{\App}{\gh{chilperic_ode_solver}{Codyledon}}
+\newif\ifshort   % \shorttrue: compact experience
+\newif\ifbacc    % \bacctrue: lists the Baccalauréat
+\newif\ifmethods % \methodstrue: adds the methods bullets
+
+\newcommand{\BeforePostdoc}{} % an edition can put a page break here
+\newcommand{\Experience}{\section{Professional experience}
+\entry{Research Associate (Wissenschaftlicher Mitarbeiter)}{Oct 2026–present}{Computational Cell Biology, Heinrich Heine University Düsseldorf}
+\begin{itemize}
+\item Develop mechanistic models linking crop traits, temperature, soil water and photosynthetic carbon gain.
+\ifmethods\item Build a soil-to-leaf season model and a C3–C4 leaf model to test trait selection under nitrogen, water and heat limits, with predictions fixed before each run.
+\else\item Formulate numerical comparisons to understand which physiological assumptions determine the simulated responses.\fi
+\end{itemize}
+\entry{Independent research and scientific software development}{Nov 2025–Sep 2026}{Düsseldorf, Germany}
+\begin{itemize}
+\item Developed Codyledon (formerly FokoLab), a browser-based environment for defining mathematical models, varying inputs, visualising numerical trajectories and supporting statistical analysis.
+\item Prepared public research repositories with modular source, executable examples, test infrastructure and reproducibility instructions.\ifshort\else{} Preserved original code for provenance; distinguished numerical checks from scientific validation.\fi
+\end{itemize}
+\BeforePostdoc\entry{Postdoctoral Researcher}{Nov 2022–Oct 2025}{CEPLAS / Computational Cell Biology, Heinrich Heine University Düsseldorf}
+\begin{itemize}
+\item Developed a coupled leaf model linking carbon assimilation, energy balance, stomatal conductance and water supply in the group of Martin J. Lercher.
+\ifmethods\item Combined Sobol sensitivity, simulation ensembles and CMA-ES optimisation across contrasting climates to identify influential traits and physiological trade-offs along the C3–C4 continuum.
+\else\item Used Python, CasADi/IPOPT and sensitivity analysis to compare physiological and environmental scenarios along the C3–C4 continuum.\fi
+\ifshort\item Worked with modelling and experimental scientists; supervised two MSc and two BSc projects.
+\else\item Worked with modelling and experimental scientists and student researchers to formulate questions, test assumptions and interpret numerical outputs; the HHU supervision record comprises two MSc and two BSc projects.\fi
+\end{itemize}
+\entry{Marie Skłodowska-Curie Doctoral Researcher}{Aug 2019–Aug 2022}{PoLiMeR ITN, Heinrich Heine University Düsseldorf}
+\begin{itemize}
+\item Formulated a four-pool ODE model of hepatic fatty-acid metabolism, derived conditions for multiple equilibria and examined local stability and parameter dependence.
+\item Fitted a separate kinetic synthesis model to three experimentally measured fatty-acid time courses\ifshort.\else; examined where a reduced rate law accurately described the fitted kinetics.\fi
+\item Published a first-author review of enzyme kinetic measurements and co-authored a study on differentiable constraint-based metabolic modelling.
+\end{itemize}
+\entry{Research Fellow}{Nov 2017–Mar 2019}{African Institute for Mathematical Sciences, Cameroon and Rwanda}
+\begin{itemize}
+\item Developed deterministic, delay, branching-process and master-equation models of T-cell proliferation and loss.
+\item Investigated inference from generation-structured counts in R; taught applied mathematics, stochastic processes and scientific computing.
+\end{itemize}}
+
+\newcommand{\Portfolio}{\section{Research and software portfolio}
+\textbf{Biochemical kinetics and stability}: \gh{fatty-acid-denovo-synthesis-model}{Synthesis model}; \gh{fatty-acid-metabolism-bistability}{bistability model}.\par
+\textbf{Population modelling}: \gh{tcell-proliferation-models}{T-cell R models and examples}; 2016 thesis comparisons use synthetic observations.\par
+\textbf{Coupled plant physiology}: \gh{photosynthesis-climate-adaptation-model}{Scientific Python model and analysis repository}; collaborative physiological research.\par
+\textbf{Independent scientific software}: \gh{chilperic_ode_solver}{Codyledon source, documented examples and checks}; active development.\par}
+
+\newcommand{\Education}{\section{Education}
+\entry{PhD in Quantitative and Theoretical Biology}{2019–2023}{Heinrich Heine University Düsseldorf}
+\ifshort Dissertation on dynamic modelling of fatty-acid synthesis and metabolism. Defended 7 March 2023.\par
+\else Dissertation: dynamic computational modelling of fatty-acid synthesis in the liver and qualitative analysis of fatty-acid metabolism. Defended 7 March 2023; supervisor Oliver Ebenhöh, co-supervisor Adélaïde Raguin.\par\fi
+\entry{Master in Mathematics and Fundamental Applications}{2017–2019}{University of Yaoundé I, Cameroon}
+\ifshort Modelling specialisation; thesis on mathematical models of cell populations.\par
+\else Modelling specialisation; thesis on mathematical models of cell populations; numerical analysis, dynamical systems and inverse problems.\par\fi
+\entry{MSc in Mathematical Sciences (Distinction)}{2015–2016}{AIMS Ghana / University of Cape Coast, Ghana}
+\ifshort Reverse-engineering of T-cell proliferation dynamics.\par
+\else Reverse-engineering of T-cell proliferation dynamics; Smith–Martin and Cyton models, individual simulation and model comparison.\par\fi
+\entry{BSc in Mathematics}{2009–2012}{University of Douala, Cameroon}
+\ifshort\else Analysis, algebra and geometry; broader mathematical training in PDEs, optimisation and statistics.\par\fi
+\ifbacc\entry{Baccalauréat}{2009}{Collège La Confiance, Bafoussam, Cameroon}\fi}
+
+\newcommand{\Publications}{\section{Publications and preprint}
+\begin{itemize}
+\item \textbf{Foko Kuate, C. A.}, Ebenhöh, O., Bakker, B. M. and Raguin, A. (2023). Kinetic data for modeling the dynamics of the enzymes involved in animal fatty acid synthesis. \textit{Bioscience Reports} 43(7), BSR20222496. \doi{10.1042/BSR20222496}. First-author review.
+\item Wilken, S. E., Besançon, M., Kratochvíl, M., \textbf{Foko Kuate, C. A.}, Trefois, C., Gu, W. and Ebenhöh, O. (2022). Interrogating the effect of enzyme kinetics on metabolism using differentiable constraint-based models. \textit{Metabolic Engineering} 74, 72–82. \doi{10.1016/j.ymben.2022.09.002}.
+\item Dourado, H., \textbf{Foko Kuate, C. A.}, Liebermeister, W. and Lercher, M. J. (2025). Growth Mechanics and the emergence of metabolic oscillations in growing cells. \textit{bioRxiv}, preprint. \doi{10.1101/2025.06.24.661369}.
+\end{itemize}}
+
+\newcommand{\Teaching}{\section{Teaching, supervision and service}
+More than 200 hours of teaching across AIMS and HHU in mathematics, modelling, stochastic processes and scientific computing. Supervision of two MSc and two BSc research projects at HHU. Early Career Researchers’ Representative, PoLiMeR doctoral training network.\par}
+
+\newcommand{\TrainingExtra}{}
+\newcommand{\Training}{\section{Selected training and recognition}
+\fact{2023}{Hands-on Optimal Control with CasADi, Leuven.}
+\fact{2021}{Advanced AI and Data Science Workshop, HeiCAD.}
+\fact{2019–2022}{Marie Skłodowska-Curie ITN fellowship, PoLiMeR.}
+\TrainingExtra
+\fact{2017–2019}{Post-AIMS Research Bursary.}
+\fact{2016}{F. K. A. Allotey Meritorious Award / Best Student; AIMS Ghana Hackathon Winner.}}
