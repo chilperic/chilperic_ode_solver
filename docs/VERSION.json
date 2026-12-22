@@ -1,8 +1,8 @@
 {
-  "version": "80.23.0",
-  "release": "Research: every graphical abstract redrawn in the three-acts design; research page and the four project pages rebuilt in the night style",
+  "version": "80.24.0",
+  "release": "New Codyledon logo: a T-cell lineage, an optimisation route and a fatty-acid chain write </> under two cotyledons; one mark family across the research pages",
   "built": "2026-12-22",
-  "baseline_commit": "1f48d4c",
+  "baseline_commit": "607951a",
   "legacy_branch": "legacy/80.1.0-user-approved",
   "distribution": "GitHub Pages",
   "updated": "2026-12-22",

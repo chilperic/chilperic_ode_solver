@@ -14,7 +14,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "3"
+V = "4"
 PAGES = {
     "research/tcell-proliferation.html": dict(c="tc", scale="Cells · MSc research, AIMS Ghana", abstract="tcell/tcell-scientific-abstract.svg",
                                               q="How fast do T cells divide, and when do they die?"),
@@ -103,7 +103,7 @@ def build(rel, cfg):
 <meta name="description" content="{desc['content'] if desc else title}"/>
 <title>{text_fix(title)} · Research · Codyledon</title>
 <link rel="icon" href="../assets/brand/codyledon-icon.svg" type="image/svg+xml"/>
-<script src="../src/integration/registry.js"></script><script src="../src/integration/transfer.js"></script><script defer="" src="../src/integration/shell.js"></script><link rel="stylesheet" href="../shared/platform.css?v=6054fa956e0d"/><script src="../shared/platform.js?v=1918f619f267"></script><link rel="stylesheet" href="../shared/foko-design.css?v=2026.12.22c"/><link rel="stylesheet" href="../shared/atlas.css?v=7"/><script defer src="../shared/atlas.js?v=10"></script>
+<script src="../src/integration/registry.js"></script><script src="../src/integration/transfer.js"></script><script defer="" src="../src/integration/shell.js"></script><link rel="stylesheet" href="../shared/platform.css?v=6054fa956e0d"/><script src="../shared/platform.js?v=1918f619f267"></script><link rel="stylesheet" href="../shared/foko-design.css?v=2026.12.22c"/><link rel="stylesheet" href="../shared/atlas.css?v=8"/><script defer src="../shared/atlas.js?v=11"></script>
 <link rel="stylesheet" href="../styles/research-acts.css?v={V}"/>
 </head>
 <body data-foko-integrated="true" data-lab="research" data-page-key="research" data-subject="research">

@@ -182,6 +182,11 @@ def social_svg():
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">{"".join(o)}</svg>\n'
 
 if __name__ == "__main__":
+    # Retired 22 Dec 2026: the logo now comes from chilperic.github.io tools/logo_family.py --codyledon <this repo>,
+    # which imports T() (outlined text) from here. The first seedling emblem can still be written with --old.
+    import sys
+    if "--old" not in sys.argv:
+        sys.exit("retired: run tools/logo_family.py in chilperic.github.io (or pass --old)")
     files = {"codyledon-emblem.svg": emblem_svg(), "codyledon-emblem-clear.svg": emblem_svg(bg=False),
              "codyledon-emblem-clear-light.svg": emblem_svg(bg=False, light=True), "codyledon-icon.svg": icon_svg(),
              "codyledon-lockup-dark.svg": lockup_svg(), "codyledon-lockup.svg": lockup_svg(True), "codyledon-social.svg": social_svg()}
