@@ -78,7 +78,7 @@
 <label><span>t start</span><input id="sensitivityT0" step="any" type="number"/></label>
 <label><span>t end</span><input id="sensitivityT1" step="any" type="number"/></label>
 <label><span>Reported points</span><input id="sensitivityPoints" min="2" step="1" type="number"/></label>
-<label><span>Browser solver</span><select id="sensitivitySolver"><option value="rk45">RK45 adaptive</option><option value="rk4">RK4 fixed</option><option value="heun_adaptive">Heun adaptive</option></select></label>
+<label><span>Browser solver</span><select id="sensitivitySolver"><option value="auto">Auto (stiff when needed)</option><option value="rosenbrock">Rosenbrock stiff</option><option value="rk45" selected>RK45 adaptive</option><option value="rk4">RK4 fixed</option><option value="heun_adaptive">Heun adaptive</option></select></label>
 <label><span>Relative tolerance</span><input id="sensitivityRtol" step="any" type="number"/></label>
 <label><span>Absolute tolerance</span><input id="sensitivityAtol" step="any" type="number"/></label>
 <label><span>Fixed step</span><input id="sensitivityStepSize" placeholder="auto or 0.01" type="text"/></label>
@@ -153,7 +153,7 @@
 <section aria-label="Exports" class="exports-card v72-inspector-card" id="exportsBlock" role="region"><div class="v72-card-head"><div><p class="v72-eyebrow">Reproducibility</p><h2>Export</h2></div></div><div class="export-row"><button class="secondary" id="saveSensitivitySession" type="button">Save session</button><button class="secondary" id="restoreSensitivitySession" type="button">Restore session</button><button class="secondary" id="copySensitivityShareUrl" type="button">Copy share URL</button><button class="secondary" id="exportSensitivityCsv" type="button">Summary CSV</button><button class="secondary" id="exportSensitivityJson" type="button">Result JSON</button><button class="secondary" id="exportSensitivityModel" type="button">Model JSON</button><button class="secondary" id="exportSensitivityPython" type="button">Python validation</button></div><p class="note">Sessions store model and numerical settings, not cached evidence. Restored configurations must be rerun.</p></section>
 </section>
 </main></div>
-<script defer="" src="src/core/numerical-inputs.js?v=79.2.0"></script>
+<script defer="" src="src/core/numerical-inputs.js?v=80.21.0"></script>
 <script defer="" src="src/models/sensitivity-presets.js?v=79.2.0"></script>
 <script defer="" src="src/core/sensitivity.js?v=79.2.0"></script>
 <script defer="" src="src/v72/sensitivity-workspace.js?v=79.2.0"></script>

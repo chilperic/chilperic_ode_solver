@@ -87,7 +87,7 @@
     const initialStep = optionalPositive(config.initialStep, 'Initial step', { max: time[1] - time[0] });
     const stepSize = optionalPositive(config.stepSize, 'Fixed step', { max: time[1] - time[0] });
     const method = String(config.method || 'rk45').toLowerCase();
-    const browser = new Set(['rk45', 'rk45_adaptive', 'rk5', 'rk5_fixed', 'rk4', 'heun_adaptive', 'heun', 'heun_fixed', 'euler']);
+    const browser = new Set(['auto', 'rosenbrock', 'rk45', 'rk45_adaptive', 'rk5', 'rk5_fixed', 'rk4', 'heun_adaptive', 'heun', 'heun_fixed', 'euler']);
     const exportOnly = new Set(['radau', 'bdf', 'lsoda', 'dop853']);
     if (!browser.has(method) && !exportOnly.has(method)) fail(`Unknown ODE method: ${method}.`);
     if (exportOnly.has(method)) fail(`${method.toUpperCase()} is export-only. Choose a browser RK method or export the model to Python.`);

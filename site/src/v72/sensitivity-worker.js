@@ -3,9 +3,9 @@
  */
 'use strict';
 importScripts('../../assets/vendor/mathjs/math-15.2.0.js?v=78.2.0');
-importScripts('../core/ode.js?v=81.1');
+importScripts('../core/ode.js?v=80.21.0');
 importScripts('../core/sensitivity.js?v=78.2.0');
-importScripts('../core/numerical-inputs.js?v=78.2.0');
+importScripts('../core/numerical-inputs.js?v=80.21.0');
 
 function stableParameterKey(params) {
   return Object.keys(params).sort().map(name => `${name}:${Number(params[name]).toPrecision(17)}`).join('|');

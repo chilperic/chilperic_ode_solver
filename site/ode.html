@@ -129,7 +129,7 @@
 <details id="advanced">
 <summary>Advanced numerical settings</summary>
 <div class="advanced-grid" id="odeNumerics">
-<label><span>Solver</span><select id="method"><optgroup label="Browser solvers"><option value="rk45">RK45 adaptive</option><option value="rk5">RK5 fixed</option><option value="rk4">RK4 fixed</option><option value="heun_adaptive">Heun adaptive</option><option value="heun">Heun fixed</option><option value="euler">Euler fixed</option></optgroup><optgroup label="Python export only"><option value="dop853">DOP853</option><option value="radau">Radau stiff</option><option value="bdf">BDF stiff</option><option value="lsoda">LSODA auto stiff</option></optgroup></select></label>
+<label><span>Solver</span><select id="method"><optgroup label="Browser solvers"><option value="auto" selected>Auto (switches to stiff when needed)</option><option value="rosenbrock">Rosenbrock 2(3) stiff</option><option value="rk45">RK45 adaptive</option><option value="rk5">RK5 fixed</option><option value="rk4">RK4 fixed</option><option value="heun_adaptive">Heun adaptive</option><option value="heun">Heun fixed</option><option value="euler">Euler fixed</option></optgroup><optgroup label="Python export only"><option value="dop853">DOP853</option><option value="radau">Radau stiff</option><option value="bdf">BDF stiff</option><option value="lsoda">LSODA auto stiff</option></optgroup></select></label>
 <label><span>plot points</span><input id="points" max="20000" min="20" type="number" value="800"/></label>
 <label><span title="Fixed step size for fixed-step methods. Use auto unless you know the scale.">fixed step h</span><input id="stepSize" placeholder="auto or 0.01" type="text" value="auto"/></label>
 <label><span>initial step</span><input id="initialStep" placeholder="auto or 0.01" type="text" value="auto"/></label>
@@ -235,7 +235,7 @@
 <details class="plot-evidence"><summary>Analysis info</summary><p>This view is computed from the same run and does not invoke an undocumented second solver.</p></details>
 </article>
 </div>
-<p class="info-strip" id="plotHint">For stiff systems, export Python to use BDF, Radau, or LSODA locally.</p>
+<p class="info-strip" id="plotHint">Stiff systems run here with the Rosenbrock solver (Auto picks it when needed). Export Python to check against SciPy Radau, BDF or LSODA.</p>
 </div>
 </section>
 </section>
@@ -298,8 +298,8 @@
 <script defer="" src="src/v72/ode-workspace.js?v=79.2.0"></script>
 <script defer="" src="src/core/model-ir.js?v=79.2.0"></script>
 <script defer="" src="src/core/model-import.js?v=79.2.0"></script>
-<script defer="" src="src/core/numerical-inputs.js?v=79.2.0"></script>
-<script defer="" src="src/app.js?v=79.2.0"></script>
+<script defer="" src="src/core/numerical-inputs.js?v=80.21.0"></script>
+<script defer="" src="src/app.js?v=80.21.0"></script>
 <script defer="" src="src/model-validator.js?v=79.2.0"></script>
 <script defer="" src="src/model-session.js?v=79.2.0"></script>
 <script defer="" src="src/v72/scientific-registry.js?v=79.2.0"></script><script defer="" src="src/models/search-index.js?v=79.2.0"></script><script defer="" src="src/v76/app-shell.js?v=b5b8af9ef5e2"></script>

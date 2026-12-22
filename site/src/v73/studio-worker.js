@@ -1,6 +1,6 @@
 /* Dedicated, terminable worker: never touches DOM, never requests user data. */
 'use strict';
-importScripts('../../assets/vendor/mathjs/math-15.2.0.js?v=79.2.0','../core/ode.js?v=79.2.0','../core/studio-compute.js?v=79.2.0');
+importScripts('../../assets/vendor/mathjs/math-15.2.0.js?v=79.2.0','../core/ode.js?v=80.21.0','../core/studio-compute.js?v=79.2.0');
 self.onmessage=async function(event){
   const {id,request}=event.data;
   try{

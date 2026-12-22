@@ -5,8 +5,9 @@
 (function (root) {
   'use strict';
 
-  const BROWSER_METHODS = new Set(['rk45', 'rk45_adaptive', 'rk5', 'rk5_fixed', 'rk4', 'heun_adaptive', 'heun', 'heun_fixed', 'euler']);
+  const BROWSER_METHODS = new Set(['auto', 'rosenbrock', 'rk45', 'rk45_adaptive', 'rk5', 'rk5_fixed', 'rk4', 'heun_adaptive', 'heun', 'heun_fixed', 'euler']);
   const EXPORT_ONLY_METHODS = new Set(['radau', 'bdf', 'lsoda', 'dop853']);
+  const STIFF_RATIO = 1e3;
 
   function assert(condition, message) {
     if (!condition) throw new Error(message);
@@ -55,6 +56,68 @@
       error = Math.max(error, Math.abs(y5[i] - y4[i]) / scale);
     }
     return { y: y5, error, evaluations: 6 };
+  }
+
+  /* Linear solve with partial pivoting; returns an LU factorisation reused for the three stages. */
+  function luFactor(A) {
+    const n = A.length; const M = A.map((row) => row.slice()); const piv = Array.from({ length: n }, (_, i) => i);
+    for (let k = 0; k < n; k += 1) {
+      let p = k; for (let i = k + 1; i < n; i += 1) if (Math.abs(M[i][k]) > Math.abs(M[p][k])) p = i;
+      assert(Math.abs(M[p][k]) > 1e-300, 'Rosenbrock iteration matrix is singular; reduce the step or check the Jacobian.');
+      if (p !== k) { [M[p], M[k]] = [M[k], M[p]]; [piv[p], piv[k]] = [piv[k], piv[p]]; }
+      for (let i = k + 1; i < n; i += 1) { const f = M[i][k] / M[k][k]; M[i][k] = f; for (let j = k + 1; j < n; j += 1) M[i][j] -= f * M[k][j]; }
+    }
+    return { M, piv };
+  }
+  function luSolve(F, b) {
+    const { M, piv } = F; const n = M.length; const x = piv.map((i) => b[i]);
+    for (let i = 0; i < n; i += 1) for (let j = 0; j < i; j += 1) x[i] -= M[i][j] * x[j];
+    for (let i = n - 1; i >= 0; i -= 1) { for (let j = i + 1; j < n; j += 1) x[i] -= M[i][j] * x[j]; x[i] /= M[i][i]; }
+    return x;
+  }
+  /* Rosenbrock 2(3) step, L-stable (Shampine & Reichelt 1997, the method behind MATLAB ode23s).
+     W = I - h d J with a finite-difference Jacobian; second-order solution, third-order error estimate. */
+  const ROS_D = 1 / (2 + Math.SQRT2), ROS_E32 = 6 + Math.SQRT2;
+  function rosenbrockStep(rhs, t, y, h, params, rtol, atol, jac) {
+    const n = y.length;
+    const J = jac || finiteDifferenceJacobian(rhs, t, y, params);
+    const W = J.map((row, i) => row.map((v, j) => (i === j ? 1 : 0) - h * ROS_D * v));
+    const F = luFactor(W);
+    const F0 = callRhs(rhs, t, y, params);
+    const dt = Math.sqrt(Number.EPSILON) * Math.max(1, Math.abs(t));
+    const Ft = callRhs(rhs, t + dt, y, params);
+    const T = F0.map((v, i) => h * ROS_D * (Ft[i] - v) / dt);
+    const k1 = luSolve(F, F0.map((v, i) => v + T[i]));
+    const F1 = callRhs(rhs, t + 0.5 * h, y.map((v, i) => v + 0.5 * h * k1[i]), params);
+    const k2r = luSolve(F, F1.map((v, i) => v - k1[i]));
+    const k2 = k2r.map((v, i) => v + k1[i]);
+    const ynew = y.map((v, i) => v + h * k2[i]);
+    const F2 = callRhs(rhs, t + h, ynew, params);
+    const k3 = luSolve(F, F2.map((v, i) => v - ROS_E32 * (k2[i] - F1[i]) - 2 * (k1[i] - F0[i]) + T[i]));
+    let error = 0;
+    for (let i = 0; i < n; i += 1) {
+      const e = h / 6 * (k1[i] - 2 * k2[i] + k3[i]);
+      const scale = atol + rtol * Math.max(Math.abs(y[i]), Math.abs(ynew[i]));
+      error = Math.max(error, Math.abs(e) / scale);
+    }
+    return { y: ynew, error, evaluations: 4 + 2 * n, jacobian: J };
+  }
+  /* Cheap stiffness probe at the start: spectral radius of the Jacobian times the interval, and eigenvalue spread. */
+  function stiffAtStart(rhs, t0, t1, y0, params) {
+    if (y0.length > 40) return { stiff: false, reason: 'not probed above 40 states' };
+    try {
+      const J = finiteDifferenceJacobian(rhs, t0, y0, params);
+      let gersh = 0; J.forEach((row) => { gersh = Math.max(gersh, row.reduce((s, v) => s + Math.abs(v), 0)); });
+      const span = Math.abs(t1 - t0);
+      let ratio = NaN;
+      if (y0.length <= 8) {
+        const roots = polynomialRoots(characteristicPolynomial(J));
+        const re = roots.roots.map((r) => Math.abs(r.re)).filter((v) => Number.isFinite(v) && v > 1e-12);
+        if (re.length >= 2) ratio = Math.max(...re) / Math.min(...re);
+      }
+      const stiff = gersh * span > 1e4 || (Number.isFinite(ratio) && ratio >= STIFF_RATIO && gersh * span > 50);
+      return { stiff, stiffnessProduct: gersh * span, ratio, reason: stiff ? 'fast decay modes relative to the interval' : 'no strong separation of timescales at t0' };
+    } catch (error) { return { stiff: false, reason: 'Jacobian probe failed: ' + error.message }; }
   }
 
   function fixedStep(rhs, method, t, y, h, params) {
@@ -235,7 +298,7 @@
       : y0.map((_, i) => `x${i + 1}`);
     const method = String(cfg.method || 'rk45').toLowerCase();
     if (EXPORT_ONLY_METHODS.has(method)) {
-      throw new Error(`${method.toUpperCase()} is export-only. Choose RK45, RK5, RK4, Heun, or Euler for browser computation.`);
+      throw new Error(`${method.toUpperCase()} is export-only. Choose Auto, Rosenbrock (stiff), RK45, RK5, RK4, Heun, or Euler for browser computation.`);
     }
     assert(BROWSER_METHODS.has(method), `Unsupported browser ODE method: ${method}.`);
     return { t0, t1, y0, vars, method };
@@ -243,6 +306,8 @@
 
   function solveWithRhs(cfg, rhs, hooks) {
     const valid = validateConfig(cfg, rhs);
+    let autoChoice = null;
+    if (valid.method === 'auto') { autoChoice = stiffAtStart(rhs, valid.t0, valid.t1, valid.y0, cfg.params && typeof cfg.params === 'object' ? cfg.params : {}); valid.method = autoChoice.stiff ? 'rosenbrock' : 'rk45'; }
     const callbacks = hooks || {};
     const cancelled = typeof callbacks.cancelled === 'function' ? callbacks.cancelled : () => false;
     const progress = typeof callbacks.progress === 'function' ? callbacks.progress : () => {};
@@ -274,7 +339,9 @@
     const initialStep = Math.min(maxStep, optionalPositive(cfg.initialStep, span / 100, 'initialStep'));
     const fixedStepSize = optionalPositive(cfg.stepSize, null, 'stepSize');
     const safety = Math.min(0.98, Math.max(0.2, positiveNumber(cfg.safety, 0.9, 'safety')));
-    const adaptive = valid.method === 'rk45' || valid.method === 'rk45_adaptive' || valid.method === 'heun_adaptive';
+    let stiffMethod = valid.method === 'rosenbrock';
+    let switchedAt = null;
+    const adaptive = stiffMethod || valid.method === 'rk45' || valid.method === 'rk45_adaptive' || valid.method === 'heun_adaptive';
     // Internal integration and output sampling have independent resolutions.
     const explicitMax = cfg.maxStep != null && String(cfg.maxStep).trim() !== '' && String(cfg.maxStep).toLowerCase() !== 'auto';
     const fixedLimit = Math.min(fixedStepSize || Infinity, explicitMax ? maxStep : Infinity);
@@ -321,6 +388,7 @@
     }
 
     pushSample(t, y);
+    let lastJacobian = null, jacobianAt = NaN;
     if (adaptive) {
       let h = Math.min(maxStep, initialStep) * direction;
       for (let index = 1; index < targetTimes.length; index += 1) {
@@ -335,9 +403,17 @@
           let step, trialEvaluations = 0;
           const trialRhs = (at, state, parameters) => { trialEvaluations += 1; return rhs(at, state, parameters); };
           try {
-            step = valid.method === 'heun_adaptive'
-              ? heunAdaptiveStep(trialRhs, t, y, h, params, rtol, atol)
-              : rk45Step(trialRhs, t, y, h, params, rtol, atol);
+            step = stiffMethod
+              ? rosenbrockStep(trialRhs, t, y, h, params, rtol, atol, jacobianAt === t ? lastJacobian : null)
+              : valid.method === 'heun_adaptive'
+                ? heunAdaptiveStep(trialRhs, t, y, h, params, rtol, atol)
+                : rk45Step(trialRhs, t, y, h, params, rtol, atol);
+            if (stiffMethod) { lastJacobian = step.jacobian; jacobianAt = t; }
+            else if (autoChoice && accepted > 0 && accepted % 200 === 0) {
+              // Stiffness can appear during a run (Robertson): probe the current state and switch once.
+              const probe = stiffAtStart(rhs, t, t1, y, params);
+              if (probe.stiff) { stiffMethod = true; valid.method = 'rosenbrock'; switchedAt = { t, accepted, probe }; continue; }
+            }
           } catch (error) {
             functionEvaluations += trialEvaluations;
             // A valid resident state can have an invalid intermediate RK stage.
@@ -360,12 +436,12 @@
             consecutiveDomainRejections = 0;
             minStep = Math.min(minStep, Math.abs(h));
             maxUsed = Math.max(maxUsed, Math.abs(h));
-            const factor = Math.min(4, Math.max(0.15, safety * Math.pow(1 / Math.max(step.error, 1e-12), 0.2)));
+            const factor = Math.min(4, Math.max(0.15, safety * Math.pow(1 / Math.max(step.error, 1e-12), stiffMethod ? 1 / 3 : 0.2)));
             h *= factor;
             h = Math.sign(h || direction) * Math.min(Math.abs(h), maxStep);
           } else {
             rejected += 1;
-            h *= Number.isFinite(step.error) ? Math.max(0.1, 0.85 * Math.pow(1 / step.error, 0.25)) : 0.1;
+            h *= Number.isFinite(step.error) ? Math.max(0.1, 0.85 * Math.pow(1 / step.error, stiffMethod ? 1 / 3 : 0.25)) : 0.1;
           }
         }
         pushSample(target, y);
@@ -404,8 +480,8 @@
     const tinyStep = Number.isFinite(minStep) && minStep < span * 1e-8;
     const stiffness = localTimescaleEvidence(rhs, { T, Y }, params);
     const warnings = [];
-    if (rejectionRatio > 0.2 || rejected > 20 || tinyStep) warnings.push('Adaptive-step evidence indicates possible stiffness or instability. Browser RK integration is exploratory; validate with Radau, BDF, or LSODA in Python.');
-    if (stiffness.likelyStiff) {
+    if (!stiffMethod && (rejectionRatio > 0.2 || rejected > 20 || tinyStep)) warnings.push('Adaptive-step evidence indicates possible stiffness or instability. Browser RK integration is exploratory; validate with Radau, BDF, or LSODA in Python.');
+    if (stiffness.likelyStiff && !stiffMethod) {
       const ratioText = Number.isFinite(stiffness.ratio) ? stiffness.ratio.toExponential(2) : 'unavailable';
       warnings.push(`Local Jacobian timescale separation is approximately ${ratioText} (heuristic threshold 1e3). ${adaptive ? 'Treat the trajectory as requiring independent stiff-solver verification.' : 'A fixed-step explicit method cannot estimate or control its local error here; do not interpret this trajectory without stiff-solver verification.'}`);
     }
@@ -420,6 +496,9 @@
       vars: valid.vars,
       diagnostics: {
         method: valid.method,
+        requestedMethod: autoChoice ? 'auto' : valid.method,
+        autoChoice,
+        switchedAt,
         accepted,
         rejected,
         domainRejections,
@@ -477,6 +556,8 @@
     conservationDrift,
     fixedStep,
     rk45Step,
+    rosenbrockStep,
+    stiffAtStart,
     finiteDifferenceJacobian,
     characteristicPolynomial,
     polynomialRoots,

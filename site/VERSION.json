@@ -1,6 +1,6 @@
 {
-  "version": "80.20.0",
-  "release": "Navigation is now a seed map: ten subjects on a stem, one subject open at a time, search across everything",
+  "version": "80.21.0",
+  "release": "Stiff models now run in the browser: Rosenbrock 2(3) solver, Auto method that switches to it, tested against SciPy Radau; Robertson rate constants corrected",
   "built": "2026-12-22",
   "baseline_commit": "1f48d4c",
   "legacy_branch": "legacy/80.1.0-user-approved",
