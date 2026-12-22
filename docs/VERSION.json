@@ -1,6 +1,6 @@
 {
-  "version": "80.22.1",
-  "release": "Logo: the roots now write </> (code) and the ground is a fatty-acid chain (lipids); icon shows </> under the seed",
+  "version": "80.22.2",
+  "release": "Logo: each code bracket < > is a saddle of a flow (stable and unstable manifolds, hyperbolic orbits); the root slash is a gradient flow into the minimum",
   "built": "2026-12-22",
   "baseline_commit": "1f48d4c",
   "legacy_branch": "legacy/80.1.0-user-approved",

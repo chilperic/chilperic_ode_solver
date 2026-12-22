@@ -56,9 +56,29 @@ def emblem(ox=0,oy=0):
     path=[(cx,284+oy),(cx-4,298+oy),(cx-11,311+oy),(cx-19,323+oy),(cx-26,334+oy),(mx,my)]
     o.append(f'<path d="{P(path)}" stroke="{CR}" stroke-opacity=".9" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
     o.append(''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2" fill="{CR}"/>' for x,y in path[1:-1])+f'<circle cx="{mx}" cy="{my}" r="4.2" fill="{GOLD}"/>')
-    # the brackets < and > stand either side of the root's slash
+    # the brackets < and > stand either side of the root's slash, each drawn as a saddle of a flow
     for (x0,ap,sg) in ((cx-54,cx-80,-1),(cx+20,cx+46,1)):
         o.append(f'<path d="M{x0} {300+oy}L{ap} {322+oy}L{x0} {344+oy}" stroke="{GOLD}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+        # each bracket is a saddle: apex = fixed point, upper arm = stable manifold (flow in),
+        # lower arm = unstable manifold (flow out); hyperbolic orbits fill the bracket's opening
+        ay=322+oy; L=math.hypot(x0-ap,22)
+        e1=((x0-ap)/L,(300+oy-ay)/L); e2=((x0-ap)/L,(344+oy-ay)/L)
+        for K,op in ((60,.8),(200,.5)):
+            us=[L*.95*(1-i/60)+(K/(L*.95))*(i/60) for i in range(61)]
+            pts=[(ap+u*e1[0]+K/u*e2[0], ay+u*e1[1]+K/u*e2[1]) for u in us]
+            o.append(f'<path d="{P(pts)}" stroke="{TEAL}" stroke-opacity="{op}" stroke-width="1.1" fill="none"/>')
+            u0=math.sqrt(K); q0=(ap+u0*e1[0]+K/u0*e2[0], ay+u0*e1[1]+K/u0*e2[1]); u1=u0*.9; q1=(ap+u1*e1[0]+K/u1*e2[0], ay+u1*e1[1]+K/u1*e2[1])
+            an=math.atan2(q1[1]-q0[1],q1[0]-q0[0])
+            o.append(f'<path d="M{q1[0]-4*math.cos(an-.6):.1f} {q1[1]-4*math.sin(an-.6):.1f}L{q1[0]:.1f} {q1[1]:.1f}L{q1[0]-4*math.cos(an+.6):.1f} {q1[1]-4*math.sin(an+.6):.1f}" stroke="{TEAL}" stroke-width="1.1" fill="none" stroke-linecap="round"/>')
+        def chev(px,py,qx,qy,col):
+            a=math.atan2(qy-py,qx-px); mx2,my2=(px+qx)/2,(py+qy)/2
+            return f'<path d="M{mx2-6*math.cos(a-.55):.1f} {my2-6*math.sin(a-.55):.1f}L{mx2:.1f} {my2:.1f}L{mx2-6*math.cos(a+.55):.1f} {my2-6*math.sin(a+.55):.1f}" stroke="{col}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        o.append(chev(x0,300+oy,ap,ay,BG)); o.append(chev(ap,ay,x0,344+oy,BG))
+        o.append(f'<circle cx="{ap}" cy="{ay}" r="3.6" fill="{BG}" stroke="{GOLD}" stroke-width="1.8"/>')
+    # the slash is a gradient flow: arrows down the root toward the minimum
+    for i in (1,3):
+        (px,py),(qx,qy)=path[i],path[i+1]; a=math.atan2(qy-py,qx-px); mx2,my2=(px+qx)/2,(py+qy)/2
+        o.append(f'<path d="M{mx2-5*math.cos(a-.6):.1f} {my2-5*math.sin(a-.6):.1f}L{mx2:.1f} {my2:.1f}L{mx2-5*math.cos(a+.6):.1f} {my2-5*math.sin(a+.6):.1f}" stroke="{CR}" stroke-width="1.4" fill="none" stroke-linecap="round"/>')
     # stem
     top=(cx,158+oy)
     o.append(f'<path d="M{cx} {246+oy}C{cx-6} {220+oy} {cx+7} {190+oy} {top[0]} {top[1]}" stroke="{LEAF}" stroke-width="6" fill="none" stroke-linecap="round"/>')

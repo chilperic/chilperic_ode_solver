@@ -217,7 +217,7 @@ def home():
     qs = "".join(f'<li><a href="{p}"><span class="hm-q">{e(q)}</span><span class="hm-lab">{e(l)} →</span></a></li>' for q, l, p in QUESTIONS)
     doc = (f'{head}{body_tag}<nav aria-label="Skip navigation" class="fl-skip-nav"><a class="fl-skip" href="#main-content">Skip to content</a></nav>'
            '<main id="main-content" class="hm">'
-           '<section class="hm-open"><img class="hm-emblem" src="assets/brand/codyledon-emblem-clear.svg?v=2" alt="" aria-hidden="true">'
+           '<section class="hm-open"><img class="hm-emblem" src="assets/brand/codyledon-emblem-clear.svg?v=3" alt="" aria-hidden="true">'
            '<p class="at-plate-no">Codyledon · an open modelling laboratory</p>'
            '<h1>Build a model of a living system.<em> Then put it to the test.</em></h1>'
            '<p class="hm-lead">Molecules, cells, leaves, whole plants and evolving populations, each as a working laboratory in your browser. Change an assumption, run the simulation, and see what the evidence can and cannot tell you.</p>'
