@@ -38,8 +38,6 @@ def word(ink_foko="url(#gF)", ink_lab="url(#gL)", fine=GOLD2, bg=NAVY):
     o = []
     # F
     o.append(f'<path d="M18 100C16.5 78 18.5 52 23 34C26.5 20 41 15 49 22C55 27.5 50 36 43.5 33.5C39.5 32 40.5 26.5 45 27.5" stroke="{ink_foko}" {s}/>')
-    o.append(leaf(20.4, 62, 27, -14, LEAF))
-    o.append(leaf(19.5, 82, 15, 200, "#1f8f5c"))
     # o: a homotopy, a loop deformed continuously from a circle into a leaf
     cx, cy, r = 72, 78, 19
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{ink_foko}" {s}/>')
@@ -99,6 +97,24 @@ def word(ink_foko="url(#gF)", ink_lab="url(#gL)", fine=GOLD2, bg=NAVY):
     o.append(f'<circle cx="{cx - 9}" cy="{cy - 8}" r="1.6" fill="{fine}"/><circle cx="{cx + 1.5}" cy="{cy}" r="2.2" fill="{fine}"/>')
     # top of b curls like the F, a tendril with a bud
     o.append(f'<path d="M304 24C304 16 311 13 315 16C318.5 18.8 316 23 313 21.8" stroke="{ink_lab}" stroke-width="2.6" stroke-linecap="round" fill="none"/>')
+    o.append(leaf(20.4, 62, 27, -14, LEAF))
+    o.append(leaf(19.5, 82, 15, 200, "#1f8f5c"))
+    # a phase line under the word: stable points (filled) under stems, unstable (open) under bowls,
+    # with the flow drawn between them
+    pts = [(18, 1), (72, 0), (104, 1), (160, 0), (196, 1), (268, 0), (304, 1), (341, 0)]
+    o.append(f'<path d="M12 110H347" stroke="{fine}" stroke-opacity=".45" stroke-width=".8"/>')
+    for (xa, sa), (xb, sb) in zip(pts, pts[1:]):
+        xm = (xa + xb) / 2; d = 1 if sa else -1  # chevron tip points towards the stable point
+        o.append(f'<path d="M{xm + 2.2 * d:.1f} 107.6L{xm - 2.2 * d:.1f} 110L{xm + 2.2 * d:.1f} 112.4" stroke="{fine}" stroke-opacity=".75" stroke-width=".9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    for x, st in pts:
+        o.append(f'<circle cx="{x}" cy="110" r="2.1" fill="{fine if st else bg}" stroke="{fine}" stroke-width=".9"/>')
+    # inline: a fine engraved line down the middle of every main stroke
+    out = []
+    for e in o:
+        out.append(e)
+        if f'stroke-width="{SW}"' in e:
+            out.append(e.replace(ink_foko, bg).replace(ink_lab, bg).replace(f'stroke-width="{SW}"', 'stroke-width="1.05" stroke-opacity=".55"'))
+    o = out
     defs = (f'<linearGradient id="gF" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="182" y2="0"><stop offset="0" stop-color="{LEAF}"/><stop offset="1" stop-color="{TEAL}"/></linearGradient>'
             f'<linearGradient id="gL" gradientUnits="userSpaceOnUse" x1="190" y1="0" x2="345" y2="0"><stop offset="0" stop-color="{GOLD}"/><stop offset="1" stop-color="{GOLD2}"/></linearGradient>')
     return defs, "".join(o)
