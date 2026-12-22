@@ -1,7 +1,6 @@
-/* FokoMosaic: navigation as a wall of live windows.
-   Every laboratory and page is a small window running its own simulation. Windows fall into place,
-   subjects are filtered by letting the other windows fall away, and the rest slide to their new places.
-   Usage: FokoMosaic.mount(container, {filter}) for an inline wall, FokoMosaic.open(filter) for the overlay. */
+/* FokoMosaic: the seed map, Codyledon's navigation.
+   Ten subjects along a stem; the chosen one opens as one live picture and a short list; typing searches all.
+   Usage: FokoMosaic.mount(container, {filter}) inline, FokoMosaic.open(filter) for the overlay. */
 (function (root) {
   'use strict';
   const d = document;
@@ -32,9 +31,6 @@
     'diffusion.html': 'turing', 'fractals.html': 'fern', 'beauty.html': 'fern', 'studio.html': 'phyllotaxis', 'workbench.html': 'lorenz',
     'plant-growth.html': 'plant', 'leaf-physiology.html': 'venation', 'adaptation.html': 'phyllotaxis', 'lipids.html': 'chains', 'tcell.html': 'cells', 'randomness.html': 'brownian', 'branching.html': 'plant',
   };
-  /* flagship windows are larger */
-  const BIG = new Set(['plants/index.html', 'leaf/index.html', 'continuum/advanced.html', 'ode.html', 'analysis-studio.html', 'studio.html']);
-  const WIDE = new Set(['tcells/index.html', 'lipids/index.html', 'decision-studio.html', 'fractals.html']);
   const PAGES = [
     ['Worked lessons', 'learn.html', 'Thirteen lessons with exercises', 'learn', 'phyllotaxis'], ['Scientific Mastery', 'mastery.html', 'The full career programme', 'learn', 'fern'],
     ['Handbook', 'book.html', 'The scientific reference', 'learn', 'venation'], ['Model Atlas', 'examples.html', '554 documented examples', 'learn', 'network'],
@@ -47,77 +43,88 @@
     const I = root.FokoIntegration, here = location.pathname.replace(/^.*?\/site\//, '');
     const tools = (I && I.tools || []).map(([t, p, desc, g]) => ({ t, p, desc, s: GROUP[g] || 'teaching', m: MOTIF[p] || 'pp' }));
     const pages = PAGES.map(([t, p, desc, s, m]) => ({ t, p, desc, s, m }));
-    const ORDER = ['living', 'evolution', 'dynamics', 'authoring', 'inference', 'ml', 'maths', 'learn', 'about', 'teaching'];
+  const ORDER = ['living', 'evolution', 'dynamics', 'authoring', 'inference', 'ml', 'maths', 'learn', 'about', 'teaching'];
     const all = [...tools, ...pages].map((e, i) => ({ e, i })).sort((a, b) => ORDER.indexOf(a.e.s) - ORDER.indexOf(b.e.s) || a.i - b.i).map((x) => x.e);
     all.forEach((e) => { e.here = e.p === here; });
     return all;
   }
   const el = (tag, cls, text) => { const n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
-  function tile(e, i) {
-    const S = SUBJECTS[e.s];
-    const a = el('a', 'mz-win' + (BIG.has(e.p) ? ' mz-big' : WIDE.has(e.p) ? ' mz-wide' : ''));
-    a.href = href(e.p); a.dataset.subject = e.s; a.style.setProperty('--c', S[1]); a.style.setProperty('--g', S[2]);
-    a.style.setProperty('--i', i); a.style.setProperty('--r', ((i * 37) % 13 - 6) + 'deg');
-    if (e.here) a.setAttribute('aria-current', 'page');
-    const bar = el('span', 'mz-bar'); bar.append(el('i'), el('i'), el('i'), el('code', '', e.p.replace(/\/index\.html$/, '/').replace(/\.html$/, '')));
-    const view = el('span', 'mz-view'); const cv = el('canvas', 'flow');
-    Object.assign(cv.dataset, { system: e.m, palette: S[3], alpha: '.9', calm: '.mz-win' }); cv.setAttribute('aria-hidden', 'true'); view.append(cv);
-    const cap = el('span', 'mz-cap'); const tag = el('small', 'mz-tag', S[0]); cap.append(tag, el('b', '', e.t), el('span', 'mz-desc', e.desc || ''));
-    const go = el('span', 'mz-go', e.here ? 'You are here' : 'Open'); cap.append(go);
-    a.append(bar, view, cap);
-    a.addEventListener('pointermove', (ev) => { return; const r = a.getBoundingClientRect(); const x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5; a.style.setProperty('--tx', (x * 8).toFixed(2) + 'deg'); a.style.setProperty('--ty', (-y * 8).toFixed(2) + 'deg'); });
-    a.addEventListener('pointerleave', () => { a.style.setProperty('--tx', '0deg'); a.style.setProperty('--ty', '0deg'); });
-    return a;
-  }
+  const HERO = { living: 'phyllotaxis', evolution: 'phylogeny', dynamics: 'lorenz', authoring: 'fern', inference: 'galton', ml: 'network', maths: 'eigen', learn: 'venation', about: 'turing', teaching: 'brownian' };
+  /* one line per subject, shown beside it in the map */
+  const ABOUT = {
+    living: 'Plants, leaves, cells and metabolism as working models.',
+    evolution: 'Populations, selection and the paths evolution can take.',
+    dynamics: 'Equations in time: noise, steady states, bifurcations.',
+    authoring: 'Write your own model, run it and export it.',
+    inference: 'Fit models to data and see what the data can tell.',
+    ml: 'Learning from data, side by side with mechanisms.',
+    maths: 'Linear algebra, networks, symbols and patterns.',
+    learn: 'Lessons, the handbook and 554 worked examples.',
+    about: 'The research, the methods behind each claim, the people.',
+    teaching: 'Small reductions of big models, made for teaching.',
+  };
+  const ORDER = ['living', 'evolution', 'dynamics', 'authoring', 'inference', 'ml', 'maths', 'learn', 'about', 'teaching'];
   const startFlows = (scope) => { const go = () => scope.querySelectorAll('canvas.flow').forEach((c) => root.FokoFlow && root.FokoFlow.start(c)); if (root.FokoFlow) go(); else { if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=4'); d.head.append(s); } let n = 0; const iv = setInterval(() => { if (root.FokoFlow || ++n > 60) { clearInterval(iv); if (root.FokoFlow) go(); } }, 100); } };
 
-  /* filtering: windows that leave fall away, the rest slide (FLIP) to their new place */
-  function filterWall(wall, key, q) {
-    const wins = [...wall.querySelectorAll('.mz-win')];
-    const first = new Map(wins.map((w) => [w, w.getBoundingClientRect()]));
-    const match = (w) => (key === 'all' || w.dataset.subject === key) && (!q || w.textContent.toLowerCase().includes(q));
-    const leaving = wins.filter((w) => !w.hidden && !match(w)), coming = wins.filter((w) => w.hidden && match(w));
-    leaving.forEach((w) => { w.classList.add('mz-fall-out'); });
-    const settle = () => {
-      leaving.forEach((w) => { w.hidden = true; w.classList.remove('mz-fall-out'); });
-      coming.forEach((w, k) => { w.hidden = false; w.style.setProperty('--i', k); w.classList.remove('mz-in'); void w.offsetWidth; w.classList.add('mz-in'); });
-      wins.filter((w) => !w.hidden && !coming.includes(w)).forEach((w) => {
-        const a = first.get(w), b = w.getBoundingClientRect(); const dx = a.left - b.left, dy = a.top - b.top;
-        if (!dx && !dy) return; w.style.transition = 'none'; w.style.translate = `${dx}px ${dy}px`; void w.offsetWidth;
-        w.style.transition = ''; w.style.translate = '0 0';
-      });
-      root.dispatchEvent(new Event('resize'));
-      const n = wins.filter((w) => !w.hidden).length; const c = wall.parentElement.querySelector('.mz-count'); if (c) c.textContent = n + (n === 1 ? ' window' : ' windows');
-    };
-    if (reduce || !leaving.length) settle(); else setTimeout(settle, 160);
-  }
-
+  /* The seed map: subjects grow along a stem on the left (ten choices, nothing else);
+     the chosen subject opens on the right as one picture and a short, readable list.
+     Typing searches everything and lists the matches instead. */
   function build(opts = {}) {
-    const box = el('div', 'mz');
-    const head = el('div', 'mz-head');
-    const chips = el('div', 'mz-chips'); chips.setAttribute('role', 'toolbar'); chips.setAttribute('aria-label', 'Filter by subject');
-    const keys = ['all', 'living', 'evolution', 'dynamics', 'inference', 'ml', 'maths', 'authoring', 'teaching', 'learn', 'about'];
-    let key = opts.filter || 'all', q = '';
-    const search = el('input', 'mz-search'); search.type = 'search'; search.placeholder = 'Find a laboratory…'; search.setAttribute('aria-label', 'Find a laboratory');
-    keys.forEach((k) => {
-      const b = el('button', 'mz-chip', k === 'all' ? 'Everything' : SUBJECTS[k][0]); b.type = 'button'; b.dataset.k = k;
-      if (k !== 'all') { b.style.setProperty('--c', SUBJECTS[k][1]); b.style.setProperty('--g', SUBJECTS[k][2]); }
-      b.setAttribute('aria-pressed', String(k === key));
-      b.onclick = () => { key = k; chips.querySelectorAll('.mz-chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); filterWall(wall, key, q); };
-      chips.append(b);
+    const all = entries();
+    const by = {}; ORDER.forEach((k) => { by[k] = all.filter((e) => e.s === k); });
+    let key = opts.filter && opts.filter !== 'all' ? opts.filter : (all.find((e) => e.here) || {}).s || 'living';
+    const box = el('div', 'sg mz'); box.setAttribute('data-atlas-keep', '');
+    const head = el('div', 'sg-head');
+    const search = el('input', 'sg-search'); search.type = 'search'; search.placeholder = 'Search all ' + all.length + ' laboratories and pages…'; search.setAttribute('aria-label', 'Search laboratories and pages');
+    head.append(search);
+    const body = el('div', 'sg-body');
+    const stem = el('ol', 'sg-stem'); stem.setAttribute('aria-label', 'Subjects');
+    ORDER.forEach((k) => {
+      const S = SUBJECTS[k]; const li = el('li'); const b = el('button', 'sg-node'); b.type = 'button'; b.dataset.k = k;
+      b.style.setProperty('--c', S[1]); b.style.setProperty('--g', S[2]);
+      b.append(el('i', 'sg-dot'), el('span', 'sg-name', S[0]), el('small', 'sg-n', String(by[k].length)));
+      b.onclick = () => { search.value = ''; select(k, true); };
+      li.append(b); stem.append(li);
     });
-    head.append(search, chips, el('span', 'mz-count'));
-    const wall = el('div', 'mz-wall');
-    entries().forEach((e, i) => wall.append(tile(e, i)));
-    let st; search.oninput = () => { clearTimeout(st); st = setTimeout(() => { q = search.value.trim().toLowerCase(); filterWall(wall, key, q); }, 160); };
-    box.append(head, wall);
-    box.drop = () => {
-      [...wall.children].forEach((w) => { w.hidden = !((key === 'all' || w.dataset.subject === key)); });
-      let k = 0; [...wall.children].forEach((w) => { if (!w.hidden) { w.style.setProperty('--i', k++); w.classList.remove('mz-in'); void w.offsetWidth; w.classList.add('mz-in'); } });
-      const c = box.querySelector('.mz-count'); if (c) c.textContent = k + ' windows';
-      startFlows(wall);
-    };
+    stem.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return; ev.preventDefault();
+      const i = ORDER.indexOf(key) + (ev.key === 'ArrowDown' ? 1 : -1); const k = ORDER[(i + ORDER.length) % ORDER.length];
+      select(k, true); stem.querySelector(`[data-k="${k}"]`).focus();
+    });
+    const panel = el('div', 'sg-panel'); panel.setAttribute('aria-live', 'polite');
+    body.append(stem, panel); box.append(head, body);
+
+    function row(e, tagged) {
+      const S = SUBJECTS[e.s]; const a = el('a', 'sg-row'); a.href = href(e.p); a.style.setProperty('--c', S[1]); a.style.setProperty('--g', S[2]);
+      if (e.here) a.setAttribute('aria-current', 'page');
+      const txt = el('span', 'sg-txt'); if (tagged) txt.append(el('small', 'sg-tag', S[0])); txt.append(el('b', '', e.t), el('span', 'sg-desc', e.desc || ''));
+      a.append(el('i', 'sg-bud'), txt, el('span', 'sg-go', e.here ? 'here' : '→'));
+      return a;
+    }
+    function paint(fill) { panel.classList.remove('sg-in'); panel.replaceChildren(...fill); void panel.offsetWidth; panel.classList.add('sg-in'); startFlows(panel); }
+    function select(k, user) {
+      key = k; stem.querySelectorAll('.sg-node').forEach((b) => b.setAttribute('aria-current', String(b.dataset.k === k)));
+      const S = SUBJECTS[k], list = by[k];
+      box.style.setProperty('--c', S[1]); box.style.setProperty('--g', S[2]);
+      const hero = el('div', 'sg-hero'); const cv = el('canvas', 'flow'); Object.assign(cv.dataset, { system: HERO[k] || (list[0] || {}).m || 'pp', palette: S[3], alpha: '.85', calm: '.sg-hero' }); cv.setAttribute('aria-hidden', 'true');
+      const ht = el('div', 'sg-htxt'); ht.append(el('small', 'sg-kicker', list.length + (list.length === 1 ? ' place' : ' places')), el('h3', '', S[0]), el('p', '', ABOUT[k] || ''));
+      hero.append(cv, ht);
+      const ul = el('div', 'sg-list'); list.forEach((e) => ul.append(row(e)));
+      paint([hero, ul]);
+    }
+    function find(q) {
+      const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = all.filter((e) => { const t = (e.t + ' ' + e.desc + ' ' + SUBJECTS[e.s][0]).toLowerCase(); return words.every((w) => t.includes(w)); });
+      stem.querySelectorAll('.sg-node').forEach((b) => b.setAttribute('aria-current', 'false'));
+      const h = el('div', 'sg-found'); h.append(el('small', 'sg-kicker', hits.length ? hits.length + ' found' : 'Nothing found'), el('h3', '', '“' + q + '”'));
+      const ul = el('div', 'sg-list'); hits.slice(0, 24).forEach((e) => ul.append(row(e, true)));
+      paint([h, ul]);
+    }
+    let st; search.oninput = () => { clearTimeout(st); st = setTimeout(() => { const q = search.value.trim(); if (q) find(q); else select(key); }, 140); };
+    search.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { const a = panel.querySelector('.sg-row'); if (a) a.click(); } });
+    box.drop = () => select(key);
+    box.select = (k) => { search.value = ''; select(k && k !== 'all' ? k : key); };
     box.search = search;
     return box;
   }
@@ -129,14 +136,13 @@
     if (!overlay) {
       overlay = el('div', 'mz-overlay'); overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', 'All laboratories and pages');
       const top = el('div', 'mz-otop'); const h = el('b', '', 'Where to?'); const x = el('button', 'mz-close', 'Close'); x.type = 'button'; x.onclick = close;
-      top.append(h, el('span', 'mz-hint', 'Esc to close · type to search'), x);
+      top.append(h, el('span', 'mz-hint', 'Esc to close · ↑ ↓ to move between subjects · type to search'), x);
       overlay.append(top); overlay.mz = build({ filter }); overlay.append(overlay.mz); d.body.append(overlay);
       overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
       overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
     }
-    if (filter) { const b = overlay.querySelector(`.mz-chip[data-k="${filter}"]`); overlay.querySelectorAll('.mz-chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }
     overlay.hidden = false; d.documentElement.classList.add('mz-locked');
-    requestAnimationFrame(() => { overlay.classList.add('mz-open'); if (filter && filter !== 'all') { const wall = overlay.querySelector('.mz-wall'); [...wall.children].forEach((w) => { w.hidden = w.dataset.subject !== filter; }); } overlay.mz.drop(); if (filter && filter !== 'all') { const wall = overlay.querySelector('.mz-wall'); let k = 0; [...wall.children].forEach((w) => { w.hidden = w.dataset.subject !== filter; if (!w.hidden) { w.style.setProperty('--i', k++); w.classList.remove('mz-in'); void w.offsetWidth; w.classList.add('mz-in'); } }); } overlay.mz.search.focus({ preventScroll: true }); });
+    requestAnimationFrame(() => { overlay.classList.add('mz-open'); overlay.mz.select(filter); overlay.mz.search.focus({ preventScroll: true }); });
   }
   function close() { if (!overlay) return; overlay.classList.remove('mz-open'); d.documentElement.classList.remove('mz-locked'); setTimeout(() => { overlay.hidden = true; }, 260); }
   d.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !e.shiftKey) { e.preventDefault(); e.stopImmediatePropagation(); open(); } }, true);

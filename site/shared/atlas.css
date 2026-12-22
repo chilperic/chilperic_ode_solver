@@ -216,18 +216,18 @@ html.atlas .hm-research h2{color:#fffdf8 !important}
    Keys instead of boxed buttons, ink-filled state instead of teal outlines, underlined fields
    instead of boxed inputs, borderless sheets instead of bordered cards. */
 html.atlas:not([data-appearance="contrast"]){--k-bg:color-mix(in srgb,var(--at-ink) 6%,transparent); --k-bg-h:color-mix(in srgb,var(--at-ink) 12%,transparent)}
-html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button,.button,a.secondary,a.ghost):not(.at-btn):not(.hm-spec){
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button,.button,a.secondary,a.ghost):not(.at-btn):not(.hm-spec):not(.mz *){
   border:0 !important; border-radius:999px !important; background:var(--k-bg) !important; color:var(--at-ink) !important; box-shadow:none !important;
   font:600 13px/1 var(--at-sans) !important; letter-spacing:.005em !important; min-height:34px !important; padding:0 15px !important; text-transform:none !important;
   transition:background .15s ease, color .15s ease, transform .1s ease}
-html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button,.button):not(.at-btn):hover:not(:disabled){background:var(--k-bg-h) !important}
-html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button,.button):not(.at-btn):active:not(:disabled){transform:translateY(1px)}
-html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button,.button):not(.at-btn):disabled{opacity:.42 !important}
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button,.button):not(.at-btn):hover:not(:disabled):not(.mz *){background:var(--k-bg-h) !important}
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button,.button):not(.at-btn):active:not(:disabled):not(.mz *){transform:translateY(1px)}
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button,.button):not(.at-btn):disabled:not(.mz *){opacity:.42 !important}
 /* state: chosen tab / pressed toggle = ink key */
-html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button[aria-pressed="true"],button[aria-selected="true"],button.active,button.is-active,.tab.active,.mode-tab.active,.nav-item.active):not(.at-btn){
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button[aria-pressed="true"],button[aria-selected="true"],button.active,button.is-active,.tab.active,.mode-tab.active,.nav-item.active):not(.at-btn):not(.mz *){
   background:var(--at-ink) !important; color:var(--at-sheet) !important}
 /* primary actions = accent key */
-html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button.primary,button.u-primary,.fl-primary-run,button.experiment-run,#u-run,#linkedRun,#benchRun):not(.at-btn){
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(button.primary,button.u-primary,.fl-primary-run,button.experiment-run,#u-run,#linkedRun,#benchRun):not(.at-btn):not(.mz *){
   background:var(--at-accent) !important; color:#fff !important; padding:0 22px !important}
 html.atlas:not([data-appearance="contrast"]) body nav.fl-command :is(button.fl-primary-run,#u-run,#linkedRun,#benchRun,#fl-x-run).fl-primary-run{background:var(--at-gold) !important; color:#10201c !important; border:0 !important; border-radius:999px !important; font-family:var(--at-sans) !important; font-weight:700 !important;min-height:44px !important; font-size:14.5px !important; padding:0 30px !important; box-shadow:0 10px 24px -12px var(--at-accent) !important}
 /* the run dock becomes a floating capsule */
@@ -245,7 +245,7 @@ html.atlas:not([data-appearance="contrast"]) body :is(.u-tabs,.foko-commandbar,.
   display:inline-flex !important; flex-wrap:wrap; gap:4px !important; padding:4px !important; border-radius:999px !important; background:var(--k-bg) !important; border:0 !important; box-shadow:none !important; width:auto !important}
 html.atlas:not([data-appearance="contrast"]) body :is(.u-tabs,.foko-commandbar,.mode-tabs,.v72-mode-tabs,.lab-tabs,.tab-row,.view-tabs,[role="tablist"]) button:not([aria-pressed="true"]):not([aria-selected="true"]):not(.active){background:transparent !important}
 /* fields: underlined, no boxes */
-html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(select,input[type=number],input[type=text],input[type=search],input:not([type])){
+html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) :is(select,input[type=number],input[type=text],input[type=search],input:not([type])):not(.mz *){
   border:0 !important; border-bottom:1.5px solid color-mix(in srgb,var(--at-ink) 28%,transparent) !important; border-radius:0 !important; background-color:transparent !important;
   box-shadow:none !important; color:var(--at-ink) !important; font:550 14.5px var(--at-sans) !important; font-variant-numeric:tabular-nums; min-height:36px !important; padding:4px 2px !important}
 html.atlas:not([data-appearance="contrast"]) body :is(main,#fl-main,#workbench,.at-drawer,.workbench-main,.lab-desk) select{appearance:none !important; -webkit-appearance:none !important; padding-right:22px !important;

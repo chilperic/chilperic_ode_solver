@@ -61,3 +61,60 @@
 .mz-overlay .mz-count{color:#94a3b8}
 html.mz-locked{overflow:hidden}
 @media (max-width:640px){.mz-wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}.mz-win.mz-big{grid-row:span 1}.mz-search{flex:1 1 100%}}
+
+/* ---- the seed map (replaces the wall): a stem of ten subjects, one subject open at a time ---- */
+.sg{--c:#14945a;--g:#5be39a;color:#e8eef5;background:radial-gradient(130% 120% at 90% 0%,#16294f 0%,#0b1630 55%,#081022 100%);border-radius:22px;padding:22px clamp(16px,2.4vw,30px) 26px;box-shadow:0 30px 60px -40px rgb(6 12 30 / .9)}
+.sg-head{display:flex;gap:12px;align-items:center;margin:0 0 18px}
+.sg-search:is(*,#sg-x){flex:1 1 auto;max-width:560px;height:44px;padding:0 16px 0 42px !important;border-radius:12px !important;border:1px solid rgb(255 255 255 / .14) !important;background:rgb(255 255 255 / .06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px 50%/18px !important;color:#fff !important;font:500 15px/1 Inter,system-ui,sans-serif !important}
+.sg-search::placeholder{color:#94a3b8}
+.sg-search:focus{outline:2px solid var(--g);outline-offset:1px}
+.sg-body{display:grid;grid-template-columns:minmax(210px,250px) 1fr;gap:clamp(16px,2.4vw,34px);align-items:start}
+/* the stem: a vertical line with a node per subject; the chosen node grows a leaf */
+.sg-stem{position:relative;list-style:none;margin:0;padding:4px 0 4px 0}
+.sg-stem::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,#5be39a,#2f8f57 60%,#1d5b3a)}
+.sg-node:is(*,#sg-x){position:relative;display:flex !important;align-items:center;gap:12px;width:100%;min-height:40px;padding:6px 10px 6px 0 !important;border:0 !important;background:none !important;color:#cbd5e1 !important;font:500 14.5px/1.2 Inter,system-ui,sans-serif !important;text-align:left;cursor:pointer;border-radius:10px !important;box-shadow:none !important}
+.sg-dot{flex:none;position:relative;width:32px;height:20px}
+.sg-dot::before{content:"";position:absolute;left:10px;top:4px;width:12px;height:12px;border-radius:50%;background:#0b1630;border:2px solid var(--g);transition:transform .2s,background .2s}
+.sg-dot::after{content:"";position:absolute;left:19px;top:-3px;width:20px;height:11px;border-radius:0 100% 0 100%;background:var(--g);transform:scale(0) rotate(-18deg);transform-origin:0 100%;transition:transform .25s ease-out}
+.sg-name{flex:1}
+.sg-n{font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;color:#64748b}
+.sg-node:hover:is(*,#sg-x){color:#fff !important;background:rgb(255 255 255 / .04) !important}
+.sg-node:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.sg-node[aria-current="true"]:is(*,#sg-x){color:#fff !important;font-weight:600 !important;background:linear-gradient(90deg,rgb(255 255 255 / .07),transparent) !important}
+.sg-node[aria-current="true"] .sg-dot::before{background:var(--g);transform:scale(1.15)}
+.sg-node[aria-current="true"] .sg-dot::after{transform:scale(1) rotate(-18deg)}
+.sg-node[aria-current="true"] .sg-n{color:var(--g)}
+/* the open subject */
+.sg-panel{min-width:0}
+.sg-panel.sg-in>*{animation:sg-in .28s ease-out both}
+.sg-panel.sg-in>*+*{animation-delay:.05s}
+@keyframes sg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sg-hero{position:relative;overflow:hidden;min-height:150px;border-radius:16px;padding:22px 24px;margin:0 0 14px;background:rgb(255 255 255 / .03);border:1px solid rgb(255 255 255 / .08)}
+.sg-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75;-webkit-mask-image:linear-gradient(90deg,transparent 25%,#000 70%);mask-image:linear-gradient(90deg,transparent 25%,#000 70%)}
+.sg-htxt{position:relative;max-width:440px}
+.sg-kicker{display:block;font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin:0 0 8px}
+.sg-hero h3,.sg-found h3{margin:0 0 6px !important;font:500 30px/1.1 Fraunces,Georgia,serif !important;letter-spacing:-.01em;color:#fff !important}
+.sg-hero p{margin:0 !important;font:400 15px/1.5 Inter,system-ui,sans-serif !important;color:#b6c2d1 !important}
+.sg-found{padding:6px 2px 12px}
+.sg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px}
+.sg-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none !important;color:#e8eef5 !important;border:1px solid transparent;transition:background .15s,border-color .15s}
+.sg-row:hover,.sg-row:focus-visible{background:rgb(255 255 255 / .05);border-color:rgb(255 255 255 / .1);outline:none}
+.sg-row[aria-current="page"]{border-color:var(--g)}
+.sg-bud{flex:none;width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgb(255 255 255 / .04)}
+.sg-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sg-txt b{font:600 14.5px/1.25 Inter,system-ui,sans-serif;color:#fff}
+.sg-desc{font:400 12.5px/1.35 Inter,system-ui,sans-serif;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-tag{font:600 9.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.sg-go{flex:none;font:500 15px/1 Inter,system-ui,sans-serif;color:#64748b;transition:transform .15s,color .15s}
+.sg-row:hover .sg-go{color:var(--g);transform:translateX(3px)}
+.mz-overlay .sg{background:none;box-shadow:none;padding:0;max-width:1200px;margin:0 auto}
+@media (max-width:760px){
+  .sg-body{grid-template-columns:1fr}
+  .sg-stem{display:flex;overflow-x:auto;gap:4px;padding:0 0 6px;scrollbar-width:none}
+  .sg-stem::before{left:0;right:0;top:auto;bottom:2px;width:auto;height:2px}
+  .sg-stem li{flex:none}
+  .sg-node:is(*,#sg-x){padding:6px 12px 10px 4px !important;white-space:nowrap}
+  .sg-dot{width:16px}.sg-dot::before{left:2px}.sg-dot::after{display:none}
+  .sg-n{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sg-panel.sg-in>*{animation:none}}
