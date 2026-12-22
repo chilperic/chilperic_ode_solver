@@ -14,7 +14,7 @@ function boot(){
  if(doc.querySelector('.foko-header'))return;
  const relative=decodeURIComponent(location.pathname).slice(base.pathname.length),path=relative||'index.html';
  const current=I.tools.find(t=>t[1]===path)||I.resources.find(t=>t[1].split('?')[0]===path),group=current?.[3]||'';
- const isAbout=group==='About'||path.startsWith('research/')||['cv.html','contact.html','contributors.html','research.html','identity.html','integration-notes.html','trust.html'].includes(path);
+ const isAbout=group==='About'||path.startsWith('research/')||['cv.html','contact.html','contributors.html','research.html','identity.html','integration-notes.html','trust.html','recovery.html','plant-logic.html'].includes(path);
  const area=path==='index.html'?'Home':isAbout?'About':['Inference','Scientific ML','Mathematics'].includes(group)||path==='analysis.html'?'Analyze':group==='Learning'||['book.html','learn.html','programme.html','lesson.html','workspace.html','docs.html'].includes(path)?'Learn':'Model';
  doc.body.dataset.fokoArea=area.toLowerCase();
  const header=el('header','foko-header'),brand=a('','index.html','foko-brand'),mark=el('img');mark.src=route('assets/brand/foko-lab-micro.svg');mark.alt='';brand.setAttribute('aria-label','FokoLab home');brand.append(mark,el('span','','FokoLab'));

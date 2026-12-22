@@ -397,3 +397,34 @@ html[data-appearance="dark"] .pl-band{background:linear-gradient(120deg,#22301f,
 .pl-labs b{font:600 1rem var(--fk-sans)}
 .pl-labs span{font:400 .88rem/1.4 var(--fk-sans);color:var(--fk-muted)}
 @media (max-width:900px){.pl-tests,.pl-status-grid{grid-template-columns:1fr}}
+
+/* ── 22 Dec 2026 · page-by-page consistency pass ─────────────────────────── */
+/* One kicker voice: sans, tracked capitals, teal (no monospace labels outside data) */
+html:not([data-appearance="contrast"]) body :is(.eyebrow,.u-eyebrow,.foko-tool-group,.evo-section-label,.analysis-index,.v72-eyebrow,.quiet-kicker,.rx-kicker){
+  font-family:var(--fk-sans) !important; font-weight:650 !important; font-size:11.5px !important;
+  letter-spacing:.09em !important; text-transform:uppercase !important; color:var(--fk-teal) !important}
+/* Old-style lab header (adaptation, branching, diffusion, fractals, leaf, lipids, plant growth, randomness, T cells) */
+html:not([data-appearance="contrast"]) body .u-heading{align-items:flex-end !important; gap:24px !important; padding-bottom:14px !important; border-bottom:1px solid var(--fk-line) !important}
+html:not([data-appearance="contrast"]) body .u-heading h1{font-size:clamp(28px,3vw,40px) !important; line-height:1.08 !important; margin:.2em 0 .25em !important}
+html:not([data-appearance="contrast"]) body .u-heading > div > p:not(.u-eyebrow){color:var(--fk-muted) !important; font-size:15.5px !important}
+html:not([data-appearance="contrast"]) body .u-crosslinks{display:flex !important; flex-wrap:wrap !important; gap:6px !important; justify-content:flex-end; max-width:420px}
+html:not([data-appearance="contrast"]) body .u-crosslinks a{display:inline-flex; align-items:center; min-height:30px; padding:4px 12px !important; border:1px solid var(--fk-line-2) !important;
+  border-radius:999px !important; background:var(--fk-paper) !important; color:var(--fk-ink) !important; text-decoration:none !important; font:550 12.5px var(--fk-sans) !important}
+html:not([data-appearance="contrast"]) body .u-crosslinks a:hover{border-color:var(--fk-teal) !important; color:var(--fk-teal) !important}
+/* Legacy "platform workflow" ribbon from an older shell: the context bar already does this job */
+body .platform-ribbon{display:none !important}
+html:not([data-appearance="contrast"]) body .v71-session-bar .v71-shell-button{border:1px solid var(--fk-line-2) !important; border-radius:999px !important; background:var(--fk-paper) !important; color:var(--fk-ink) !important; font:550 12.5px var(--fk-sans) !important; box-shadow:none !important}
+/* Research hub joins the shared shell: its own older nav bar is retired */
+body[data-page-key="research"] .rx-nav{display:none !important}
+/* Plain information pages (downloads & verification) */
+.fk-doc{max-width:860px; margin:0 auto; padding:56px 24px 72px; font-family:var(--fk-sans); color:var(--fk-ink)}
+.fk-doc .eyebrow{margin:0 0 10px}
+.fk-doc h1{font:600 clamp(32px,4vw,46px)/1.05 var(--fk-display); letter-spacing:-.015em; margin:0 0 14px}
+.fk-doc .lead{font:400 18px/1.6 var(--fk-serif); color:var(--fk-muted); margin:0 0 34px; max-width:62ch}
+.fk-doc section{border-top:1px solid var(--fk-line); padding:26px 0}
+.fk-doc h2{font:600 22px/1.2 var(--fk-display); margin:0 0 10px}
+.fk-doc p{line-height:1.65; margin:0 0 12px; max-width:70ch}
+.fk-doc .fk-chips{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 0}
+.fk-doc .fk-chips a{padding:7px 14px; border-radius:999px; border:1px solid var(--fk-line-2); background:var(--fk-paper); color:var(--fk-ink); text-decoration:none; font:550 13.5px var(--fk-sans)}
+.fk-doc .fk-chips a:hover{border-color:var(--fk-teal); color:var(--fk-teal)}
+.fk-doc a{color:var(--fk-teal)}

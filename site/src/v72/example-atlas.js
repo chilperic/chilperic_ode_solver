@@ -1,6 +1,6 @@
 (function(root){'use strict';
   const data=root.FokoScientificExampleCatalog||[];
-  const PAGE_SIZE=12;
+  const PAGE_SIZE=30;
   let page=1;
   const $=function(id){return document.getElementById(id);};
   const LAB_IDENTITY={
