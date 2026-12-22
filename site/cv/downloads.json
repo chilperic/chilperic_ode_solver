@@ -8,15 +8,15 @@
       "id": "industry_cv",
       "photo": false,
       "pages": 2,
-      "pdf_sha256": "a1e0f731a5d02f55afb5f4974a28a6e48991ea28f9b8e601f1bc4206a48b8c74",
-      "source_sha256": "bb889556dc6ccca4e2e8e707ca39f1559ad03dbf0224460e5679262d5d0215d5",
+      "pdf_sha256": "98f4ed99100cade96f2ffea5e00498e0c46413275b1f955da541cacfd3fb57e1",
+      "source_sha256": "ca20c4f148d3f0749a31a8f2dbc72a9b8818daaf963ff87aa070ddc822e28f4f",
       "href": "cv/industry_cv.pdf"
     },
     {
       "id": "industry_cv_with_photo",
       "photo": true,
       "pages": 2,
-      "pdf_sha256": "ae71e28d3ca9b6f18ab631201b0363f64bd18fddc480dd107f550bf23784408a",
+      "pdf_sha256": "600e8fb23765d244157355b5aa5dd4e497b528675bb66a1561a9aedf87e37aaa",
       "source_sha256": "c5d819b5e86ddbe7ca207267dd77fff83c20dbf17045f19d3d1f0d1c9c28eba3",
       "href": "cv/industry_cv_with_photo.pdf"
     },
@@ -24,15 +24,15 @@
       "id": "academic_cv",
       "photo": false,
       "pages": 3,
-      "pdf_sha256": "5f05eec2c3efb7766208ca181455adc48165dbd21c281531559d33c6c01664f4",
-      "source_sha256": "f2b83bc54f4fbe3d76ad75cedef1728dbddf0df90d103507dbff5fb232ef30db",
+      "pdf_sha256": "f5100f0e3eca1d7ade6afb3b8810f2d6cbfa57fba3701d02089caa405ff48c2c",
+      "source_sha256": "ba0cd4bbc2df78e075dde4dd57a1b8715a0172bcfdf6ab8c1ff5529a8cc09aea",
       "href": "cv/academic_cv.pdf"
     },
     {
       "id": "academic_cv_with_photo",
       "photo": true,
       "pages": 3,
-      "pdf_sha256": "ae2aaedc12742a2720d3553bd212058f62e26e757cd1c517855bca2855e7b9db",
+      "pdf_sha256": "04ed985335481342fa6cd2e0c97cfb2b76205d7a794b3083e292009e2cfe8cfa",
       "source_sha256": "254cc5cbb6950188aa37d3293c17e227767072c12f13b1d1b34679941f5f9a77",
       "href": "cv/academic_cv_with_photo.pdf"
     },
@@ -40,22 +40,22 @@
       "id": "industry_cv_german",
       "photo": false,
       "pages": 2,
-      "pdf_sha256": "afd6c1cc6c041df7b7169f1f7d93f3877c8e1321141b47511aeb86cd31a88577",
-      "source_sha256": "169086123870344680e3f4672f28334abf01a04b124db297ae8b04579f108084",
+      "pdf_sha256": "77e42dac99cc457f1426ff4e0cb680a0929d8ed442b855b344ae0bcd7252aa21",
+      "source_sha256": "c11038bf1b4112cc53d56d7eb129925e8972accf61e27e2c77f0d20f11d6e185",
       "href": "cv/industry_cv_german.pdf"
     },
     {
       "id": "industry_cv_german_with_photo",
       "photo": true,
       "pages": 2,
-      "pdf_sha256": "5fb883ac457e6d7f4e27ee5777e985e799bceaf5e177147579a9eb346cfe8a74",
+      "pdf_sha256": "47e1ec12b2e61f9c8a6fbdfb3fb6ef65213f60b832198eb585429a596a5a8b27",
       "source_sha256": "717fae97d52b52e4f8d05f3d69ebc28d88aae70a55f41f4a04f279f8f543886f",
       "href": "cv/industry_cv_german_with_photo.pdf"
     }
   ],
   "shared_sources_sha256": {
     "graphbook.sty": "cbd7c3c7c6aef7547c5a3a8b560bd9de7f1193bfaa339b0f8d3a736834dbe951",
-    "cv-common.tex": "65ac7fe28e4d006ffda2edfcf9af24a88b65d02f8a31047b78e1e032d651beed",
+    "cv-common.tex": "1602ebc210b2a93cc59caec8ceec0c3e1063932729c74bbc23b9091bdc53f872",
     "profile_photo.png": "0992abd38c68c4578141a8513755fc47b66b2402f1d4032bfddf34a65dda4ceb"
   }
 }

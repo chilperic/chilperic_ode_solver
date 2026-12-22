@@ -1,4 +1,4 @@
-/* Fokode v72.19 compact scientific example catalog. */
+/* Fokosome v72.19 compact scientific example catalog. */
 (function(root){'use strict';
   root.FokoScientificExampleCatalog = [
     {title:'FADNS semi-mechanistic kinetics',lab:'ODE',family:'Fatty-acid metabolism',provenance:'Research-derived',status:'Browser-computed',href:'ode.html?module=ode&example=FADNS%20semi-mechanistic',summary:'Acetyl-CoA, malonyl-CoA, NADPH, FAS-bound elongation states, CoA sequestration and C14:0/C16:0/C18:0 products.'},

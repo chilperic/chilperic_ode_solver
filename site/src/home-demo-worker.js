@@ -1,4 +1,4 @@
-/* Fokode home-page worker demos.
+/* Fokosome home-page worker demos.
  * Only bounded, seeded calls into existing scientific cores are allowed here.
  */
 'use strict';

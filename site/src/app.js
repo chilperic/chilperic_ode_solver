@@ -91,10 +91,10 @@ const EXAMPLE_AUTHORS = {
   'FADNS semi-mechanistic sweep': 'Chilperic Armel Foko Kuate; supervised by Oliver Ebenhöh, Adélaïde Raguin and Barbara Bakker',
   'Braess shortcut sweep': 'Dietrich Braess',
   'Calvin regeneration sweep': 'Melvin Calvin; Andrew Benson; James Bassham',
-  'Constrained quadratic': 'Fokode teaching example',
+  'Constrained quadratic': 'Fokosome teaching example',
   'Rosenbrock on disk': 'Howard H. Rosenbrock',
-  'Cylinder design': 'Fokode teaching example',
-  'Portfolio toy model': 'Fokode teaching example',
+  'Cylinder design': 'Fokosome teaching example',
+  'Portfolio toy model': 'Fokosome teaching example',
   'Lasso regression geometry': 'Robert Tibshirani',
   'Runge fitting caution': 'Carl Runge',
   'Secretary stopping rule': 'Classical optimal stopping problem'
@@ -402,7 +402,7 @@ function setModule(m){
   $('moduleSelect').value=m;
   document.querySelectorAll('.mode-tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
   document.querySelectorAll('[data-mode-jump]').forEach(b=>b.classList.toggle('active',b.dataset.modeJump===m));
-  toggle('odeEditor',m!=='opt'); toggle('optEditor',m==='opt'); toggle('sweepPanel',m==='param'); toggle('odeNumerics',m!=='opt'); toggle('optNumerics',m==='opt'); toggle('runSweep',m==='param'); $('runBtn').textContent = m==='opt' ? 'Optimize' : (m==='param' ? 'Run default' : 'Run'); $('runSweep').textContent='Sweep parameters'; document.title = m==='opt' ? 'Optimization Lab · Fokode' : 'Fokode'; document.querySelectorAll('.topnav a').forEach(a=>{ const h=a.getAttribute('href')||''; const active = m==='opt' ? h.includes('optimization.html') : h.includes('ode.html#workbench'); a.classList.toggle('active', active); });
+  toggle('odeEditor',m!=='opt'); toggle('optEditor',m==='opt'); toggle('sweepPanel',m==='param'); toggle('odeNumerics',m!=='opt'); toggle('optNumerics',m==='opt'); toggle('runSweep',m==='param'); $('runBtn').textContent = m==='opt' ? 'Optimize' : (m==='param' ? 'Run default' : 'Run'); $('runSweep').textContent='Sweep parameters'; document.title = m==='opt' ? 'Optimization Lab · Fokosome' : 'Fokosome'; document.querySelectorAll('.topnav a').forEach(a=>{ const h=a.getAttribute('href')||''; const active = m==='opt' ? h.includes('optimization.html') : h.includes('ode.html#workbench'); a.classList.toggle('active', active); });
   fillExamples(); loadExample(Object.keys(EXAMPLES[m])[0]); updatePythonTargets(); resetStatus();
 }
 function fillExamples(){
@@ -1109,8 +1109,8 @@ function exportPlot(id,name,format){ const side=id==='rightPlot'?'right':'left';
 
 function updatePythonTargets(){ const py=$('pythonTarget'); py.innerHTML=''; if(state.module==='opt'){ [['scipy_opt','SciPy minimize'],['scipy_de','SciPy differential_evolution'],['casadi','CasADi Opti'],['pyomo','Pyomo'],['julia_opt','Julia Optim/BlackBoxOptim starter']].forEach(([v,l])=>py.append(new Option(l,v))); } else { [['scipy_ode','SciPy solve_ivp'],['julia_ode','Julia SciML starter'],['sundials_note','SUNDIALS/CVODE export notes']].forEach(([v,l])=>py.append(new Option(l,v))); } }
 function pythonExport(){ return state.module==='opt'?pythonOptExport():pythonOdeExport(); }
-function pythonHeader(){ return `# Fokode export\n# Setup examples for Python exports:\n#   Linux/macOS:\n#     python3 -m venv .venv\n#     source .venv/bin/activate\n#     pip install numpy scipy matplotlib casadi pyomo\n#   Windows PowerShell:\n#     py -m venv .venv\n#     .\\.venv\\Scripts\\Activate.ps1\n#     pip install numpy scipy matplotlib casadi pyomo\n\n`; }
-function pythonOdeExport(){ const target=$('pythonTarget')?.value || 'scipy_ode'; const vars=state.model.vars, params=paramValues(); if(target==='julia_ode') return `# Fokode Julia/SciML starter
+function pythonHeader(){ return `# Fokosome export\n# Setup examples for Python exports:\n#   Linux/macOS:\n#     python3 -m venv .venv\n#     source .venv/bin/activate\n#     pip install numpy scipy matplotlib casadi pyomo\n#   Windows PowerShell:\n#     py -m venv .venv\n#     .\\.venv\\Scripts\\Activate.ps1\n#     pip install numpy scipy matplotlib casadi pyomo\n\n`; }
+function pythonOdeExport(){ const target=$('pythonTarget')?.value || 'scipy_ode'; const vars=state.model.vars, params=paramValues(); if(target==='julia_ode') return `# Fokosome Julia/SciML starter
 using DifferentialEquations
 
 const p = ${JSON.stringify(params,null,2)}
@@ -1125,7 +1125,7 @@ tspan = (${state.model.t0}, ${state.model.t1})
 prob = ODEProblem(f!, u0, tspan, p)
 sol = solve(prob, Tsit5(); reltol=1e-6, abstol=1e-9)
 # For stiff systems: solve(prob, Rodas5()) or use Sundials.CVODE_BDF() when available.
-`; if(target==='sundials_note') return `# Fokode SUNDIALS/CVODE notes
+`; if(target==='sundials_note') return `# Fokosome SUNDIALS/CVODE notes
 # Browser native CVODE is not bundled in this build.
 # Professional target mapping:
 # - nonstiff IVP: CVODE Adams / Tsit5 / DOP853
@@ -1136,7 +1136,7 @@ sol = solve(prob, Tsit5(); reltol=1e-6, abstol=1e-9)
 
 MODEL = ${JSON.stringify({vars:state.model.vars,eqs:state.model.eqs,y0:state.model.y0,params},null,2)}
 `; return pythonHeader()+`import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.integrate import solve_ivp\n\nparams = ${JSON.stringify(params,null,2)}\n\ndef rhs(t, y):\n    ${vars.map((v,i)=>`${v}=y[${i}]`).join('; ')}\n    ${Object.keys(params).map(k=>`${k}=params["${k}"]`).join('; ')}\n    return [\n${state.model.eqs.map(e=>'        '+pyExpr(e,'np')+',').join('\n')}\n    ]\n\nsol = solve_ivp(rhs, (${state.model.t0}, ${state.model.t1}), ${JSON.stringify(state.model.y0)}, method="${({auto:'LSODA',rosenbrock:'Radau',radau:'Radau',bdf:'BDF',lsoda:'LSODA',dop853:'DOP853'})[$('method').value]||'RK45'}", rtol=${$('rtol').value}, atol=${$('atol').value}, dense_output=True)\nt = np.linspace(${state.model.t0}, ${state.model.t1}, ${state.model.points})\nY = sol.sol(t)\nfor i, name in enumerate(${JSON.stringify(vars)}):\n    plt.plot(t, Y[i], label=name)\nplt.xlabel('t'); plt.ylabel('state'); plt.legend(); plt.grid(True); plt.show()\n`; }
-function pythonOptExport(){ const target=$('pythonTarget').value; if(target==='julia_opt') return `# Fokode Julia optimization starter
+function pythonOptExport(){ const target=$('pythonTarget').value; if(target==='julia_opt') return `# Fokosome Julia optimization starter
 # Suggested packages: Optim.jl for local smooth problems, BlackBoxOptim.jl or Evolutionary.jl for metaheuristics, JuMP.jl for structured convex/nonlinear programs.
 
 # Variables: ${state.model.variables.map(v=>v.name).join(', ')}

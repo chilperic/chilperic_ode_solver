@@ -1,4 +1,4 @@
-/* Fokode shared plot lifecycle.
+/* Fokosome shared plot lifecycle.
  * Serializes Plotly operations per stable host and renders only after layout settles.
  * Workspaces own layout and plot selection; this module owns Plotly mount/update timing.
  */
@@ -211,7 +211,7 @@
     takeover: takeover
   };
 }(typeof window !== 'undefined' ? window : globalThis));
-/* Fokode v72.17 — shared accessibility and performance instrumentation.
+/* Fokosome v72.17 — shared accessibility and performance instrumentation.
  * No page-shell reconstruction, no arbitrary body mutation after initialization.
  */
 (function (root) {
@@ -537,7 +537,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 }(typeof window !== 'undefined' ? window : globalThis));
-/* Fokode shared Plotly theme bridge.
+/* Fokosome shared Plotly theme bridge.
  * Theme changes must alter existing plots, not only the surrounding controls. */
 (function (root) {
   'use strict';
@@ -584,7 +584,7 @@
   root.FokoPlotTheme = Object.freeze({ refresh: refresh, relayout: relayout, palette: palette });
 }(typeof window !== 'undefined' ? window : globalThis));
 
-/* Fokode shared mathematical typesetting boundary.
+/* Fokosome shared mathematical typesetting boundary.
  * All maintained workspaces use one KaTeX contract with an explicit readable
  * fallback, bounded block geometry, MathML output and overflow reporting. */
 (function (root) {
@@ -641,7 +641,7 @@
   root.FokoMathRender = Object.freeze({ render: render, markOverflow: markOverflow });
 }(typeof window !== 'undefined' ? window : globalThis));
 
-/* Fokode shared plot-layout stability controller.
+/* Fokosome shared plot-layout stability controller.
  * The ODE workspace is the reference contract: preferred layout is explicit
  * user state; effective layout is only a responsive/compatibility projection.
  * Plot selection and asynchronous rendering never rewrite the preference.

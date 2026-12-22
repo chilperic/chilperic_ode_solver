@@ -1,4 +1,4 @@
-/* Fokode stochastic numerical core — pure, DOM-free, testable.
+/* Fokosome stochastic numerical core — pure, DOM-free, testable.
  * Scope: finite-state, time-homogeneous continuous-time Markov chains
  * simulated with Gillespie's direct stochastic simulation algorithm (SSA).
  * Browser: window.FokoStochasticCore. Node: require('./src/core/stochastic.js').

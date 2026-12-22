@@ -118,7 +118,7 @@
 
   function adaptiveBrandMarkup() {
     const identity = currentIdentity();
-    return `<span class="foko-brand-mark" aria-hidden="true"><img src="${route('assets/brand/fokode-icon.svg')}" width="38" height="38" alt=""></span><span class="foko-brand-copy"><span class="foko-brand-name">Fokode</span><span class="foko-brand-context"><em>${identity.labLabel}</em></span></span>`;
+    return `<span class="foko-brand-mark" aria-hidden="true"><img src="${route('assets/brand/fokosome-icon.svg')}" width="38" height="38" alt=""></span><span class="foko-brand-copy"><span class="foko-brand-name">Fokosome</span><span class="foko-brand-context"><em>${identity.labLabel}</em></span></span>`;
   }
 
   const GROUPS = {
@@ -196,7 +196,7 @@
       ]
     },
     profile: {
-      title: 'Fokode',
+      title: 'Fokosome',
       note: 'Documentation, trust and creator information.',
       sections: [
         {
@@ -217,7 +217,7 @@
           items: [
             ['▣', 'Modeling guides', 'Failure-driven workflows for modelers.', 'tutorial.html'],
             ['∞', 'Mathematical beauty', 'Interactive mathematical structures.', 'beauty.html'],
-            ['GH', 'Source repository', 'Inspect the public Fokode source.', 'https://github.com/chilperic/chilperic_ode_solver']
+            ['GH', 'Source repository', 'Inspect the public Fokosome source.', 'https://github.com/chilperic/chilperic_ode_solver']
           ]
         }
       ]
@@ -317,7 +317,7 @@
   function headerMarkup() {
     const active = activeFamily();
     return `
-      <a class="v76-brand" href="${route('index.html')}" aria-label="Fokode home">
+      <a class="v76-brand" href="${route('index.html')}" aria-label="Fokosome home">
         ${adaptiveBrandMarkup()}
       </a>
       <nav class="v76-primary-nav" aria-label="Primary navigation">
@@ -345,8 +345,8 @@
       ['Analysis', GROUPS.analyze.sections.flatMap(section => section.items)],
       ['Help and provenance', GROUPS.profile.sections.flatMap(section => section.items)]
     ];
-    return `<section class="v76-mobile-sheet" id="v76MobileSheet" role="dialog" aria-modal="true" tabindex="-1" data-v76-mobile-sheet data-open="false" aria-label="Fokode navigation" aria-hidden="true">
-      <header class="v76-mobile-sheet-head"><a class="v76-brand" href="${route('index.html')}" aria-label="Fokode home">${adaptiveBrandMarkup()}</a><button class="v76-mobile-close" data-v76-mobile-close type="button" aria-label="Close navigation">×</button></header>
+    return `<section class="v76-mobile-sheet" id="v76MobileSheet" role="dialog" aria-modal="true" tabindex="-1" data-v76-mobile-sheet data-open="false" aria-label="Fokosome navigation" aria-hidden="true">
+      <header class="v76-mobile-sheet-head"><a class="v76-brand" href="${route('index.html')}" aria-label="Fokosome home">${adaptiveBrandMarkup()}</a><button class="v76-mobile-close" data-v76-mobile-close type="button" aria-label="Close navigation">×</button></header>
       <div class="v76-mobile-sheet-body">
         <a class="v76-mobile-home" href="${route('index.html')}">${icons.home}<span>Home</span></a>
         <div class="v76-mobile-project-actions"><a href="${route('studio.html?new=1')}">New model</a><a href="${route('studio.html')}">Open project</a></div>
@@ -804,7 +804,7 @@ if(typeof window!=='undefined'){
  // The lab identity is named as well as colored. No category depends on color alone.
  function syncTheme(){
   const mode=doc.documentElement.dataset.appearance||'light';
-  const img=mode==='dark'?'fokode-icon.svg':'fokode-icon.svg';
+  const img=mode==='dark'?'fokosome-icon.svg':'fokosome-icon.svg';
   doc.querySelectorAll('.brand>img,.foko-brand-mark>img').forEach(x=>{const src=base+'assets/brand/'+img;if(!x.getAttribute('src')?.endsWith(img))x.src=src;});
   doc.querySelectorAll('img[src*="assets/lab-logos/"]').forEach(x=>{const name=x.getAttribute('src').split('/').pop();x.src=base+'assets/lab-logos/'+(mode==='dark'?'dark/':'')+name;});
   doc.querySelectorAll('.identity-guide-mark>img').forEach(x=>{const name=x.getAttribute('src').split('/').pop().replace('-dark','');x.src=base+'assets/brand/'+name.replace('.svg',(mode==='dark'?'-dark':'')+'.svg');});

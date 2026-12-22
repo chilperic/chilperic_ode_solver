@@ -1,4 +1,4 @@
-/* Fokode v72 ODE workspace controller.
+/* Fokosome v72 ODE workspace controller.
  * Sole owner of ODE Two-up / Focus state. Plot selection never changes layout.
  */
 (function (root) {

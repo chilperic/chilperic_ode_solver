@@ -1,5 +1,5 @@
 /* Experimental observations: explicit mapping, immutable rows, and grouped splits.
- * Browser/Node shared implementation. This is a bounded Fokode data contract,
+ * Browser/Node shared implementation. This is a bounded Fokosome data contract,
  * not an implementation of the full PEtab standard. No silent unit conversion.
  */
 (function (root, factory) {

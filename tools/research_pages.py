@@ -2,7 +2,7 @@
 
 Keeps every page's own text, tables, links and source figures; drops the old shells, cards and
 graphical abstracts. The abstract at the top of each page is the three-acts abstract written by
-chilperic.github.io tools/acts.py --fokode (assets/research/*/*-scientific-abstract.svg).
+chilperic.github.io tools/acts.py --fokosome (assets/research/*/*-scientific-abstract.svg).
 
     python3 tools/research_pages.py
 """
@@ -40,7 +40,7 @@ def clean(node):
 
 
 def text_fix(html):
-    return html.replace("FokoLab", "Fokode")
+    return html.replace("FokoLab", "Fokosome")
 
 
 def build(rel, cfg):
@@ -101,8 +101,8 @@ def build(rel, cfg):
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="{desc['content'] if desc else title}"/>
-<title>{text_fix(title)} · Research · Fokode</title>
-<link rel="icon" href="../assets/brand/fokode-icon.svg" type="image/svg+xml"/>
+<title>{text_fix(title)} · Research · Fokosome</title>
+<link rel="icon" href="../assets/brand/fokosome-icon.svg" type="image/svg+xml"/>
 <script src="../src/integration/registry.js"></script><script src="../src/integration/transfer.js"></script><script defer="" src="../src/integration/shell.js"></script><link rel="stylesheet" href="../shared/platform.css?v=6054fa956e0d"/><script src="../shared/platform.js?v=1918f619f267"></script><link rel="stylesheet" href="../shared/foko-design.css?v=2026.12.22c"/><link rel="stylesheet" href="../shared/atlas.css?v=9"/><script defer src="../shared/atlas.js?v=12"></script>
 <link rel="stylesheet" href="../styles/research-acts.css?v={V}"/>
 </head>

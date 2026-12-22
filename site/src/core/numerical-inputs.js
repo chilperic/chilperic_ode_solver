@@ -1,4 +1,4 @@
-/* Fokode shared numerical-input contract.
+/* Fokosome shared numerical-input contract.
  * Pure, DOM-free validators used before browser computation.
  * Browser: window.FokoNumericalInputs. Node: require(...).
  */

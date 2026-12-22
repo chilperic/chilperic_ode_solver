@@ -17,7 +17,7 @@ if toc:
  except ValueError:pass
 try:doc.set_page_labels(original.get_page_labels())
 except Exception:pass
-doc.set_metadata({'title':'Scientific Modelling, AI & Research Software Engineering — V6.17 public companion','author':'Chilperic Armel Foko Kuate','subject':'Public derivative: private author-planning physical pages 6–9 withheld. Other page numbering preserved.','creator':'Fokode 79.2 publication preparation'})
+doc.set_metadata({'title':'Scientific Modelling, AI & Research Software Engineering — V6.17 public companion','author':'Chilperic Armel Foko Kuate','subject':'Public derivative: private author-planning physical pages 6–9 withheld. Other page numbering preserved.','creator':'Fokosome 79.2 publication preparation'})
 doc.save(out,garbage=4,deflate=True);doc.close()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 p=site/'materials/book-manifest.json';b=json.loads(p.read_text());b.update(sourceSha256=sha(src),sha256=sha(out),bytes=out.stat().st_size,pdf='materials/'+out.name,edition='V6.17 · Public companion',publication={'omittedPhysicalPages':sorted(omitted),'unmodifiedAuthorPDFPublic':False,'scientificChaptersRetained':True},editionNotice='Public derivative of the V6.17 Design Revision. Private author-planning physical pages 6–9 are withheld; all scientific source-page destinations retain their original physical numbering.',materialNotice='The full author PDF is available only in private-reference in the complete author package. Book references to notebooks do not imply that those notebook files are distributed in this website.')

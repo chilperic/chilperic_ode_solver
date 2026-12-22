@@ -1,4 +1,4 @@
-/* Fokode ODE numerical core — pure, DOM-free, testable.
+/* Fokosome ODE numerical core — pure, DOM-free, testable.
  * Browser/worker: window.FokoODECore or self.FokoODECore
  * Node: require('./src/core/ode.js')
  */

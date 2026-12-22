@@ -1,4 +1,4 @@
-"""Generate Fokode reading pages in the Atlas architecture (Dec 2026).
+"""Generate Fokosome reading pages in the Atlas architecture (Dec 2026).
 
 The old page bodies are replaced, not restyled: each page is written from the
 content below into one template (plate, text column, margin rail, colophon).
@@ -53,7 +53,7 @@ def page(path: str, *, title: str, kicker: str, lead: str, sections, meta=(), ac
            f'{"<div class=\"at-rail-more\">" + more_links + "</div>" if more_links else ""}</aside></main>'
            f'<footer class="fl-site-footer at-colophon"><a href="{depth}index.html">Home</a><a href="{depth}contact.html">Contact</a>'
            f'<a href="{depth}contributors.html">Acknowledgements</a><a href="{depth}trust.html">Methods &amp; limitations</a>'
-           f'<span>Fokode · research and teaching software by Chilperic Armel Foko Kuate</span></footer>'
+           f'<span>Fokosome · research and teaching software by Chilperic Armel Foko Kuate</span></footer>'
            "</body></html>\n")
     f.write_text(doc, encoding="utf-8")
     print("wrote", path)
@@ -62,7 +62,7 @@ def page(path: str, *, title: str, kicker: str, lead: str, sections, meta=(), ac
 def contributors():
     page("contributors.html",
          title="Acknowledgements", kicker="About · people",
-         lead="Credits are kept close to the work they supported. Collaboration, supervision, publication authorship and Fokode software implementation are distinct contributions.",
+         lead="Credits are kept close to the work they supported. Collaboration, supervision, publication authorship and Fokosome software implementation are distinct contributions.",
          meta=[("Projects", "plant adaptation · fatty-acid metabolism · T-cell proliferation"), ("Record", "machine-readable in contributors.json")],
          sections=[
              ("plants", "Plant physiology, C3–C4 adaptation and evolution", people([
@@ -163,7 +163,7 @@ def integration_notes():
                  ("Choose a question", "Explore 28 workspaces and 374 runnable examples. Living systems, stochastic processes and evolution share navigation and experiment records, while each model retains its own equations, units and assumptions."),
                  ("Keep a reproducible record", "Save model conditions, random seeds, outputs and observations together. Browser storage belongs to this device; exported records let you preserve or share an experiment."),
                  ("Interpret with the model in view", "Equations and parameter descriptions stay beside each laboratory. Illustrative scenarios are distinct from observations. Descriptive curve fitting does not establish biological validity or mechanistic calibration."),
-                 ("Run it locally", "Download and extract the public website source, then run <code>python3 -m http.server 8000</code> inside its Fokode directory and open http://localhost:8000. The package contains the browser models and Python exports; the full book is not included."),
+                 ("Run it locally", "Download and extract the public website source, then run <code>python3 -m http.server 8000</code> inside its Fokosome directory and open http://localhost:8000. The package contains the browser models and Python exports; the full book is not included."),
              ])),
              ("links", "Where to go next", '<div class="at-links"><a href="trust.html">Methods and model scope</a><a href="recovery.html#exports">Download scope and public source</a><a href="book.html">Book &amp; chapter companions</a><a href="verify.html">Check this installation</a></div>'),
          ],
@@ -217,8 +217,8 @@ def home():
     qs = "".join(f'<li><a href="{p}"><span class="hm-q">{e(q)}</span><span class="hm-lab">{e(l)} →</span></a></li>' for q, l, p in QUESTIONS)
     doc = (f'{head}{body_tag}<nav aria-label="Skip navigation" class="fl-skip-nav"><a class="fl-skip" href="#main-content">Skip to content</a></nav>'
            '<main id="main-content" class="hm">'
-           '<section class="hm-open"><img class="hm-emblem" src="assets/brand/fokode-emblem-clear.svg?v=81.0.0" alt="" aria-hidden="true">'
-           '<p class="at-plate-no">Fokode · an open modelling laboratory</p>'
+           '<section class="hm-open"><img class="hm-emblem" src="assets/brand/fokosome-emblem-clear.svg?v=81.0.0" alt="" aria-hidden="true">'
+           '<p class="at-plate-no">Fokosome · an open modelling laboratory</p>'
            '<h1>Build a model of a living system.<em> Then put it to the test.</em></h1>'
            '<p class="hm-lead">Molecules, cells, leaves, whole plants and evolving populations, each as a working laboratory in your browser. Change an assumption, run the simulation, and see what the evidence can and cannot tell you.</p>'
            '<div class="at-plate-actions"><a class="at-btn primary" href="labs.html" data-mosaic="all">Open a laboratory</a><a class="at-btn" href="studio.html">Build your own model</a><a class="at-btn" href="examples.html">Model Atlas</a></div>'
@@ -232,7 +232,7 @@ def home():
            '<div class="at-plate-actions"><a class="at-btn primary" href="plant-logic.html">Read the project</a><a class="at-btn" href="research.html">All research</a></div></div></section>'
            '</main>'
            '<footer class="fl-site-footer at-colophon"><a href="index.html">Home</a><a href="contact.html">Contact</a><a href="contributors.html">Acknowledgements</a>'
-           '<a href="trust.html">Methods &amp; limitations</a><span>Fokode · research and teaching software by Chilperic Armel Foko Kuate</span></footer>'
+           '<a href="trust.html">Methods &amp; limitations</a><span>Fokosome · research and teaching software by Chilperic Armel Foko Kuate</span></footer>'
            "</body></html>\n")
     f.write_text(doc, encoding="utf-8")
     print("wrote index.html")
