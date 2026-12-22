@@ -302,3 +302,98 @@ html[data-appearance="dark"] body .fk-home .fk-loop a b{color:var(--fk-ink) !imp
 /* dark mode: the shared interaction surfaces had no dark values and showed white bars */
 html[data-appearance="dark"] body{--foko-paper:#17211f; --foko-wash:#121a19; --foko-line:#2b3835; --foko-ink:#e7ece9; --foko-muted:#a3b0ab}
 html[data-appearance="dark"] body .foko-commandbar{background:var(--foko-paper) !important}
+
+/* ---------- 22 Dec 2026 audit: dark appearance, remaining light text panels ----------
+   Found by a crawl of all 72 pages with the Dark appearance set: these surfaces kept a hard-coded
+   white or cream background. Plots, canvases and images keep their own paper on purpose. */
+html[data-appearance="dark"] body :is(.scientific-boundary,.v72-warning,.notice,p.notice,.plotGuide,.foko-leaf-detail,.circuitHeading,
+  .productivityIntro,.weatherStrip,#essentialControls,.landscape-gallery,.history-card,.evo-composition,.evo-clock,.evo-dimension-toolbar,
+  .command-bar,.sci-param-row,.ce-window,.plantCard,.c4CompareCard,.rx-stat,.rx-motion-card,.rx-project,.rx-project-media,
+  article.directory-item,.directory-area header){
+  background:var(--fk-surface) !important;color:var(--fk-ink) !important;border-color:var(--fk-line-2) !important}
+html[data-appearance="dark"] body :is(.scientific-boundary,.v72-warning,.notice,.plotGuide,.foko-leaf-detail) :is(p,span,strong,b,em,li){color:inherit !important}
+html[data-appearance="dark"] body :is(.analysis-figure,.plot-stage,figure){background:var(--fk-paper) !important;border-color:var(--fk-line-2) !important}
+
+/* ---------- labs directory: one page, grouped by scientific area ---------- */
+.directory-jump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.directory-jump a{font:600 .86rem var(--fk-sans);padding:6px 12px;border-radius:999px;border:1px solid var(--fk-line-2);color:var(--fk-ink);text-decoration:none;background:var(--fk-paper)}
+.directory-jump a:hover{border-color:var(--fk-teal);color:var(--fk-teal)}
+#labDirectory{display:block !important}
+.directory-area{margin:0 0 34px;scroll-margin-top:120px}
+.directory-area>header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid var(--fk-line)}
+.directory-area>header h2{font:600 1.5rem/1.2 var(--fk-display);margin:0;color:var(--fk-ink)}
+.directory-area>header p{margin:0;color:var(--fk-muted);font:400 .95rem var(--fk-sans);flex:1}
+.directory-area>header span{font:600 .78rem var(--fk-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--fk-muted)}
+.directory-area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.directory-area-grid .directory-item{margin:0 !important;height:100%}
+.directory-area-grid .directory-item h3{font:600 1.08rem/1.25 var(--fk-serif);margin:0 0 6px}
+.directory-area-grid .directory-item h3 a{color:var(--fk-ink);text-decoration:none}
+.directory-area-grid .directory-item h3 a:hover{color:var(--fk-teal)}
+
+/* service-backed labs (plants, leaf, C3-C4 continuum): an honest offline state */
+.foko-service-banner{margin:0 0 16px;padding:14px 18px;border-radius:12px;border:1px solid #e3c79a;background:#fbf3e4;color:#4a3712;font:400 .95rem/1.5 var(--fk-sans)}
+.foko-service-banner strong{color:#7a4f10}
+.foko-service-banner a{color:#7a4f10;font-weight:600}
+html[data-appearance="dark"] .foko-service-banner{background:#2a2312;border-color:#5a4a26;color:#f1e2c2}
+html[data-appearance="dark"] .foko-service-banner :is(strong,a){color:#f2c86b}
+.foko-context+.foko-service-banner{margin:14px clamp(16px,2.4vw,32px) 4px}
+
+/* ---------- live phase-space backgrounds (shared/flow.js) ---------- */
+.fl-flow-host{position:relative;overflow:hidden;isolation:isolate}
+.fl-flow-host>canvas.flow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.fl-flow-host>.flow-note{position:absolute;right:18px;bottom:10px;font:400 .72rem var(--fk-sans);color:var(--fk-muted);opacity:.8}
+@media (max-width:760px){.fl-flow-host>canvas.flow{opacity:.5}}
+
+/* ---------- home: start here, and the research band ---------- */
+.fk-start{padding:0 0 10px}
+.fk-start-grid{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.fk-start-grid .fk-kicker{align-self:center;margin:0 8px 0 0}
+.fk-start-grid a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;border:1px solid var(--fk-line);background:var(--fk-paper);text-decoration:none;color:var(--fk-ink) !important;transition:border-color .2s,transform .2s}
+.fk-start-grid a:hover{border-color:var(--fk-teal);transform:translateY(-2px)}
+.fk-start-grid b{font:600 1rem var(--fk-sans)}
+.fk-start-grid span{font:400 .86rem/1.4 var(--fk-sans);color:var(--fk-muted)}
+@media (max-width:960px){.fk-start-grid{grid-template-columns:1fr 1fr}.fk-start-grid .fk-kicker{grid-column:1/-1}}
+.pl-band{background:linear-gradient(120deg,#f6efdf,#eee2c4);color:var(--fk-ink)}
+html[data-appearance="dark"] .pl-band{background:linear-gradient(120deg,#22301f,#2b2a17)}
+.pl-band-grid{display:grid;grid-template-columns:120px 1fr auto;gap:28px;align-items:center}
+.pl-band h2{color:var(--fk-ink) !important;margin:.1em 0 .3em}
+.pl-band p{color:var(--fk-muted) !important;max-width:62ch;margin:0}
+.pl-band .fk-kicker{color:#a8741c !important}
+.pl-band img{filter:drop-shadow(0 10px 18px rgb(14 63 51 / .25))}
+@media (max-width:760px){.pl-band-grid{grid-template-columns:1fr}.pl-band-grid img{width:84px;height:84px}}
+
+/* ---------- Plant Logic & Trait Design page ---------- */
+.pl-hero{background:radial-gradient(120% 140% at 85% 40%,#1d5a49 0,#0e3f33 45%,#0a2c24 100%);color:#eaf3ee;padding:clamp(48px,7vw,96px) 0}
+.pl-hero .fk-kicker{color:#e0b257 !important}
+.pl-hero h1{font:600 clamp(2.4rem,5vw,4rem)/1.05 var(--fk-display);color:#fff !important;margin:.2em 0 .35em;text-wrap:balance}
+.pl-hero .fk-lede{color:#cfe3d9 !important;max-width:58ch}
+.pl-hero .fk-btn:not(.fk-btn-primary){background:transparent !important;color:#fff !important;border-color:rgb(255 255 255 / .45) !important}
+.pl-hero .flow-note{color:#9fc2b4}
+.pl-hero-grid{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center}
+.pl-mark{width:220px;height:auto;filter:drop-shadow(0 18px 30px rgb(0 0 0 / .35));animation:pl-float 7s ease-in-out infinite}
+@keyframes pl-float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.pl-mark{animation:none}}
+@media (max-width:760px){.pl-hero-grid{grid-template-columns:1fr}.pl-mark{width:120px;order:-1}}
+.pl-intro{font:400 1.12rem/1.6 var(--fk-serif);color:var(--fk-ink);max-width:66ch;margin:0 0 22px}
+.pl-tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pl-test{padding:24px 24px 20px;border-radius:var(--fk-radius);background:var(--fk-paper);border:1px solid var(--fk-line);border-top:4px solid var(--c);box-shadow:var(--fk-shadow)}
+.pl-test-kicker{font:700 .74rem var(--fk-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c) !important;margin:0}
+.pl-test h3{font:600 1.9rem/1.1 var(--fk-display);margin:.2em 0 .35em;color:var(--fk-ink)}
+.pl-test p{color:var(--fk-muted);margin:0 0 14px}
+.pl-test a{font:600 .92rem var(--fk-sans);color:var(--fk-teal)}
+.pl-status{background:var(--fk-surface)}
+.pl-status-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+.pl-status h2{font:600 2rem/1.15 var(--fk-display);margin:.1em 0 .5em}
+.pl-status p{max-width:62ch;color:var(--fk-ink)}
+.pl-facts{margin:0;display:grid;gap:10px}
+.pl-facts div{padding:14px 16px;border-radius:12px;background:var(--fk-paper);border:1px solid var(--fk-line)}
+.pl-facts dt{font:700 .72rem var(--fk-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fk-muted)}
+.pl-facts dd{margin:4px 0 0;font:500 1rem var(--fk-sans);color:var(--fk-ink)}
+.pl-labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pl-labs a{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:14px;padding:16px;border-radius:12px;border:1px solid var(--fk-line);background:var(--fk-paper);text-decoration:none;color:var(--fk-ink) !important}
+.pl-labs a:hover{border-color:var(--fk-teal)}
+.pl-labs img{grid-row:1/3;width:44px;height:44px}
+.pl-labs b{font:600 1rem var(--fk-sans)}
+.pl-labs span{font:400 .88rem/1.4 var(--fk-sans);color:var(--fk-muted)}
+@media (max-width:900px){.pl-tests,.pl-status-grid{grid-template-columns:1fr}}
