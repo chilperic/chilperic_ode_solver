@@ -1,4 +1,4 @@
-/* Codyledon v72.3 Optimization workspace controller.
+/* Fokode v72.3 Optimization workspace controller.
  * Authored layout only: no post-load DOM relocation or observer-based repair.
  * Scientific computation is delegated to the pure FokoOptimizationCore.
  */
@@ -1021,7 +1021,7 @@
     const equalities = model.equalities.map(expression);
     const payload = JSON.stringify(JSON.stringify({model, settings:cfg.settings, example:cfg.example}));
     const lines = [
-      '"""Independent SciPy solve of the exported Codyledon input configuration.',
+      '"""Independent SciPy solve of the exported Fokode input configuration.',
       'Not a replay of the browser algorithm or a global-optimality certificate.',
       'Source convention: g(x) <= 0, h(x) == 0. SciPy inequalities use -g(x) >= 0.',
       '"""',

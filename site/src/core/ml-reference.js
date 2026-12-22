@@ -1,4 +1,4 @@
-/* Codyledon v72.16 machine-learning reference core.
+/* Fokode v72.16 machine-learning reference core.
  * Pure, deterministic browser-scale models and diagnostics.
  * No DOM, plotting, network, GPU or external runtime dependencies.
  */

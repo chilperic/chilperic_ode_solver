@@ -1,4 +1,4 @@
-/* FokoMosaic: the seed map, Codyledon's navigation.
+/* FokoMosaic: the seed map, Fokode's navigation.
    Ten subjects along a stem; the chosen one opens as one live picture and a short list; typing searches all.
    Usage: FokoMosaic.mount(container, {filter}) inline, FokoMosaic.open(filter) for the overlay. */
 (function (root) {

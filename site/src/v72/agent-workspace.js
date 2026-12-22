@@ -1,4 +1,4 @@
-/* Codyledon v78.2.0 live Agent workspace.
+/* Fokode v78.2.0 live Agent workspace.
  * Worker-backed finite ensembles, explicit rendering states, cancellation,
  * deterministic fallback graphics, and model-specific endpoint evidence.
  */
@@ -1033,7 +1033,7 @@
   }
   function configForStorage(){return configFromInputs();}
   function csvResult(){const r=state.result;const head=['step'].concat(r.states.map(function(s){return s+'_mean';}),r.states.map(function(s){return s+'_q05';}),r.states.map(function(s){return s+'_q95';}));const rows=[head];r.times.forEach(function(t,i){rows.push([t].concat(r.ensemble.mean[i],r.ensemble.q05[i],r.ensemble.q95[i]));});return rows.map(function(row){return row.join(',');}).join('\n')+'\n';}
-  function pythonScript(){const c=configForStorage();return '# Codyledon v'+RELEASE+' Agent validation scaffold\n# Reimplement the exact update schedule and topology before comparing results.\nimport json\nconfig = '+JSON.stringify(c,null,2)+'\nprint(json.dumps(config, indent=2))\n# Required external checks: derived seeds, finite-size effects, alternative update\n# schedules/topologies, parameter sensitivity, and an explicit observation model\n# before calibration to empirical data.\n';}
+  function pythonScript(){const c=configForStorage();return '# Fokode v'+RELEASE+' Agent validation scaffold\n# Reimplement the exact update schedule and topology before comparing results.\nimport json\nconfig = '+JSON.stringify(c,null,2)+'\nprint(json.dumps(config, indent=2))\n# Required external checks: derived seeds, finite-size effects, alternative update\n# schedules/topologies, parameter sensitivity, and an explicit observation model\n# before calibration to empirical data.\n';}
   function exportPlot(side,format){if(!state.result)return;const host=$(side+'AgentPlot'),canvas=host&&host.querySelector('canvas');if(host&&host.data&&root.Plotly&&typeof root.Plotly.downloadImage==='function'){root.Plotly.downloadImage(host,{format:format||'png',filename:'fokolab-agent-'+state.plotTypes[side],width:1100,height:760});return;}if(canvas&&(format||'png')==='png'){const link=document.createElement('a');link.download='fokolab-agent-'+state.plotTypes[side]+'.png';link.href=canvas.toDataURL('image/png');link.click();return;}$('agentStatus').textContent='This panel is using the canvas fallback; PNG export is available, but SVG requires Plotly.';}
   function copyShareUrl(){const url=new URL(location.href);url.searchParams.set('state',encodeState(configForStorage()));const done=function(){$('agentStatus').textContent='Share URL copied. It contains configuration and seed only.';};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url.toString()).then(done).catch(function(){prompt('Copy share URL',url.toString());});else prompt('Copy share URL',url.toString());}
   function bind(){

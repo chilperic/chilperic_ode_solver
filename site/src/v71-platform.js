@@ -52,10 +52,10 @@ function applyState(state){
   return true;
 }
 function createBundle(kind='manual'){
-  return {schema:BUNDLE_SCHEMA,release:RELEASE,kind,page:pageName(),title:document.title||'Codyledon',createdAt:new Date().toISOString(),state:collectState(),outputs:collectOutputs(),location:{pathname:location.pathname,hash:location.hash,search:location.search}};
+  return {schema:BUNDLE_SCHEMA,release:RELEASE,kind,page:pageName(),title:document.title||'Fokode',createdAt:new Date().toISOString(),state:collectState(),outputs:collectOutputs(),location:{pathname:location.pathname,hash:location.hash,search:location.search}};
 }
 function applyBundle(bundle){
-  if(!bundle||bundle.schema!==BUNDLE_SCHEMA)throw new Error('Not a Codyledon reproducibility bundle.');
+  if(!bundle||bundle.schema!==BUNDLE_SCHEMA)throw new Error('Not a Fokode reproducibility bundle.');
   if(!bundle.state||!bundle.state.fields)throw new Error('Bundle has no restorable state.');
   applyState(bundle.state);
   safeSet(sessionStorage,lastBundleKey(),JSON.stringify(bundle));
@@ -99,7 +99,7 @@ function addSessionBar(){
   if(document.getElementById('v71SessionBar'))return;
   const main=document.querySelector('main');if(!main)return;
   const bar=document.createElement('div');bar.id='v71SessionBar';bar.className='v71-session-bar';bar.setAttribute('aria-label','Reproducibility controls');
-  bar.innerHTML='<button class="v71-shell-button" data-v71="save" type="button">Save session</button><button class="v71-shell-button" data-v71="load" type="button">Restore session</button><button class="v71-shell-button" data-v71="url" type="button">Copy share URL</button><button class="v71-shell-button" data-v71="export" type="button">Export bundle</button><button class="v71-shell-button" data-v71="import" type="button">Import bundle</button><input id="v71BundleImport" data-v71-ignore="true" type="file" accept=".json" style="display:none" aria-label="Import Codyledon bundle">';
+  bar.innerHTML='<button class="v71-shell-button" data-v71="save" type="button">Save session</button><button class="v71-shell-button" data-v71="load" type="button">Restore session</button><button class="v71-shell-button" data-v71="url" type="button">Copy share URL</button><button class="v71-shell-button" data-v71="export" type="button">Export bundle</button><button class="v71-shell-button" data-v71="import" type="button">Import bundle</button><input id="v71BundleImport" data-v71-ignore="true" type="file" accept=".json" style="display:none" aria-label="Import Fokode bundle">';
   main.insertBefore(bar,main.firstChild);
   const file=bar.querySelector('#v71BundleImport');
   bar.addEventListener('click',e=>{const a=e.target.dataset.v71;if(a==='save')saveLocal();if(a==='load')loadLocal();if(a==='url')saveURL();if(a==='export')exportBundle();if(a==='import')file.click();});

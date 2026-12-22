@@ -1,4 +1,4 @@
-/* Codyledon live 3D scientific view builders.
+/* Fokode live 3D scientific view builders.
  * Pure specification helpers: workspaces own playback; the shared plot lifecycle owns rendering.
  */
 (function (root) {

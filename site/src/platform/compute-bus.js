@@ -1,5 +1,5 @@
 /* =====================================================================
- * Codyledon V71.21 — shared compute bus
+ * Fokode V71.21 — shared compute bus
  *
  * One browser-facing API for long-running computation. It does not rewrite
  * the science engines; it centralizes worker creation, progress forwarding,

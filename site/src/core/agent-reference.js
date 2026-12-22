@@ -1,4 +1,4 @@
-/* Codyledon v72.16 Agent reference core.
+/* Fokode v72.16 Agent reference core.
  * Pure, deterministic browser-scale agent simulations with explicit seeds,
  * update semantics, finite-ensemble summaries, and spatial diagnostics.
  */

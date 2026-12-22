@@ -8,7 +8,7 @@
   "sourceBytes": 12442926,
   "physicalPageCount": 439,
   "printedPageOffset": 26,
-  "sourceNote": "Titles, order, page labels, teaching practice/solution structure and evidence gates follow the supplied V6.17 Design Revision PDF. Browser routes and deposits are Codyledon adaptations; the PDF alone does not supply the original teaching or notebook archive.",
+  "sourceNote": "Titles, order, page labels, teaching practice/solution structure and evidence gates follow the supplied V6.17 Design Revision PDF. Browser routes and deposits are Fokode adaptations; the PDF alone does not supply the original teaching or notebook archive.",
   "chapters": [
     {
       "id": 1,

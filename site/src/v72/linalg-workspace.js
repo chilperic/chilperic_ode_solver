@@ -1,4 +1,4 @@
-/* Codyledon v72.6 Linear Algebra authored workspace.
+/* Fokode v72.6 Linear Algebra authored workspace.
  * The controller binds authored markup to the pure FokoLinalgReference core.
  */
 (function (root) {
@@ -410,7 +410,7 @@
     return rows.map(function (row) { return row.join(','); }).join('\n') + '\n';
   }
   function pythonScript() {
-    return '# Codyledon v' + RELEASE + ' validation scaffold\nimport numpy as np\n\nA = np.array(' + JSON.stringify(state.matrix) + ', dtype=float)\nb = np.array(' + JSON.stringify(state.vector) + ', dtype=float)\nprint("shape", A.shape)\nprint("rank", np.linalg.matrix_rank(A))\nprint("singular values", np.linalg.svd(A, compute_uv=False))\nif A.shape[0] == A.shape[1] and b.size == A.shape[0]:\n    try:\n        x = np.linalg.solve(A, b)\n        print("solve residual", np.linalg.norm(A @ x - b))\n    except np.linalg.LinAlgError as exc:\n        print("solve unavailable", exc)\n';
+    return '# Fokode v' + RELEASE + ' validation scaffold\nimport numpy as np\n\nA = np.array(' + JSON.stringify(state.matrix) + ', dtype=float)\nb = np.array(' + JSON.stringify(state.vector) + ', dtype=float)\nprint("shape", A.shape)\nprint("rank", np.linalg.matrix_rank(A))\nprint("singular values", np.linalg.svd(A, compute_uv=False))\nif A.shape[0] == A.shape[1] and b.size == A.shape[0]:\n    try:\n        x = np.linalg.solve(A, b)\n        print("solve residual", np.linalg.norm(A @ x - b))\n    except np.linalg.LinAlgError as exc:\n        print("solve unavailable", exc)\n';
   }
 
   window.FokoNativePrepare = function(name) { loadPreset(name); };

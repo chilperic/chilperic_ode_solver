@@ -1,4 +1,4 @@
-/* Codyledon v72.13 shared PCA core.
+/* Fokode v72.13 shared PCA core.
  * Pure, deterministic, DOM-independent principal-component analysis for small
  * dense browser datasets. Uses centered or standardized sample covariance and
  * a Jacobi eigensolver for real symmetric matrices.

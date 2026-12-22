@@ -39,7 +39,7 @@
  // The lab identity is named as well as colored. No category depends on color alone.
  function syncTheme(){
   const mode=doc.documentElement.dataset.appearance||'light';
-  const img=mode==='dark'?'codyledon-icon.svg':'codyledon-icon.svg';
+  const img=mode==='dark'?'fokode-icon.svg':'fokode-icon.svg';
   doc.querySelectorAll('.brand>img,.foko-brand-mark>img').forEach(x=>{const src=base+'assets/brand/'+img;if(!x.getAttribute('src')?.endsWith(img))x.src=src;});
   doc.querySelectorAll('img[src*="assets/lab-logos/"]').forEach(x=>{const name=x.getAttribute('src').split('/').pop();x.src=base+'assets/lab-logos/'+(mode==='dark'?'dark/':'')+name;});
   doc.querySelectorAll('.identity-guide-mark>img').forEach(x=>{const name=x.getAttribute('src').split('/').pop().replace('-dark','');x.src=base+'assets/brand/'+name.replace('.svg',(mode==='dark'?'-dark':'')+'.svg');});

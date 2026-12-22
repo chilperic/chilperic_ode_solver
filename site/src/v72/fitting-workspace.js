@@ -1,4 +1,4 @@
-/* Codyledon v72.5 Curve Fitting authored workspace.
+/* Fokode v72.5 Curve Fitting authored workspace.
  * The controller binds authored markup to pure data and fitting cores.
  * Engine provenance: FokoDataCore + FokoFitting.
  */
@@ -750,7 +750,7 @@
       logistic: 'lambda x, K, r, x0: K/(1 + np.exp(-r*(x-x0)))',
       michaelis: 'lambda x, Vmax, Km: Vmax*x/(Km+x)',
     };
-    return `# Codyledon ${RELEASE} external validation scaffold\n# Browser estimates are starting values, not a substitute for independent model checking.\nimport numpy as np\nfrom scipy.optimize import curve_fit\n\nx = np.array(${JSON.stringify(state.prepared.x)}, dtype=float)\ny = np.array(${JSON.stringify(state.prepared.y)}, dtype=float)\nmodel = ${modelMap[config.model]}\np0 = np.array(${JSON.stringify(state.result.coef)}, dtype=float)\n${config.weighting === 'known-sigma' ? `sigma = np.array(${JSON.stringify(state.prepared.sigmas)}, dtype=float)\npopt, pcov = curve_fit(model, x, y, p0=p0, sigma=sigma, absolute_sigma=True, maxfev=${config.maxIterations * 20})` : `popt, pcov = curve_fit(model, x, y, p0=p0, maxfev=${config.maxIterations * 20})`}\nresidual = y - model(x, *popt)\nprint('parameters', popt)\nprint('standard errors', np.sqrt(np.diag(pcov)))\nprint('RMSE', np.sqrt(np.mean(residual**2)))\n# Add domain-specific residual, dependence, sensitivity and out-of-sample validation.\n`;
+    return `# Fokode ${RELEASE} external validation scaffold\n# Browser estimates are starting values, not a substitute for independent model checking.\nimport numpy as np\nfrom scipy.optimize import curve_fit\n\nx = np.array(${JSON.stringify(state.prepared.x)}, dtype=float)\ny = np.array(${JSON.stringify(state.prepared.y)}, dtype=float)\nmodel = ${modelMap[config.model]}\np0 = np.array(${JSON.stringify(state.result.coef)}, dtype=float)\n${config.weighting === 'known-sigma' ? `sigma = np.array(${JSON.stringify(state.prepared.sigmas)}, dtype=float)\npopt, pcov = curve_fit(model, x, y, p0=p0, sigma=sigma, absolute_sigma=True, maxfev=${config.maxIterations * 20})` : `popt, pcov = curve_fit(model, x, y, p0=p0, maxfev=${config.maxIterations * 20})`}\nresidual = y - model(x, *popt)\nprint('parameters', popt)\nprint('standard errors', np.sqrt(np.diag(pcov)))\nprint('RMSE', np.sqrt(np.mean(residual**2)))\n# Add domain-specific residual, dependence, sensitivity and out-of-sample validation.\n`;
   }
 
   function exportCurrentPlot(format, side) {

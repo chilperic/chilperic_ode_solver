@@ -1,4 +1,4 @@
-/* Codyledon model cards: one model, many questions.
+/* Fokode model cards: one model, many questions.
  * A card holds the model's states, parameters and equations with units and the status of every value
  * (constant, measured, fitted, borrowed, assumed). Every operation on ask.html (simulate, steady states,
  * sensitivity, Python export) reads a card; no operation keeps its own copy of the equations.

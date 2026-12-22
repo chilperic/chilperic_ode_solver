@@ -1,4 +1,4 @@
-/* Codyledon home-page worker demos.
+/* Fokode home-page worker demos.
  * Only bounded, seeded calls into existing scientific cores are allowed here.
  */
 'use strict';

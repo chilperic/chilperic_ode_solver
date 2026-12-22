@@ -1,4 +1,4 @@
-/* Codyledon project contract — dependency-free, browser and Node compatible. */
+/* Fokode project contract — dependency-free, browser and Node compatible. */
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

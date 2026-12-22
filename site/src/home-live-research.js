@@ -1,4 +1,4 @@
-/* Codyledon live research-model hero. The trace is computed on page load by FokoODECore. */
+/* Fokode live research-model hero. The trace is computed on page load by FokoODECore. */
 (function (root) {
   'use strict';
 

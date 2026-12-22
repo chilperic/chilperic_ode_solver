@@ -1,4 +1,4 @@
-/* Codyledon v72.16 curated Agent presets.
+/* Fokode v72.16 curated Agent presets.
  * All presets are synthetic teaching or numerical stress-test mechanisms.
  * Research-inspired examples are explicitly distinguished from published,
  * calibrated or validated models.

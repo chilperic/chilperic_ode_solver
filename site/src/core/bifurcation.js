@@ -1,4 +1,4 @@
-/* Codyledon one-dimensional bifurcation core.
+/* Fokode one-dimensional bifurcation core.
  * Finite parameter/root scans with derivative-based local stability.
  * Browser: FokoBifurcationCore. Node: require(...).
  */

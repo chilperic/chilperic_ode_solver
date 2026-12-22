@@ -1,4 +1,4 @@
-/* Codyledon Sensitivity Analysis workspace.
+/* Fokode Sensitivity Analysis workspace.
  * Owns editable ODE configuration, worker lifecycle, evidence, exports and plots.
  */
 (function (root) {
@@ -584,7 +584,7 @@
   }
   function pythonScript() {
     const cfg = configFromInputs();
-    return `# Codyledon v${RELEASE} sensitivity validation scaffold\n# Recreate the ODE with scipy.integrate.solve_ivp and use SALib or explicit finite differences.\nimport json\nconfiguration = json.loads(r'''${JSON.stringify(cfg)}''')\nprint(json.dumps(configuration, indent=2))\n# Browser results are not imported here as ground truth. Recompute independently.\n`;
+    return `# Fokode v${RELEASE} sensitivity validation scaffold\n# Recreate the ODE with scipy.integrate.solve_ivp and use SALib or explicit finite differences.\nimport json\nconfiguration = json.loads(r'''${JSON.stringify(cfg)}''')\nprint(json.dumps(configuration, indent=2))\n# Browser results are not imported here as ground truth. Recompute independently.\n`;
   }
   function exportCurrent(format) {
     if (!state.result || state.dirty) return; const host = $(state.lastPlotSide + 'Plot');

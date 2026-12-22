@@ -1,4 +1,4 @@
-/* Codyledon v72.5 curve-fitting numerical core.
+/* Fokode v72.5 curve-fitting numerical core.
  * Pure numerical functions: no DOM, storage, or plotting dependencies.
  */
 (function (root) {

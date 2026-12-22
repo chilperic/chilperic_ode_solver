@@ -1,4 +1,4 @@
-/* Codyledon model interchange core.
+/* Fokode model interchange core.
  * Parses local, declarative ODE model inputs without evaluating user code.
  */
 (function (root, factory) {
@@ -388,7 +388,7 @@
         });
       });
     });
-    return { model: { name: String(name || 'Imported SBML').replace(/\.(?:xml|sbml)$/i, ''), vars, eqs: vars.map(id => equations[id]), y0, params: parameters, t0: 0, t1: 50, points: 800, method: 'rk45', description: 'Imported from the strict Codyledon SBML reaction subset. Units, events, rules, packages, non-unit compartments and unsupported MathML are rejected rather than ignored.' }, warnings: ['SBML does not encode this run time span or tolerance policy; review the imported experiment settings before simulation.'] };
+    return { model: { name: String(name || 'Imported SBML').replace(/\.(?:xml|sbml)$/i, ''), vars, eqs: vars.map(id => equations[id]), y0, params: parameters, t0: 0, t1: 50, points: 800, method: 'rk45', description: 'Imported from the strict Fokode SBML reaction subset. Units, events, rules, packages, non-unit compartments and unsupported MathML are rejected rather than ignored.' }, warnings: ['SBML does not encode this run time span or tolerance policy; review the imported experiment settings before simulation.'] };
   }
 
   function normalizeContainer(raw) {
