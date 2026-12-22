@@ -110,7 +110,7 @@
   /* ── plate for runtime pages: move the existing title, kicker and lead into a new plate ── */
   function pagePlate() {
     const main = d.querySelector('main') || d.body;
-    const h1 = [...main.querySelectorAll('h1')].find(visible); if (!h1) return;
+    const h1 = [...main.querySelectorAll('h1')].find((n) => visible(n) && !n.closest('[data-atlas-keep]')); if (!h1) return;
     const old = h1.parentElement;
     const plate = el('section', 'at-plate');
     const prev = h1.previousElementSibling, next = h1.nextElementSibling;
