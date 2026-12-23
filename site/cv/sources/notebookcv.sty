@@ -34,7 +34,12 @@
 \fancyfoot[R]{{\hand\fontsize{12}{12}\selectfont\color{Soft}\PageWord\ \thepage\ / \pageref*{LastPage}}}
 % icons/ is drawn by tools/cv_icons.py in chilperic.github.io. \sideicons{size}{names}: a row of icons under the date.
 \newcommand{\ic}[1]{\raisebox{-1.6bp}{\includegraphics[height=9.6bp]{icons/#1.pdf}}\hspace{3.5bp}}
+\newcommand{\lk}[1]{\raisebox{-.7bp}{\includegraphics[height=7.6bp]{icons/#1.pdf}}\hspace{2.5bp}}
+% \contactline{e-mail}{town}. A private wrapper file may define \PhoneNumber or \HomeAddress first; the public editions never do.
+\newcommand{\contactline}[2]{\ic{c_mail}\href{mailto:#1}{#1}\ifdefined\PhoneNumber\hspace{12bp}\ic{c_phone}\PhoneNumber\fi
+  \hspace{12bp}\ifdefined\HomeAddress\ic{c_home}\HomeAddress\else\ic{c_place}#2\fi}
 \newcommand{\icongap}{}
+\newcommand{\EntryIcon}{23bp}
 \newcommand{\sideicons}[2]{\if\relax\detokenize{#2}\relax\else\\[2.5bp]\gdef\icongap{}%
   \foreach \n in {#2} {\icongap\includegraphics[height=#1]{icons/\n.pdf}\gdef\icongap{\hspace{4bp}}}\fi}
 % text left of the margin line, on the first baseline of what follows
@@ -58,13 +63,14 @@
 % \section[icon]{title}
 \renewcommand{\section}[2][]{\Needspace{5\baselineskip}\vspace{9pt}\pdfbookmark[1]{#2}{#2}{\leavevmode\if\relax\detokenize{#1}\relax\else\llap{\smash{\raisebox{-3.5bp}{\includegraphics[height=19bp]{icons/#1.pdf}}}\hspace{26bp}}\fi\hand\fontsize{19}{20}\selectfont\color{Ink}#2\par}\nopagebreak\vspace{1pt}}
 % \entry[icons]{dates}{what}{where}; the icons are those of the projects done in that time
-\newcommand{\entry}[4][]{\Needspace{4\baselineskip}\vspace{4pt}\side{#2\sideicons{23bp}{#1}}{\bfseries#3}\par\nopagebreak\vspace{-2.4pt}{\Small#4\par}\nopagebreak}
+\newcommand{\entry}[4][]{\Needspace{4\baselineskip}\vspace{4pt}\side{#2\sideicons{\EntryIcon}{#1}}{\bfseries#3}\par\nopagebreak\vspace{-2.4pt}{\Small#4\par}\nopagebreak}
 % \project[icons]{years}{question}{what I did and what came out}{links}
 \newcommand{\project}[5][]{\Needspace{5\baselineskip}\vspace{5pt}\side{#2\sideicons{38bp}{#1}}{\bfseries#3}\par\nopagebreak\vspace{-1pt}#4\par\nopagebreak{\Small#5\par}}
-\newcommand{\lab}[2]{\vspace{1.5pt}\side{#1}#2\par}
+% \lab[icon]{label}{text}: the icons stand in one column beside the red line
+\newcommand{\lab}[3][]{\vspace{1.5pt}\side{#2\if\relax\detokenize{#1}\relax\else\hspace{5bp}\raisebox{-1.8bp}{\includegraphics[height=10.5bp]{icons/#1.pdf}}\fi}#3\par}
 % a publication: like \lab, with room for its icon under the year
 \newcommand{\pub}[3][]{\Needspace{3\baselineskip}\vspace{5pt}\setbox0=\vtop{\hsize=\linewidth\raggedright\strut#3\strut}%
   \side{#2\sideicons{23bp}{#1}}#3\par\ifdim\dp0<25bp\nopagebreak\vspace{\dimexpr25bp-\dp0\relax}\fi}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\newcommand{\gh}[2]{\href{https://github.com/chilperic/#1}{#2}}
+\newcommand{\doi}[1]{\mbox{\lk{l_link}}\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\gh}[2]{\lk{c_code}\href{https://github.com/chilperic/#1}{#2}}
 \endinput
