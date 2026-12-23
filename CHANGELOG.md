@@ -1,3 +1,13 @@
+## 86.0.0 — 23 December 2026
+
+- The start page is one landscape in which every lab is a place. Click, zoom or drag; a card shows what is there and opens its models. Four questions can be followed from place to place. Drawn by `tools/bigmap.py` in chilperic.github.io into `app/map.svg`; behaviour in `app/map.js`.
+- New lab **Soil**: rain on sand, loam and clay (Green and Ampt), heat going down, water pulled up through failing pipes (after Sperry and Love), bacteria that live off each other.
+- New lab **Paradise**, for pure mathematics: Cantor's set, Cantor's diagonal, and loops round posts named by their word in the fundamental group. Calculations in `app/deep.js`, pictures in `app/run-deep.js`, tests in `tests/app-deep.mjs`.
+- Corrected: "A leaf in the sun" now sends out heat from both sides of the leaf; before, only one side was counted. The first value is now the sunlight absorbed.
+- Corrected: the test by ranks for two groups uses the continuity correction, as R and SciPy do. Before, its p value was too small for small tables.
+- Texts are written for visitors. The checks say in plain words what was checked. The link to the source code is on the About page.
+- Drawn results have a description for screen readers.
+
 ## 85.0.0 — 23 December 2026
 
 - Fourteen labs, each with its own hand-written logo (`site/assets/brand/labs/`, drawn by `tools/labs.py` in chilperic.github.io). Six by subject: Plants, Metabolism, Cells, Evolution, Motion, Shapes. Six by method: ODE, Agents, Optimization, Chance, Patterns, Learning. Two for your own: Numbers, Model.

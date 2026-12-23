@@ -57,7 +57,12 @@
     const scale = y0.map((v) => Math.max(1, Math.abs(v)));
     for (let k = 0; k < (opts.starts || 24); k += 1) starts.push(scale.map((s) => { const v = s * Math.pow(10, -2 + 2.6 * rnd()); return card.signed && rnd() < 0.5 ? -v : v; }));
     const residual = (x) => rhs(tEval, x, params);
-    const out = ST.solveMultiStart({ residual, starts, tolerance: 1e-10, maxIterations: 200, rootTolerance: 1e-6 });
+    const search = (list) => ST.solveMultiStart({ residual, starts: list, tolerance: 1e-10, maxIterations: 200, rootTolerance: 1e-6 });
+    let out = search(starts);
+    if (card.signed && n <= 4) { // where values may be negative, a model often has a mirror image of each resting point
+      out.uniqueSolutions.map((r) => r.x).forEach((x) => { for (let m = 1; m < 2 ** n; m += 1) starts.push(x.map((v, i) => (m >> i & 1 ? -v : v))); });
+      out = search(starts);
+    }
     const solutions = out.uniqueSolutions.map((r) => {
       const J = ODE.finiteDifferenceJacobian(rhs, tEval, r.x, params);
       let stability = { label: 'not computed', eigenvalues: [] };

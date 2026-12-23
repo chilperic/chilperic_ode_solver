@@ -2,12 +2,13 @@
  * Equations, units and sources are not repeated here; they live on the model cards (site/src/models/model-cards.js). */
 (function (root) {
   'use strict';
-  const GROUPS = { plants: ['Plants', 'green'], metabolism: ['Metabolism', 'ochre'], cells: ['Cells & genes', 'violet'], populations: ['Populations & evolution', 'red'], motion: ['Motion, control & pattern', 'blue'], maths: ['Shapes & numbers', 'blue'] };
+  const GROUPS = { plants: ['Plants', 'green'], metabolism: ['Metabolism', 'ochre'], cells: ['Cells & genes', 'violet'], populations: ['Populations & evolution', 'red'], motion: ['Motion, control & pattern', 'blue'], maths: ['Shapes & numbers', 'blue'], soil: ['Soil', 'ochre'], paradise: ['Pure mathematics', 'violet'] };
   // Each lab has its own hand-written logo, site/assets/brand/labs/<key>.svg, made by tools/labs.py in chilperic.github.io.
   // A model has one subject (its group) and appears in every lab by method that it uses.
   const LABS = {
     plants: ['Plants', 'How a leaf, a flower and a whole plant spend light, water and time.'], metabolism: ['Metabolism', 'How enzymes make, pass on and hold back molecules.'], cells: ['Cells', 'How cells divide, grow, die and remember.'],
     populations: ['Evolution', 'How animals, people and genes spread, compete and disappear.'], motion: ['Motion', 'How things swing, fire, settle or never repeat.'], maths: ['Shapes', 'How a few rules and numbers make a landscape, a plane or a fern.'],
+    soil: ['Soil', 'What water, heat, roots and bacteria do under your feet.'], paradise: ['Paradise', 'Pure mathematics, for the joy of it: infinity, and loops that cannot come off.'],
     ode: ['ODE', 'Ordinary differential equations: say how fast things change, and the lab works out what follows.'], agents: ['Agents', 'Give each one a simple rule and watch what the crowd does.'], optimization: ['Optimization', 'Look for the best choice, and see why a search can miss it.'],
     chance: ['Chance', 'Run the same rules again and get a different story.'], patterns: ['Patterns', 'How order appears in space without a plan.'], learning: ['Learning', 'Let a method learn from a table, and test it on rows it has not seen.'],
     numbers: ['Numbers', 'Paste a table and ask what it says.'], own: ['Model', 'Write your own equations.'],
@@ -16,7 +17,7 @@
   // q: allowed questions. main: [key, label, low, high, step]. scan: value changed first in "What if". out: quantities shown first.
   const all = ['time', 'settle', 'scan', 'matters', 'fit'], M = [
     { id: 'leaf', kind: 'leaf', group: 'plants', name: 'C₃ and C₄ leaves', ask: 'When does a C₄ leaf beat a C₃ leaf?', mine: 'leaf-model', intro: 'Three leaves with the same enzyme capacity share one sky. Heat, water and carbon are solved together.' },
-    { id: 'leaf-energy', group: 'plants', name: 'A leaf in the sun', ask: 'How warm does a sunlit leaf get?', q: all, main: [['R', 'Radiation absorbed', 100, 900, 10], ['Ta', 'Air temperature', 5, 45, 1], ['hc', 'Cooling by wind', 5, 60, 1], ['E', 'Water evaporated', 0, 0.012, 0.0005]], scan: 'E' },
+    { id: 'leaf-energy', group: 'plants', name: 'A leaf in the sun', ask: 'How warm does a sunlit leaf get?', q: all, main: [['R', 'Sunlight absorbed', 100, 900, 10], ['Ta', 'Air temperature', 5, 45, 1], ['hc', 'Cooling by wind', 5, 60, 1], ['E', 'Water evaporated', 0, 0.012, 0.0005]], scan: 'E' },
     { id: 'stomata-vpd', group: 'plants', name: 'Stomata in dry air', ask: 'What does a slow leaf pay when the air dries?', q: ['time', 'scan', 'matters', 'fit'], main: [['tau', 'Response time of the pores', 60, 1800, 30], ['D2', 'Dryness after the step', 1, 5, 0.1], ['g1', 'Willingness to spend water', 1, 8, 0.1]], scan: 'tau', out: ['gs'] },
     { id: 'seeds', kind: 'seeds', group: 'plants', name: 'Seeds in a sunflower', ask: 'Why do sunflowers turn by 137.5°?', intro: 'Each new seed appears at a fixed angle from the last one and is pushed outward.' },
     { id: 'season', kind: 'season', group: 'plants', name: 'A plant’s one summer', ask: 'When should a plant stop growing and make seeds?', intro: 'The plant has one season. Each day its leaves can build more leaves, or seeds.' },
@@ -36,6 +37,10 @@
     { id: 'contacts', kind: 'contacts', group: 'populations', name: 'Who meets whom', ask: 'Whom should you vaccinate first?', intro: 'A few people know many others; most know few.' },
     { id: 'town', kind: 'town', group: 'populations', name: 'Neighbours', ask: 'How does a town split when nobody wants it to?', intro: 'Blue and yellow households live side by side. Each stays put if enough neighbours are like itself.' },
     { id: 'wild', kind: 'wild', group: 'populations', name: 'Boom and bust', ask: 'When does a simple population turn wild?', intro: 'Many animals leave many young. Many young leave too little food.' },
+    { id: 'soak', kind: 'soak', group: 'soil', name: 'Rain on dry ground', ask: 'Where does the rain go?', intro: 'The same rain falls on sand, loam and clay.' },
+    { id: 'warmth', kind: 'warmth', group: 'soil', name: 'Summer under the ground', ask: 'How deep does the summer reach?', intro: 'Heat needs time to travel down, and fades on the way.' },
+    { id: 'pull', kind: 'pull', group: 'soil', name: 'Water on its way up', ask: 'How hard must a leaf pull to drink?', intro: 'A leaf pulls water out of the soil through thousands of thin pipes. Pull too hard, and air breaks in.' },
+    { id: 'microbes', group: 'soil', name: 'Bacteria that live off each other', ask: 'Can one kind live on what another throws away?', q: all, main: [['D', 'Liquid replaced each hour', 0.02, 0.6, 0.01], ['p', 'Acetate thrown away per sugar', 0, 0.5, 0.01], ['Ki', 'Acetate that halves growth', 0.05, 5, 0.05], ['S0', 'Sugar in the fresh liquid', 0.2, 10, 0.1]], scan: 'D', out: ['X1', 'X2'] },
     { id: 'integral-feedback', group: 'motion', name: 'Keeping steady', ask: 'How does a body return to exactly the same value?', q: all, main: [['ki', 'Memory of past error', 0, 2, 0.05], ['kp', 'Reaction to present error', 0, 4, 0.1], ['w', 'Size of the disturbance', 0, 1, 0.05]], scan: 'ki', scanSpan: [0.02, 2] },
     { id: 'nerve', group: 'motion', name: 'A nerve cell fires', ask: 'Why does a small push do nothing and a larger one fire?', q: ['time', 'settle', 'scan', 'matters'], main: [['J', 'Current into the cell', 0, 1.5, 0.02], ['s', 'Speed of recovery', 0.02, 0.2, 0.005]], scan: 'J', start: ['V', -2, 2, 0.05] },
     { id: 'vanderpol', group: 'motion', name: 'Slow build-up, sudden release', ask: 'What makes a rhythm jerky?', q: ['time', 'settle', 'scan'], main: [['mu', 'Strength of the push', 0.1, 10, 0.1]], scan: 'mu', scanSpan: [0.1, 10] },
@@ -45,6 +50,9 @@
     { id: 'climb', kind: 'climb', group: 'maths', name: 'Forty climbers in fog', ask: 'Why do good searchers get stuck?', intro: 'Each climber feels only the ground nearby and never steps down.' },
     { id: 'matrix', kind: 'matrix', group: 'maths', name: 'Four numbers move a plane', ask: 'What does a matrix do?', intro: 'Four numbers move every point of the grid.' },
     { id: 'fern', kind: 'fern', group: 'maths', name: 'A fern from four rules', ask: 'How little does it take to draw a fern?', intro: 'One dot jumps again and again. Each jump follows one of four rules, picked by chance.' },
+    { id: 'cantor', kind: 'cantor', group: 'paradise', name: 'Cantor’s dust', ask: 'What is left when you keep cutting out the middle?', intro: 'Take a line. Cut out the middle, then the middle of each piece, and never stop.' },
+    { id: 'diagonal', kind: 'diagonal', group: 'paradise', name: 'More than endless', ask: 'Can you list every number?', intro: 'Here is a list of numbers between 0 and 1. Read down its diagonal and change every digit.' },
+    { id: 'loops', kind: 'loops', group: 'paradise', name: 'Loops round posts', ask: 'When can a loop come off?', intro: 'A rubber band lies round two posts. It may bend and stretch, but never cross a post.' },
   ];
   const QUESTIONS = { time: 'What happens?', settle: 'Where does it settle?', scan: 'What if…?', chance: 'What does chance do?', matters: 'What matters most?', fit: 'Does it match my data?' };
   WAYS.ode = M.filter((m) => !m.kind).map((m) => m.id); // every model that is a set of equations

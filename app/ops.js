@@ -6,6 +6,8 @@
   'use strict';
   const A = () => root.FokoAsk;
   const fmt = (v) => { if (!Number.isFinite(v)) return '–'; const a = Math.abs(v); if (a === 0) return '0'; if (a >= 1e5 || a < 1e-3) return v.toExponential(1).replace('e+', '×10^').replace('e-', '×10^-').replace(/\^(-?\d+)/, (_, d) => d.replace(/./g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] || '⁻')); return String(+v.toPrecision(a >= 1000 ? 4 : 3)); };
+  /* a rest such as 1e-17 beside values near 100 is nothing a visitor should read as a number */
+  const nil = (v, big) => (Math.abs(v) < 1e-4 * Math.abs(big) ? 0 : v);
   const withUnit = (v, u) => fmt(v) + (u && !['–', 'a.u.', 'count'].includes(u) ? ' ' + u : '');
   const name = (card, id) => { const s = card.states.find((q) => q.id === id); return s ? s.name || s.id : id; };
   const many = (N) => (/s$/.test(N) && !/ss$/.test(N)) || /^(Prey|Infected|Recovered|Susceptible)$/.test(N) || /cells, generation/.test(N), verb = (N, one, more) => (many(N) ? more : one);
@@ -35,13 +37,13 @@
     const sim = A().simulate(card, { params: o.params, y0: o.y0, t1: o.t1, points: 500 }), out = o.outputs || card.outputs, r = sim.result;
     const j = card.states.findIndex((s) => s.id === out[0]), d = describe(r.T, r.Y[j]), u = card.states[j].unit, t = card.timeUnit, N = name(card, out[0]);
     const T1 = `${fmt(r.T[r.T.length - 1])} ${t === '–' ? 'time units' : t === 'a.u.' ? 'time units' : t}`, peak = Math.max(...r.Y[j]), at = r.T[r.Y[j].indexOf(peak)];
-    const tail = { constant: `${N} ${verb(N, 'stays', 'stay')} at ${withUnit(d.end, u)}.`, settles: `${N} ${verb(N, 'settles', 'settle')} at ${withUnit(d.end, u)}.`, damped: `${N} ${verb(N, 'swings', 'swing')} less and less and ${verb(N, 'ends', 'end')} near ${withUnit(d.end, u)}.`,
+    const tail = { constant: `${N} ${verb(N, 'stays', 'stay')} at ${withUnit(d.end, u)}.`, settles: peak > 0 && nil(d.end, peak) === 0 ? `${N} ${verb(N, 'falls', 'fall')} to almost zero.` : `${N} ${verb(N, 'settles', 'settle')} at ${withUnit(d.end, u)}.`, damped: `${N} ${verb(N, 'swings', 'swing')} less and less and ${verb(N, 'ends', 'end')} near ${withUnit(d.end, u)}.`,
       cycles: `${N} ${verb(N, 'keeps', 'keep')} cycling between ${withUnit(d.low, u)} and ${withUnit(d.high, u)}, once every ${fmt(d.period)} ${/^(–|a\.u\.)$/.test(t) ? 'time units' : t}.`,
       irregular: `${N} ${verb(N, 'keeps', 'keep')} moving between ${withUnit(d.low, u)} and ${withUnit(d.high, u)} without a fixed rhythm.`, moving: `${N} ${verb(N, 'is', 'are')} still ${d.up ? 'rising' : 'falling'} after ${T1}; by then ${verb(N, 'it has', 'they have')} reached ${withUnit(d.end, u)}.` }[d.kind];
     const start = r.Y[j][0], end = r.Y[j][r.Y[j].length - 1]; let first = '';
     if (['settles', 'moving'].includes(d.kind) && peak > 1.1 * Math.max(start, end) + 1e-12) first = `The highest value on the way is ${withUnit(peak, u)} (time ${fmt(at)}). `;
     return { x: r.T, series: out.map((id) => ({ id, name: name(card, id), y: r.Y[card.states.findIndex((s) => s.id === id)] })), xlabel: 'time' + (/^(–|a\.u\.)$/.test(t) ? '' : ' [' + t + ']'), unit: u,
-      all: { T: r.T, Y: r.Y, ids: card.states.map((s) => s.id) }, answer: (first ? tail.replace(/\.$/, '. ') + first.trim() : tail), what: d.kind, checks: sim.checks.map((c) => ({ pass: c.pass, text: c.name + ': ' + c.text })).concat([{ pass: true, text: `Solver ${sim.record.settings.solverUsed}, ${sim.record.settings.steps} steps, relative tolerance ${sim.record.settings.rtol}` }]), record: sim.record };
+      all: { T: r.T, Y: r.Y, ids: card.states.map((s) => s.id) }, answer: (first ? tail.replace(/\.$/, '. ') + first.trim() : tail), what: d.kind, checks: sim.checks.map((c) => ({ pass: c.pass, text: c.name === 'Non-negative states' ? (c.pass ? 'No amount falls below zero' : 'Some amounts fall below zero: ' + c.text) : c.name + ': ' + c.text })).concat([{ pass: true, text: `Calculated in ${sim.record.settings.steps.toLocaleString('en')} small steps; the error allowed in each is one part in ${Math.round(1 / sim.record.settings.rtol).toLocaleString('en')}` }]), record: sim.record };
   }
 
   /* rounding residue such as 1e-17 is shown as zero */
@@ -59,7 +61,7 @@
     let answer = !sols.length ? 'No steady state was found. The model may cycle or grow without end.' : stable.length > 1 ? `There are ${['', '', 'two', 'three', 'four'][stable.length] || stable.length} places to settle: ${low(N)} ${verb(N, 'ends', 'end')} at ${say(stable)}, depending on the start.${un.length ? ` The tipping point lies at ${say(un)}.` : ''}`
       : stable.length === 1 ? `There is one stable resting point: ${low(N)} = ${say(stable)}.${un.length ? ` ${un.length === 1 ? 'Another' : 'Others'} at ${say(un)} ${un.length === 1 ? 'is' : 'are'} unstable.` : ''}` : un.length ? `${un.length === 1 ? 'The resting point' : 'All resting points'} (${say(un)}) ${un.length === 1 ? 'is' : 'are'} unstable: the smallest push drives the model away.` : `A resting point lies at ${say(sols)}, but the linear test cannot tell whether it holds.`;
     return { x, series, levels, xlabel: 'time' + (/^(–|a\.u\.)$/.test(card.timeUnit) ? '' : ' [' + card.timeUnit + ']'), unit: u, ylabel: N, answer, table: sols.map((s) => ({ x: Object.fromEntries(card.states.map((q, k) => [q.id, s.x[k]])), stability: lab(s) })),
-      checks: [{ pass: sols.every((s) => s.residualNorm < 1e-6), text: `Largest rate of change at a listed point: ${Math.max(0, ...sols.map((s) => s.residualNorm)).toExponential(1)}` }, { pass: true, text: `Searched from ${st.starts} starting points, ${st.converged} converged. The search cannot prove that no other point exists.` }], record: st.record };
+      checks: [{ pass: sols.every((s) => s.residualNorm < 1e-6), text: `${sols.every((s) => s.residualNorm < 1e-6) ? 'At each listed point nothing changes any more' : 'At a listed point something still changes'}` }, { pass: true, text: `Searched from ${st.starts} starting points, ${st.converged} converged. The search cannot prove that no other point exists.` }], record: st.record };
   }
 
   /* One value is changed step by step. Grey band: range visited in the second half of a long run. Dots: steady states. */
@@ -79,11 +81,11 @@
     let answer; const pn = o.label || P.note || key;
     if (two.length) answer = `Between ${fmt(two[0])} and ${fmt(two[two.length - 1])}${pu} the model has two stable states. Inside that range the history decides, not only the value.`;
     else if (Math.max(...hi) - Math.min(...lo) < 1e-3 * Math.max(1e-9, Math.abs(b))) answer = `Changing ${key} hardly moves ${low(N)}.`;
-    else if (up && !down) answer = `The higher ${key}, the higher ${low(N)}: from ${withUnit(a, u)} to ${withUnit(b, u)} over this range.`; else if (down) answer = `The higher ${key}, the lower ${low(N)}: from ${withUnit(a, u)} to ${withUnit(b, u)} over this range.`;
+    else if (up && !down) answer = `The higher ${key}, the higher ${low(N)}: from ${withUnit(nil(a, b), u)} to ${withUnit(b, u)} over this range.`; else if (down) answer = `The higher ${key}, the lower ${low(N)}: from ${withUnit(a, u)} to ${withUnit(nil(b, a), u)} over this range.`;
     else if (best > 0 && best < n - 1 && !cyc.some(Boolean)) answer = `${N} ${verb(N, 'is', 'are')} highest near ${key} = ${fmt(xs[best])}${pu}.`; else answer = `${N} ${verb(N, 'does', 'do')} not simply follow ${key}; the picture shows how it bends.`;
     if (cyc.some(Boolean) && !card.steadyOff && !two.length) { const c = xs.filter((_, i) => cyc[i]); answer += ` It has not come to rest in the long run for ${key} between ${fmt(c[0])} and ${fmt(c[c.length - 1])}.`; }
     return { x: xs, band: { lo, hi, name: card.steadyOff ? 'value at the end' : 'range in the long run' }, dots, series: [], mark: A().values(card, o.params)[key], xlabel: `${key}${P.unit === '–' ? '' : ' [' + P.unit + ']'}`, note: pn, unit: u, ylabel: N, answer,
-      checks: [{ pass: true, text: `${n} values, each run for ${fmt((o.t1 || card.t1) * (card.steadyOff ? 1 : 2))} ${/^(–|a\.u\.)$/.test(card.timeUnit) ? 'time units' : card.timeUnit}` }].concat(count ? [{ pass: worst < 1e-6, text: `Steady states checked at ${count} values; largest residual ${worst.toExponential(1)}` }] : []) };
+      checks: [{ pass: true, text: `${n} values, each run for ${fmt((o.t1 || card.t1) * (card.steadyOff ? 1 : 2))} ${/^(–|a\.u\.)$/.test(card.timeUnit) ? 'time units' : card.timeUnit}` }].concat(count ? [{ pass: worst < 1e-6, text: `At ${count} values the resting point was checked: nothing changes there any more` }] : []) };
   }
 
   function matters(card, o) {
@@ -91,7 +93,7 @@
     const total = rows.reduce((a, r) => a + r.muStar, 0) || 1;
     return { bars: rows.map((r) => ({ name: r.name, note: card.params[r.name].note, value: r.muStar, spread: r.sigma })), unit: u, ylabel: N,
       answer: rows[0].muStar <= 0 ? `No value changes ${low(N)} within its range.` : `${rows[0].name}${card.params[rows[0].name].note ? ' (' + card.params[rows[0].name].note.split(';')[0] + ')' : ''} matters most for ${low(N)} at the end of the run${rows[1] && rows[1].muStar > 0.5 * rows[0].muStar ? `, followed by ${rows[1].name}` : ''}.${rows.filter((r) => r.muStar < 0.03 * total).length ? ' Hardly any effect: ' + rows.filter((r) => r.muStar < 0.03 * total).map((r) => r.name).join(', ') + '.' : ''}`,
-      checks: [{ pass: true, text: `Morris screening, ${s.morris.evaluations} runs over the listed ranges, seed ${s.record.settings.seed}` }, { pass: true, text: 'A long bar means a large average effect. It depends on the chosen ranges and is not proof of cause in nature.' }], record: s.record };
+      checks: [{ pass: true, text: `${s.morris.evaluations} runs with the values spread over their ranges (Morris screening)` }, { pass: true, text: 'A long bar means a large average effect. It depends on the chosen ranges and is not proof of cause in nature.' }], record: s.record };
   }
 
   function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

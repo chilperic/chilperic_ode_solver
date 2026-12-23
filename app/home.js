@@ -14,6 +14,6 @@
   fetch('app/guesses.json?' + document.currentScript.src.split('?')[1]).then((r) => r.json()).then((d) => {
     Q = d; $('deck').replaceChildren(...Q.map((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.onclick = () => open(i); return b; }));
     $('show').onclick = $('skip').onclick = reveal; $('clear').onclick = () => sheet.clear(); $('again').onclick = () => open(k); $('next').onclick = () => open(k + 1, true);
-    const h = Q.findIndex((q) => '#' + q.id === location.hash), first = Q.findIndex((q) => !done.includes(q.id)); open(h >= 0 ? h : Math.max(0, first));
+    const h = Q.findIndex((q) => '#' + q.id === location.hash), first = Q.findIndex((q) => !done.includes(q.id)); open(h >= 0 ? h : Math.max(0, first)); if (h >= 0) $('guess').scrollIntoView();
   }).catch(() => { $('q-ask').textContent = 'The questions could not be loaded.'; $('q-set').textContent = 'Please reload the page, or choose a model below.'; });
 }());

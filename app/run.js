@@ -107,7 +107,7 @@
 
   /* ── special models ── */
   const plotBox = (d) => { $('plot').classList.remove('busy'); P.mount($('plot'), d); }, say = (t, ch) => { $('answer').classList.remove('bad'); $('answer').textContent = t; checks(ch); $('py').hidden = true; $('csv').hidden = false; };
-  const pageCanvas = (w, h) => { $('plot').classList.remove('busy'); if ($('plot')._ro) $('plot')._ro.disconnect(); let c = $('plot').querySelector('canvas'); if (!c || c.width !== w) { c = el('canvas'); c.width = w; c.height = h; c.setAttribute('role', 'img'); $('plot').replaceChildren(c); } return c; };
+  const pageCanvas = (w, h) => { $('plot').classList.remove('busy'); if ($('plot')._ro) $('plot')._ro.disconnect(); let c = $('plot').querySelector('canvas'); if (!c || c.width !== w) { c = el('canvas'); c.width = w; c.height = h; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Picture of the result; it is described below'); $('plot').replaceChildren(c); } return c; };
   const SP = {
     leaf() {
       const e = Object.assign({}, L.DEFAULTS), K = ['c3', 'mid', 'c4'], COL = { c3: FokoStyle.series[0], mid: FokoStyle.series[4], c4: FokoStyle.series[2] }, NM = { c3: 'C₃', mid: 'in between', c4: 'C₄' }; Object.keys(params).forEach((k) => { if (k in e) e[k] = params[k]; }); let kin = 'c3';
