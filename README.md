@@ -6,7 +6,7 @@ Draw what you think will happen. Then let a mathematical model of a living syste
 | Page | What it is for |
 | --- | --- |
 | `index.html` | Eight questions. You draw the curve first; the model draws its own; one paragraph says why. |
-| `models.html` | Sixteen labs, each with its own logo; behind them 38 models, each opened by one question. |
+| `models.html` | Sixteen labs, each with its own logo; behind them 39 models, each opened by one question. |
 | `run.html` | Runs any model: what happens, where it settles, what if, chance, what matters most, comparison with data. `?own=1` runs your own equations. |
 | `data.html` | Your own table, four questions: are the groups different, do two things go together, which curve fits, can I predict it? |
 | `book.html` | The free book, by part and chapter. |

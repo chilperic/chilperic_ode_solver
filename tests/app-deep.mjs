@@ -21,4 +21,13 @@ for(const [k,rain,h,wet] of [['sand',150,3,.2],['sand',30,2,.2],['loam',30,2,.2]
  for(const [w,want] of [['a','a'],['aa','aa'],['aA',''],['aB','aB'],['abAB','abAB'],['abA','b'],['abBA','']]){let l=S.even(mk(w),360).loop;const got=S.word(l,P);const e=S.relax(l,P,34,3000),len=e.length;l=e.loop;ok(got===want&&S.word(l,P)===want&&(len<30)===(want===''),`loops: ${w} → ${want||'comes off'}, tight length ${len.toFixed(0)}`);}
  {const l=S.relax(S.even(mk('a'),360).loop,P,34,3000).length;ok(Math.abs(l/(2*Math.PI*34)-1)<.02,`loops: tight round one post it is as long as the post is round: ${l.toFixed(1)}`);}
  let same=true;for(let k=0;k<200;k++){const l=S.even(mk('abAB'),300).loop.map(p=>p),r=k*3,m=[...l.slice(r%300),...l.slice(0,r%300)],w=S.word(m,P);same=same&&'abABabAB'.includes(w)&&w.length===4;}ok(same,'loops: the starting point does not matter');}
+// honest machines: the recursion against rules applied forward until nothing new comes out
+{const T=['good morning','“','Machine 1 prints',...[1,2,3].flatMap(j=>[S.gap(j),`Machine ${j} prints the doubling of`,S.itself(j)])],pool=new Set(T);
+ for(let r=0;r<2;r++)for(const x of [...pool])for(const j of [1,2,3])for(const v of ['prints','never prints'])for(const d of ['','the doubling of '])pool.add(`Machine ${j} ${v} ${d}“${x}”`);
+ for(const x of [...pool])pool.add(S.doubling(x));const all=[...pool],shape=new Map(all.map(s=>[s,S.sentence(s)])),out={1:new Set(),2:new Set(),3:new Set()};
+ for(let more=true;more;){more=false;for(const k of [1,2,3])for(const s of all){const p=shape.get(s);if(!p||p.machine>k||out[k].has(s))continue;if(p.never?(!S.sentence(p.about)||(p.machine<k&&s===S.itself(p.machine))):out[p.machine].has(p.about)){out[k].add(s);more=true;}}}
+ ok(all.every(s=>[1,2,3].every(k=>S.prints(k,s)===out[k].has(s))),`machines: both ways of finding the printed sentences agree on ${all.length} texts`);
+ ok([1,2,3].every(k=>[...out[k]].every(s=>S.holds(s)===true)),`machines: all ${out[3].size} printed sentences are true`);
+ ok([1,2,3].every(k=>{const g=S.itself(k);return S.sentence(g).about===g&&S.holds(g)&&!S.prints(k,g)&&S.prints(k+1,g);}),'machines: the sentence about itself is true, not printed by its machine, and printed by the next one');
+ ok(S.holds('Machine 1 prints “good morning”')===false&&S.sentence('Machine 1 prints “a”b“c”')===null&&S.sentence('good morning')===null,'machines: false sentences and texts that are no sentences');}
 console.log('TOTAL',n,'FAILED',fail);process.exit(fail?1:0);

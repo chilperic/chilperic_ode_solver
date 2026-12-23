@@ -149,6 +149,43 @@
       };
     };
 
-    return Object.assign(earlier ? earlier(t) : {}, { soak, warmth, pull, cantor, diagonal, loops });
+    const godel = () => {
+      let k = 1, guess = '';
+      const pick = () => val('s', 4), about = () => [`Machine ${k} never prints “good morning”`, `Machine ${k} prints “Machine ${k} never prints “good morning””`, `Machine ${k} prints “good morning”`, S.itself(k)][pick() - 1];
+      const lines = (g, s, w) => { const out = ['']; s.split(' ').forEach((x) => { const l = out[out.length - 1], n = l ? l + ' ' + x : x; if (l && g.measureText(n).width > w) out.push(x); else out[out.length - 1] = n; }); return out; };
+      /* a slip of paper with the sentence on it; returns where it ends */
+      const slip = (g, s, y, c, fill, mark) => {
+        const size = innerWidth < 600 ? 60 : 36; g.font = `${size}px Nunito`; const L = lines(g, s, 980), h = L.length * size * 1.3 + 34; g.fillStyle = fill; g.strokeStyle = c; g.lineWidth = 4; g.beginPath(); g.roundRect(150, y, 1130, h, 14); g.fill(); g.stroke();
+        L.forEach((l, i) => text(g, l, 236, y + 14 + size * 1.3 * (i + 0.78), size, INK, 'left')); text(g, mark, 192, y + h / 2 + 16, 48, c); return y + h;
+      };
+      return {
+        asks: one,
+        side(box) {
+          box.append(choice('Give the machine a sentence', [['4', 'one that speaks about itself'], ['1', 'it never prints “good morning”'], ['2', 'it prints the sentence before'], ['3', 'it prints “good morning”']], String(pick()), (v) => { params.s = Number(v); guess = ''; side(); go(); }));
+          if (pick() === 4) box.append(el('p', 'small', 'Should an honest machine print it? Try both.'), button('Suppose it prints it', () => { guess = 'yes'; go(); }), button('Suppose it never does', () => { guess = 'no'; go(); }));
+          if (pick() === 4 && k < 4) box.append(button(`Build machine ${k + 1}, which knows it`, () => { k += 1; guess = ''; side(); go(); }, 'btn'));
+          if (pick() === 4) box.append(el('p', 'small quiet', 'The doubling of a text is the text, followed by itself in quotation marks. Double the words inside the marks, and you get the whole sentence again.'));
+          if (k > 1) box.append(button('Back to machine 1', () => { k = 1; guess = ''; side(); go(); }, 'textlink'));
+        },
+        draw() {
+          const s = about(), p = S.prints(k, s), own = pick() === 4, true_ = S.holds(s), known = Array.from({ length: k - 1 }, (_, i) => S.itself(i + 1)), [g] = canvas(`Machine ${k} and the sentence: ${s}`);
+          // the machine: a box with three cog wheels and a slot
+          g.fillStyle = '#e8eef5'; g.strokeStyle = BLUE; g.lineWidth = 6; g.beginPath(); g.roundRect(430, 24, 500, 150, 26); g.fill(); g.stroke(); text(g, `Machine ${k}`, 760, 116, 52, INK);
+          [[500, 100, 34], [560, 74, 24], [566, 126, 20]].forEach(([x, y, r], n) => { g.strokeStyle = [OCHRE, RED, GREEN][n]; g.lineWidth = 6; g.beginPath(); for (let i = 0; i <= 96; i += 1) { const a = i * Math.PI / 48, q = r + (Math.sin(a * 9) > 0 ? 6 : 0); g.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } g.closePath(); g.stroke(); });
+          text(g, 'prints sentences about what machines print, and only true ones', 680, 222, 30, SOFT);
+          let y = 252; (innerWidth < 600 ? known.slice(-1) : known).forEach((x) => { y = slip(g, x, y, GREEN, '#eef7f1', '✓') + 16; });
+          const top = y + (known.length ? 6 : 40), end = slip(g, s, top, p ? GREEN : RED, p ? '#eef7f1' : '#fdf1ec', p ? '✓' : own ? '?' : '×');
+          if (own) { g.strokeStyle = RED; g.lineWidth = 6; const a = top + 34, b = end - 30; g.beginPath(); g.moveTo(1280, b); g.bezierCurveTo(1350, b, 1350, a, 1290, a); g.stroke(); g.beginPath(); g.moveTo(1308, a - 14); g.lineTo(1288, a); g.lineTo(1308, a + 14); g.stroke(); }
+          keep({ x: [...known, s].map((_, i) => i + 1), series: [{ name: 'true', y: [...known, s].map((x) => Number(S.holds(x))) }, { name: 'printed by this machine', y: [...known, s].map((x) => Number(S.prints(k, x))) }], xlabel: 'sentence' });
+          say(!own ? (p ? 'True, and the machine prints it.' : 'False, so an honest machine never prints it.') : guess === 'yes' ? 'Then the sentence is false, because it says it is never printed. The machine has printed something false. It is not honest any more.' : guess === 'no' ? 'Then what the sentence says is right. It is true, and this honest machine can never say so.'
+            : k > 1 ? `Machine ${k} prints the sentence that machine ${k - 1} could not. But now there is a sentence about machine ${k}. ${k > 2 ? 'This never ends.' : ''}` : 'This sentence says of itself that machine 1 never prints it. Should the machine print it?',
+          [{ pass: S.sentence(s) !== null, text: `The sentence is ${true_ ? 'true' : 'false'}. Machine ${k} ${p ? 'prints it' : 'never prints it'}.` }, { pass: true, text: 'We can see that the sentence is true because we look from outside and take the machine to be honest. From inside it stays out of reach.' }]);
+        },
+        eqs: 'doubling of A = A “A”<br>A = Machine 1 never prints the doubling of<br>doubling of A = Machine 1 never prints the doubling of “Machine 1 never prints the doubling of”',
+        sources: 'A toy after the printing machine in Raymond Smullyan (1992), Gödel’s Incompleteness Theorems, chapter 1. Kurt Gödel (1931), Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I, Monatshefte für Mathematik und Physik 38, 173, did it with numbers instead of quotation marks: any fixed list of rules that can do arithmetic and never contradicts itself leaves some true sentence about numbers without a proof. He announced it in Königsberg on 7 September 1930. One day later, in the same city, David Hilbert ended a speech with “We must know. We will know.” The theorem is about such rules. It does not say that a cell or a mind is beyond science.',
+      };
+    };
+
+    return Object.assign(earlier ? earlier(t) : {}, { soak, warmth, pull, cantor, diagonal, loops, godel });
   };
 }(typeof self !== 'undefined' ? self : globalThis));

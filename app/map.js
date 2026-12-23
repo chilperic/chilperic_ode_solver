@@ -14,7 +14,7 @@
     motion: 'The rules are exact and still the weather stays a surprise. For real luck, go to {chance|Chance}.',
     maths: 'A few rules can grow a fern. More of them grow {patterns|patterns}.',
     soil: 'Water goes in, up through the {plants|plants} and out through their leaves. How fast each step runs is a question for {ode|equations of change}.',
-    paradise: 'Nobody asked for these questions. Years later they turn up in {maths|shapes}, in knotted DNA in {cells|cells}, and in the {motion|weather}.',
+    paradise: 'Nobody asked for these questions. Years later they turn up in {maths|shapes}, in knotted DNA in {cells|cells}, and in the {motion|weather}. On the small island next door, Kurt Gödel asks what rules can say about themselves.',
     ode: 'You need to know how fast things flow in and out. Measured {numbers|numbers} tell you whether the speeds are right.',
     agents: 'When everybody is alike, a crowd behaves like {ode|a smooth flow}. When a few know everyone, it does not.',
     optimization: 'The highest point is only as good as the landscape. Check it against {numbers|real numbers}.',
@@ -37,6 +37,7 @@
     cells: ['Cells that divide', [['cells', 'A hundred T cells wake up and divide.', 'run.html?m=tcell-generations'], ['ode', 'Count every generation with its own equation.', 'run.html?m=tcell-generations&q=scan'], ['chance', 'Follow single families. Many die out.', 'run.html?m=families'], ['numbers', 'Read the division rate from counted cells.', 'run.html?m=tcell-generations&q=fit']]],
   };
   WAYS.moving = ['Watch it move', [['plants', 'Water leaves a leaf and CO₂ comes in through the same pores.', 'run.html?m=stomata-vpd&q=live'], ['metabolism', 'Yeast gets sugar evenly and burns it in pulses.', 'run.html?m=glycolysis&q=live'], ['cells', 'T cells wake up, divide and die.', 'run.html?m=tcell-generations&q=live'], ['ode', 'A chemical switch: push the ball into the other valley.', 'run.html?m=schlogl&q=live'], ['motion', 'Thirty-six almost equal worlds circle together, then lose each other.', 'run.html?m=lorenz&q=live']]];
+  WAYS.know = ['What can we know?', [['numbers', 'Several curves pass close to the same points. The points alone do not say which one is right.', 'data.html?q=curve'], ['optimization', 'You stand on a top. In the fog you cannot tell whether a higher one exists.', 'run.html?m=climb'], ['motion', 'The rules are exact, and still the far future stays hidden.', 'run.html?m=lorenz'], ['chance', 'The same rules tell another story each time.', 'run.html?m=birth-death&q=chance'], ['paradise', 'And here is a true sentence that the rules themselves can never reach.', 'run.html?m=godel']]];
   let cam = { x: 0, y: 0, w: W }, frame = 0, now = null, way = null; const strip = document.getElementById('map-way');
   const ratio = () => svg.clientWidth / Math.max(1, svg.clientHeight), full = () => Math.min(W, H * ratio()), small = () => innerWidth <= 760;
   const clamp = (c) => { const w = Math.max(260, Math.min(full(), c.w)), h = w / ratio(); return { w, x: Math.max(0, Math.min(W - w, c.x)), y: Math.max(0, Math.min(H - h, c.y)) }; };

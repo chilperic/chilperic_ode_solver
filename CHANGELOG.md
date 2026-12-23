@@ -1,3 +1,9 @@
+## 88.0.0 — 23 December 2026
+
+- New model in Paradise: **What no machine can say**. An honest machine meets a sentence that speaks about itself; build a better machine, and it has one too. A toy after Smullyan's printing machine, with Gödel's theorem, its date in Königsberg and its limits under "How it works". Rules in `app/deep.js`, tested against rules applied forward.
+- Under every answer: **what this model cannot tell you**, one sentence for each of the 39 models.
+- On the map: Gödel's island, where a map shows the island with the map on it, and a sixth trail, "What can we know?".
+
 ## 87.0.0 — 23 December 2026
 
 - **Watch it move**, a new question for twelve models: water and carbon dioxide in a leaf pore, sugar burned in waves, an enzyme and its channel, T cells dividing, a ball between the two valleys of a chemical switch, and crowds of starts that circulate (Lorenz, Van der Pol, nerve, hunters and prey, epidemic, gene switch). It also works for your own equations. Every dot stands for an amount the model computed. Data in `app/live-model.js`, drawing in `app/live.js`, tests in `tests/app-live.mjs`.

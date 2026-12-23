@@ -180,6 +180,7 @@
     if (!M.own) { $('title').textContent = M.ask; document.title = M.ask + ' · FokoLab'; const g = $('group'), i = g.firstChild; g.href = 'models.html#' + M.group; i.src = i.getAttribute('src').replace('own.svg', M.group + '.svg'); i.alt = C.LABS[M.group][0] + ', the lab of this model'; i.removeAttribute('width'); i.removeAttribute('height'); $('where').textContent = M.name; if (M.mine) { const a = $('mine'); a.hidden = false; a.href = 'https://chilperic.github.io/projects/' + M.mine + '.html'; } }
     if (M.kind) { special = SP[M.kind](); $('intro').textContent = M.intro; $('intro').hidden = false; tabs(special.asks); $('vals-box').hidden = true; if (special.py) { const a = $('pyfile'); a.href = special.py; a.hidden = false; } }
     else { scanKey = card && card.params[u.get('if')] ? u.get('if') : M.scan; tabs(Object.fromEntries(M.q.map((k) => [k, C.QUESTIONS[k]]))); }
+    if (M.blind) { $('blind').textContent = 'What this model cannot tell you: ' + M.blind; $('blind').hidden = false; }
     works(); const list = special ? Object.keys(special.asks) : M.q, w = u.get('q'); if (fine) pick(list.includes(w) ? w : special ? list[0] : first()); const i = C.MODELS.indexOf(M); if (i >= 0) { const n = C.MODELS[(i + 1) % C.MODELS.length]; $('next').href = '?m=' + n.id; $('next').textContent = n.ask; } else $('next-row').hidden = true;
   }
   if (url.searchParams.has('own')) document.querySelector('.bar a[href*=own]').setAttribute('aria-current', 'page');

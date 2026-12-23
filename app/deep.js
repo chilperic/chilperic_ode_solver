@@ -93,7 +93,24 @@
     return { loop: l, length: len, still: false };
   }
 
-  const api = { SOILS, soak, GROUND, warmth, PIPES, pipe, flow, pull, cantor, dimension, list, missing, word, turns, even, tighten, relax };
+  /* Honest machines (after Smullyan's printing machine). Machine k prints sentences about what machines 1…k print, and only true ones.
+   * A sentence reads: Machine j [never] prints [the doubling of] “text”. The doubling of a text is the text followed by itself in quotation marks.
+   * Rules of machine k, for j ≤ k: it may print “j prints X” once j has printed X; “j never prints X” when X is no sentence, because machines print only sentences;
+   * and it starts with the sentence about itself of every earlier machine. */
+  const doubling = (x) => `${x} “${x}”`, gap = (j) => `Machine ${j} never prints the doubling of`, itself = (j) => doubling(gap(j));
+  function sentence(s) {
+    const m = /^Machine ([1-9]\d*) (never prints|prints) (the doubling of )?“([\s\S]*)”$/.exec(s); if (!m) return null;
+    let open = 0; for (const c of m[4]) { if (c === '“') open += 1; if (c === '”') open -= 1; if (open < 0) return null; } if (open) return null;
+    return { machine: Number(m[1]), never: m[2] !== 'prints', about: m[3] ? doubling(m[4]) : m[4] };
+  }
+  function prints(k, s, seen) {
+    const p = sentence(s); if (!p || p.machine > k || (seen || []).includes(s)) return false;
+    if (!p.never) return prints(p.machine, p.about, [...(seen || []), s]);
+    return !sentence(p.about) || (p.machine < k && s === itself(p.machine));
+  }
+  const holds = (s) => { const p = sentence(s); return p ? prints(p.machine, p.about) !== p.never : null; };
+
+  const api = { doubling, gap, itself, sentence, prints, holds, SOILS, soak, GROUND, warmth, PIPES, pipe, flow, pull, cantor, dimension, list, missing, word, turns, even, tighten, relax };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.FokoDeep = api;
 }(typeof self !== 'undefined' ? self : globalThis));
