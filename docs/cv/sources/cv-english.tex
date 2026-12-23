@@ -17,14 +17,14 @@
 \section[s_projects]{Selected projects}
 \project[traits]{2026, ongoing}{Which traits help a plant when water, nitrogen and cool air run short?}{A season model follows water and nitrate from two soil layers through roots and xylem to the leaf, day by day. Candidate plants are chosen under a price for nitrogen or under what the roots can supply, and then judged on seasons they were not chosen on. Predictions are fixed before each run.}{Python. Unpublished; code and reports on request. \lk{l_page}\href{https://chilperic.github.io/projects/plant-logic.html}{Summary}}
 \project[c4]{2022 – 2025}{When does a leaf profit from being C₄?}{A leaf model that solves carbon uptake in two cell types, leaf temperature, stomata and water supply together. Global sensitivity analysis ranked the traits; evolutionary search then looked for good combinations in seven climates.}{Python, CasADi, IPOPT, SALib. \lk{l_page}\href{https://chilperic.github.io/projects/leaf-model.html}{Summary}\enspace·\enspace\gh{photosynthesis-climate-adaptation-model}{code}}
-\project[{chain,switch}]{2019 – 2023}{How does the liver build fat, and what makes it stop?}{Two models. The first has four pools, eight reactions and eighteen parameters; I derived the conditions under which it has two stable states. The second describes how fatty acid synthase lengthens the chain. Fitted to measured time courses of three fatty acids, it shows when a simple Michaelis–Menten law is good enough.}{Python. \lk{l_page}\href{https://chilperic.github.io/projects/fatty-acid.html}{Summary}\enspace·\enspace\gh{fatty-acid-denovo-synthesis-model}{synthesis code}\enspace·\enspace\gh{fatty-acid-metabolism-bistability}{liver code}}
+\project[{chain}]{2019 – 2023}{How does the liver build fat, and what makes it stop?}{Two models. The first has four pools, eight reactions and eighteen parameters; I analysed its steady states and showed that it has at most one. The second describes how fatty acid synthase lengthens the chain. Fitted to measured time courses of three fatty acids, it shows when a simple Michaelis–Menten law is good enough.}{Python. \lk{l_page}\href{https://chilperic.github.io/projects/fatty-acid.html}{Summary}\enspace·\enspace\gh{fatty-acid-denovo-synthesis-model}{synthesis code}\enspace·\enspace\gh{fatty-acid-metabolism-bistability}{liver code}}
 \project[tcell]{2015 – 2019}{How can you count the divisions of a cell you cannot see?}{Smith–Martin and Cyton models of dividing and dying T cells, fitted by least squares to synthetic counts per generation, later extended to branching processes and master equations.}{R. \lk{l_page}\href{https://chilperic.github.io/projects/tcell.html}{Summary}\enspace·\enspace\gh{tcell-proliferation-models}{code}}
 \project[fokolab]{since 2025}{Can anyone question a model without installing anything?}{FokoLab runs 43 models in the browser. Visitors draw what they expect before the model answers, change the values, write their own equations or bring their own data. It solves stiff equations, finds steady states, ranks parameters, fits data and writes a Python script that repeats the run. Automated tests compare it with exact solutions and with SciPy.}{JavaScript, Python. \lk{c_web}\href{https://chilperic.github.io/chilperic_ode_solver/}{Open FokoLab}\enspace·\enspace\gh{chilperic_ode_solver}{code}}
 \ifacademic\project[fokoplot]{since 2026}{Can every figure of a project share one readable style?}{FokoPlot, a Python package on top of Matplotlib: palettes checked for colour-blind readers, uniform colour maps, and sizes for papers, slides and web pages. FokoLab draws its plots from the same style.}{Python. Code on request.}\fi
 }
 \newcommand{\Education}{%
 \section[s_education]{Education}
-\entry[{chain,switch}]{2019 – 2023}{PhD, Quantitative and Theoretical Biology}{Heinrich Heine University Düsseldorf. Defended 7 March 2023.}
+\entry[{chain}]{2019 – 2023}{PhD, Quantitative and Theoretical Biology}{Heinrich Heine University Düsseldorf. Defended 7 March 2023.}
 Dissertation: \textit{Dynamic computational modeling of fatty acid de novo synthesis in the liver and qualitative analysis of fatty acid metabolism.} Supervisors: Oliver Ebenhöh and Adélaïde Raguin.\par
 \entry[tcell]{2017 – 2019}{Master in Mathematics and Fundamental Applications, modelling}{University of Yaoundé I, Cameroon. Grade: good (\textit{bien}).}
 Thesis on mathematical models of cell populations. Numerical analysis, dynamical systems and inverse problems.\par
@@ -70,9 +70,9 @@ Applied mathematician with a PhD in quantitative and theoretical biology and fou
 \item Co-authored a theory of growing cells that studies when their metabolism oscillates (preprint, 2025).
 \item Worked with experimental scientists on questions, assumptions and results; led the C₄ plant project group; supervised two MSc and two BSc projects.
 \end{itemize}
-\entry[{chain,switch,kinetics}]{Aug 2019 –\\Aug 2022}{Marie Skłodowska-Curie Doctoral Researcher}{PoLiMeR Innovative Training Network, Heinrich Heine University Düsseldorf}
+\entry[{chain,kinetics}]{Aug 2019 –\\Aug 2022}{Marie Skłodowska-Curie Doctoral Researcher}{PoLiMeR Innovative Training Network, Heinrich Heine University Düsseldorf}
 \begin{itemize}
-\item Built a four-variable model of liver fatty-acid metabolism and derived the conditions for two stable states.
+\item Built a four-variable model of liver fatty-acid metabolism and analysed its steady states.
 \item Fitted a kinetic model of fatty-acid synthesis to three measured time courses and showed when simpler rate laws describe it well.
 \item Collected and reviewed the kinetic data of the enzymes involved, published as first author.
 \item Co-authored a study on differentiable metabolic models that link enzyme kinetics with metabolic fluxes.
