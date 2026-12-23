@@ -2,13 +2,14 @@
  * Equations, units and sources are not repeated here; they live on the model cards (site/src/models/model-cards.js). */
 (function (root) {
   'use strict';
-  const GROUPS = { plants: ['Plants', 'green'], metabolism: ['Metabolism', 'ochre'], cells: ['Cells & genes', 'violet'], populations: ['Populations & evolution', 'red'], motion: ['Motion, control & pattern', 'blue'], maths: ['Shapes & numbers', 'blue'], soil: ['Soil', 'ochre'], paradise: ['Pure mathematics', 'violet'] };
+  const GROUPS = { plants: ['Plants', 'green'], metabolism: ['Metabolism', 'ochre'], cells: ['Cells & genes', 'violet'], populations: ['Populations & evolution', 'red'], motion: ['Motion, control & pattern', 'blue'], maths: ['Shapes & numbers', 'blue'], soil: ['Soil', 'ochre'], paradise: ['Pure mathematics', 'violet'], limits: ['Limits', 'red'] };
   // Each lab has its own hand-written logo, site/assets/brand/labs/<key>.svg, made by tools/labs.py in chilperic.github.io.
   // A model has one subject (its group) and appears in every lab by method that it uses.
   const LABS = {
     plants: ['Plants', 'How a leaf, a flower and a whole plant spend light, water and time.'], metabolism: ['Metabolism', 'How enzymes make, pass on and hold back molecules.'], cells: ['Cells', 'How cells divide, grow, die and remember.'],
     populations: ['Evolution', 'How animals, people and genes spread, compete and disappear.'], motion: ['Motion', 'How things swing, fire, settle or never repeat.'], maths: ['Shapes', 'How a few rules and numbers make a landscape, a plane or a fern.'],
-    soil: ['Soil', 'What water, heat, roots and bacteria do under your feet.'], paradise: ['Paradise', 'Pure mathematics, for the joy of it: infinity, loops that cannot come off, and a true sentence that no rule can reach.'],
+    soil: ['Soil', 'What water, heat, roots and bacteria do under your feet.'], paradise: ['Paradise', 'Pure mathematics, for the joy of it: infinity, and loops that cannot come off.'],
+    limits: ['Limits', 'What can you know from inside? Shadows, rival stories, forecasts that people read, and a true sentence that no rule can reach.'],
     ode: ['ODE', 'Ordinary differential equations: say how fast things change, and the lab works out what follows.'], agents: ['Agents', 'Give each one a simple rule and watch what the crowd does.'], optimization: ['Optimization', 'Look for the best choice, and see why a search can miss it.'],
     chance: ['Chance', 'Run the same rules again and get a different story.'], patterns: ['Patterns', 'How order appears in space without a plan.'], learning: ['Learning', 'Let a method learn from a table, and test it on rows it has not seen.'],
     numbers: ['Numbers', 'Paste a table and ask what it says.'], own: ['Model', 'Write your own equations.'],
@@ -54,7 +55,11 @@
     { id: 'cantor', kind: 'cantor', group: 'paradise', name: 'Cantor’s dust', ask: 'What is left when you keep cutting out the middle?', intro: 'Take a line. Cut out the middle, then the middle of each piece, and never stop.' },
     { id: 'diagonal', kind: 'diagonal', group: 'paradise', name: 'More than endless', ask: 'Can you list every number?', intro: 'Here is a list of numbers between 0 and 1. Read down its diagonal and change every digit.' },
     { id: 'loops', kind: 'loops', group: 'paradise', name: 'Loops round posts', ask: 'When can a loop come off?', intro: 'A rubber band lies round two posts. It may bend and stretch, but never cross a post.' },
-    { id: 'godel', kind: 'godel', group: 'paradise', name: 'What no machine can say', ask: 'Can one set of rules say everything true?', intro: 'This machine prints sentences about itself, and it never prints a false one. Give it a sentence.' },
+    { id: 'line', kind: 'line', group: 'limits', name: 'The creature on a line', ask: 'What can a creature on a line know about the plane?', intro: 'It lives on a line and has never heard of up and down. Now something from the plane passes through.' },
+    { id: 'shadow', kind: 'shadow', group: 'limits', name: 'The shadow that remembers', ask: 'Can one number bring back a whole world?', intro: 'Three things move together. You can measure only one of them.' },
+    { id: 'rivals', kind: 'rivals', group: 'limits', name: 'Two stories, one curve', ask: 'Which of two good models is right?', intro: 'Something grows. Two laws explain the points, and only one of them made them.' },
+    { id: 'forecast', kind: 'forecast', group: 'limits', name: 'A forecast people read', ask: 'Can a forecast come true once everybody knows it?', intro: 'You announce how many people will come tonight. They read it, and then they decide.' },
+    { id: 'godel', kind: 'godel', group: 'limits', name: 'What no machine can say', ask: 'Can one set of rules say everything true?', intro: 'This machine prints sentences about itself, and it never prints a false one. Give it a sentence.' },
   ];
   // What each model cannot tell, however well it runs. Shown under the answer.
   const BLIND = {
@@ -97,6 +102,10 @@
     'diagonal': 'whether another size of infinity lies between the counting numbers and these. The usual axioms of mathematics cannot decide it.',
     'loops': 'which loops can be moved into each other in space. There, every loop slips off a post.',
     'godel': 'whether you are such a machine.',
+    'line': 'whether we are such creatures. It is a picture of a limit, not a proof that we have it.',
+    'shadow': 'whether your own measurement is a good shadow. Real ones are noisy and short.',
+    'rivals': 'whether a third law made the points. It compares only the stories it was given.',
+    'forecast': 'how real people react to a forecast. That needs a study of people.',
   };
   M.forEach((m) => { m.blind = BLIND[m.id]; });
   const QUESTIONS = { time: 'What happens?', live: 'Watch it move', settle: 'Where does it settle?', scan: 'What if…?', chance: 'What does chance do?', matters: 'What matters most?', fit: 'Does it match my data?' };

@@ -1,3 +1,13 @@
+## 89.0.0 — 23 December 2026
+
+- New lab **Limits**: what can be known from inside. It has its own logo and Gödel's island on the map.
+- **The creature on a line** meets a visitor from the plane: seen from inside, from inside with a diary, and from above. A diary cannot tell a tall visitor from a slow one.
+- **The shadow that remembers**: one number of the Lorenz system and its own past bring back both wings (Takens). Another number, z, never can, because the system looks the same after half a turn.
+- **Two stories, one curve**: a logistic and a Gompertz law fitted to the same points, how often the better fit is the wrong law, and where to measure next.
+- **A forecast people read**: forecasts that change what they predict, when an honest one exists, and when none can.
+- "What no machine can say" moved from Paradise to Limits. The trail "What can we know?" now starts with the new lab. 43 models.
+- Calculations in `app/limits.js`, pictures in `app/run-limits.js`, tests in `tests/app-limits.mjs`.
+
 ## 88.0.0 — 23 December 2026
 
 - New model in Paradise: **What no machine can say**. An honest machine meets a sentence that speaks about itself; build a better machine, and it has one too. A toy after Smullyan's printing machine, with Gödel's theorem, its date in Königsberg and its limits under "How it works". Rules in `app/deep.js`, tested against rules applied forward.
