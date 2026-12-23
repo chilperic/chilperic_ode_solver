@@ -6,7 +6,7 @@ Draw what you think will happen. Then let a mathematical model of a living syste
 | Page | What it is for |
 | --- | --- |
 | `index.html` | Eight questions. You draw the curve first; the model draws its own; one paragraph says why. |
-| `models.html` | All 30 models, each opened by one question. |
+| `models.html` | Fourteen labs, each with its own logo; behind them 30 models, each opened by one question. |
 | `run.html` | Runs any model: what happens, where it settles, what if, chance, what matters most, comparison with data. `?own=1` runs your own equations. |
 | `data.html` | Your own table, four questions: are the groups different, do two things go together, which curve fits, can I predict it? |
 | `book.html` | The free book, by part and chapter. |
@@ -33,6 +33,7 @@ NODE_PATH=$(npm root -g) node tests/app-browser.mjs   # every model, page, link 
 - CVs: `site/cv/sources`, built by `tools/build_cvs.py`
 - Plots: the style (colours, strokes, type sizes) is `app/fokoplot-style.js`, written by the Python package FokoPlot 0.7.0:
   `python3 -c "from fokoplot import web; web.write('app/fokoplot-style.js')"`. `app/plot.js` draws with it, and downloaded Python scripts use it with `--plot`.
+- Labs: names, one-line texts and which model belongs where are in `app/catalog.js` (`LABS`, `WAYS`). Their logos are drawn by `tools/labs.py` in the repository chilperic.github.io.
 - Logo: written by `tools/logo.py` in the repository chilperic.github.io, then `tools/brand_raster.js` and `tools/brand_ico.py`
 
 Passing tests show that the arithmetic is right. They do not show that a model is right about nature.

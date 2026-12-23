@@ -1,8 +1,12 @@
+/* The lab entrance: choose a lab by its logo, then see only its models. The address keeps the lab, so "back" works. */
 (function () {
   'use strict';
-  const tiles = [...document.querySelectorAll('.tile')], find = document.getElementById('find'), bs = [...document.querySelectorAll('#filters button')], more = document.getElementById('more'); let g = '', all = false;
-  // without a subject or a search, only a few models are shown first
-  const show = () => { const t = find.value.trim().toLowerCase(), few = !g && !t && !all; let n = 0; tiles.forEach((x) => { const on = (!g || x.dataset.group === g) && x.dataset.find.includes(t) && (!few || 'first' in x.dataset); x.hidden = !on; n += on; }); more.parentNode.hidden = !few; document.getElementById('none').hidden = n > 0; };
-  const pick = (k) => { g = k; all = false; bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === k))); show(); };
-  bs.forEach((b) => { b.onclick = () => { find.value = ''; pick(b.dataset.g); history.replaceState(null, '', b.dataset.g ? '#' + b.dataset.g : location.pathname); }; }); find.oninput = show; more.onclick = () => { all = true; show(); }; if (bs.some((b) => b.dataset.g && '#' + b.dataset.g === location.hash)) pick(location.hash.slice(1)); else show();
+  const $ = (id) => document.getElementById(id), tiles = [...document.querySelectorAll('.tile')], heads = [...document.querySelectorAll('.lab-head')], find = $('find');
+  function show() {
+    const t = find.value.trim().toLowerCase(), key = location.hash.slice(1), lab = heads.some((h) => h.dataset.lab === key) ? key : '', every = key === 'all', list = !!(t || lab || every); let n = 0;
+    tiles.forEach((x) => { const on = list && (t ? x.dataset.find.includes(t) : every || x.dataset.labs.split(' ').includes(lab)); x.hidden = !on; n += on; });
+    heads.forEach((h) => { h.hidden = !!t || h.dataset.lab !== lab; }); $('labs').hidden = list; $('back').hidden = !list; $('ask').hidden = !!lab && !t; $('none').hidden = !list || n > 0;
+  }
+  find.oninput = show; $('back').querySelector('a').onclick = (e) => { e.preventDefault(); find.value = ''; if (location.hash) location.hash = ''; show(); };
+  addEventListener('hashchange', () => { find.value = ''; show(); scrollTo(0, 0); }); show();
 }());

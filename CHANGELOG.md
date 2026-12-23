@@ -1,3 +1,10 @@
+## 85.0.0 — 23 December 2026
+
+- Fourteen labs, each with its own hand-written logo (`site/assets/brand/labs/`, drawn by `tools/labs.py` in chilperic.github.io). Six by subject: Plants, Metabolism, Cells, Evolution, Motion, Shapes. Six by method: ODE, Agents, Optimization, Chance, Patterns, Learning. Two for your own: Numbers, Model.
+- `models.html` is now the entrance "Choose a lab". A model has one subject and can also appear in labs by method. Its page carries the logo of its subject.
+- The old addresses of the agent, optimization and random pages lead to these labs.
+- No model, solver or test threshold changed.
+
 ## 84.0.0 — 23 December 2026
 
 - Every plot now uses the FokoPlot style, theme "lab", from one generated file (`app/fokoplot-style.js`): colours checked for colour-blind readers, grid lines at the ticks, names in ink joined to their line. The squared paper behind plots is gone.

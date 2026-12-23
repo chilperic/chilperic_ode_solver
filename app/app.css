@@ -8,7 +8,6 @@ section.block{padding-top:52px}section.block>h2{margin-bottom:6px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;margin-top:22px}
 .tile{display:block;text-decoration:none;color:var(--ink)}.tile .pic{display:block;padding:0;aspect-ratio:16/9;overflow:hidden}.tile .pic img{width:100%;height:100%;display:block}.tile b{display:block;margin-top:9px;font-size:16.5px;line-height:1.35}.tile:hover b{text-decoration:underline;text-underline-offset:3px}.tile span.n{display:block;color:var(--soft);font-size:14.5px}
 .own-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}.own-strip pre{margin:0;padding:20px 22px;font:15px/20px ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow:auto}
-.filters{display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0 4px}.filters button{font:15.5px var(--text);background:none;border:0;padding:4px 2px;color:var(--ink);cursor:pointer}.filters button:hover{text-decoration:underline}.filters button[aria-pressed=true]{background:linear-gradient(transparent 45%,var(--mark) 45% 92%,transparent 92%);font-weight:700}
 /* run page */
 .run-head{padding-top:26px}.run-head .back{font-size:14.5px}.run-head h1{margin:4px 0 2px}
 .asks{display:flex;flex-wrap:wrap;gap:4px 24px;margin:16px 0 14px}.asks button{font:16px var(--text);color:var(--ink);background:none;border:0;padding:5px 3px;cursor:pointer}.asks button:hover{text-decoration:underline;text-underline-offset:4px}.asks button[aria-pressed=true]{font-weight:700;background:linear-gradient(transparent 40%,var(--mark) 40% 92%,transparent 92%)}
@@ -28,8 +27,16 @@ section.block{padding-top:52px}section.block>h2{margin-bottom:6px}
 @media (max-width:900px){.board,.own-strip{grid-template-columns:minmax(0,1fr);gap:16px}.board{grid-template-rows:none}.board .card,.sheetbox{grid-row:auto;grid-column:1}.card p#q-set{margin:0}.top{padding-top:18px}.bench{grid-template-columns:minmax(0,1fr);gap:18px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
 @media (max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}.plot{min-height:300px}.tri{gap:10px}.asks{gap:2px 18px}}
 
-.filters input{margin-left:auto}.data-in.tall{min-height:250px;resize:vertical}.filelink{display:inline-block}.filelink:focus-within{outline:3px solid #6fa8dc;outline-offset:2px}
+.data-in.tall{min-height:250px;resize:vertical}.filelink{display:inline-block}.filelink:focus-within{outline:3px solid #6fa8dc;outline-offset:2px}
 .bookhead{display:flex;gap:40px;align-items:center}.bookhead img{border:1px solid var(--rule);border-radius:4px;flex:none;height:auto}.chap{margin:0 0 8px;padding-left:34px}.chap li{padding:4px 0}
-@media (max-width:640px){.bookhead{flex-direction:column;align-items:flex-start;gap:20px}.bookhead img{width:150px}.filters input{margin-left:0;width:100%}}
-.filters{gap:6px 16px}.filters input{width:130px}
-@media (max-width:640px){.filters input{width:100%}.bar nav{gap:0 13px}.bar nav a{font-size:14.5px}}
+@media (max-width:640px){.bookhead{flex-direction:column;align-items:flex-start;gap:20px}.bookhead img{width:150px}}
+@media (max-width:640px){.bar nav{gap:0 13px}.bar nav a{font-size:14.5px}}
+
+/* labs: every lab has its own hand-written logo */
+.labs-page{padding-top:30px}.labs-page .back{margin:0 0 6px}.labs-top{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}.labs-top input{margin-left:auto;width:210px}
+#labs h2{font-size:23px;color:var(--soft);margin:30px 0 4px}.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px}
+.door{display:block;text-decoration:none;color:var(--soft);font-size:15px;line-height:1.45;padding:6px 0}.door img{display:block;height:92px;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;margin-bottom:2px}.door span{display:block;max-width:32ch}.door:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.lab-head h1{line-height:1}.lab-head h1 img{display:block;height:150px;width:auto;max-width:100%;object-fit:contain;object-position:left bottom}.lab-head .lead{margin:10px 0 8px}.lab-head p{margin:0 0 6px}
+.lab-mark{display:flex;align-items:flex-end;gap:16px;font-size:15px;margin:0 0 8px}.lab-mark img{display:block;height:64px;width:auto}.lab-mark span{padding-bottom:12px}
+@media (max-width:900px){.doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}}
+@media (max-width:640px){.labs-top input{margin-left:0;width:100%}.door img{height:62px}.door span{font-size:14px;line-height:1.4}.lab-head h1 img{height:112px}.lab-mark img{height:54px}.lab-mark span{padding-bottom:9px}}

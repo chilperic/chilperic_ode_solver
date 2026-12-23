@@ -3,6 +3,16 @@
 (function (root) {
   'use strict';
   const GROUPS = { plants: ['Plants', 'green'], metabolism: ['Metabolism', 'ochre'], cells: ['Cells & genes', 'violet'], populations: ['Populations & evolution', 'red'], motion: ['Motion, control & pattern', 'blue'], maths: ['Shapes & numbers', 'blue'] };
+  // Each lab has its own hand-written logo, site/assets/brand/labs/<key>.svg, made by tools/labs.py in chilperic.github.io.
+  // A model has one subject (its group) and appears in every lab by method that it uses.
+  const LABS = {
+    plants: ['Plants', 'How a leaf, a flower and a whole plant spend light, water and time.'], metabolism: ['Metabolism', 'How enzymes make, pass on and hold back molecules.'], cells: ['Cells', 'How cells divide, grow, die and remember.'],
+    populations: ['Evolution', 'How animals, people and genes spread, compete and disappear.'], motion: ['Motion', 'How things swing, fire, settle or never repeat.'], maths: ['Shapes', 'How a few rules and numbers make a landscape, a plane or a fern.'],
+    ode: ['ODE', 'Ordinary differential equations: say how fast things change, and the lab works out what follows.'], agents: ['Agents', 'Give each one a simple rule and watch what the crowd does.'], optimization: ['Optimization', 'Look for the best choice, and see why a search can miss it.'],
+    chance: ['Chance', 'Run the same rules again and get a different story.'], patterns: ['Patterns', 'How order appears in space without a plan.'], learning: ['Learning', 'Let a method learn from a table, and test it on rows it has not seen.'],
+    numbers: ['Numbers', 'Paste a table and ask what it says.'], own: ['Model', 'Write your own equations.'],
+  };
+  const WAYS = { ode: null, agents: ['town', 'contacts', 'climb', 'families'], optimization: ['season', 'climb'], chance: ['birth-death', 'drift', 'families', 'fern', 'epidemic'], patterns: ['patterns', 'seeds', 'ball', 'town', 'fern'] };
   // q: allowed questions. main: [key, label, low, high, step]. scan: value changed first in "What if". out: quantities shown first.
   const all = ['time', 'settle', 'scan', 'matters', 'fit'], M = [
     { id: 'leaf', kind: 'leaf', group: 'plants', name: 'C₃ and C₄ leaves', ask: 'When does a C₄ leaf beat a C₃ leaf?', mine: 'leaf-model', intro: 'Three leaves with the same enzyme capacity share one sky. Heat, water and carbon are solved together.' },
@@ -37,7 +47,9 @@
     { id: 'fern', kind: 'fern', group: 'maths', name: 'A fern from four rules', ask: 'How little does it take to draw a fern?', intro: 'One dot jumps again and again. Each jump follows one of four rules, picked by chance.' },
   ];
   const QUESTIONS = { time: 'What happens?', settle: 'Where does it settle?', scan: 'What if…?', chance: 'What does chance do?', matters: 'What matters most?', fit: 'Does it match my data?' };
-  const api = { GROUPS, MODELS: M, QUESTIONS, byId: (id) => M.find((m) => m.id === id) };
+  WAYS.ode = M.filter((m) => !m.kind).map((m) => m.id); // every model that is a set of equations
+  const inLab = (k) => (WAYS[k] ? WAYS[k].map((id) => M.find((m) => m.id === id)) : M.filter((m) => m.group === k));
+  const api = { GROUPS, LABS, WAYS, inLab, MODELS: M, QUESTIONS, byId: (id) => M.find((m) => m.id === id) };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.FokoCatalog = api;
 }(typeof self !== 'undefined' ? self : globalThis));
