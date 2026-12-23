@@ -416,9 +416,9 @@ html.atlas body[data-atlas-kind="lab"] .at-plate h1{font-size:clamp(2rem,3.4vw,3
 html.atlas body{font-size:15px}
 html.atlas .hm-open h1{font-size:clamp(2rem,3.2vw,2.75rem) !important; max-width:18ch; font-weight:600 !important; line-height:1.08 !important}
 html.atlas .hm-open h1 em{display:inline !important}
-html.atlas .at-plate h1{font-size:clamp(1.75rem,2.6vw,2.3rem) !important; font-weight:600 !important; line-height:1.1 !important}
-html.atlas body[data-atlas-kind="lab"] .at-plate h1{font-size:clamp(1.6rem,2.2vw,2rem) !important}
-html.atlas body :is(main,.at-read) h2:is(*,#at-x){font-size:clamp(1.25rem,1.6vw,1.5rem) !important; font-weight:600 !important}
+html.atlas .at-plate h1{font-size:clamp(1.45rem,2vw,1.85rem) !important; font-weight:600 !important; line-height:1.1 !important}
+html.atlas body[data-atlas-kind="lab"] .at-plate h1{font-size:clamp(1.4rem,1.8vw,1.65rem) !important}
+html.atlas body :is(main,.at-read) h2:is(*,#at-x){font-size:clamp(1.15rem,1.4vw,1.3rem) !important; font-weight:600 !important}
 html.atlas body :is(main,.at-read,.at-drawer) h3:is(*,#at-x){font-size:1.05rem !important; font-weight:600 !important}
 html.atlas .hm-lead,html.atlas .at-plate .at-plate-lead{font-size:1rem !important; line-height:1.6 !important; max-width:60ch}
 html.atlas .hm-open{padding-top:64px !important; padding-bottom:56px !important}
@@ -464,7 +464,7 @@ html.atlas .hm-wall{padding:48px clamp(20px,4vw,56px) 64px}
 html.atlas .hm-wall header{max-width:70ch; margin:0 0 20px}
 html.atlas .hm-wall header p:last-child{color:var(--at-mute); margin-top:6px}
 html.atlas .hm-mosaic .mz-wall{grid-auto-rows:160px}
-html.atlas .hm-open h1{font-size:clamp(1.9rem,2.8vw,2.5rem) !important}
+html.atlas .hm-open h1{font-size:clamp(1.6rem,2.3vw,2.1rem) !important}
 
 html.atlas .mz .mz-search:is(*,#at-x){background:#fff !important; border:1px solid rgb(148 163 184 / .4) !important; border-radius:10px !important; padding:0 14px !important}
 
@@ -473,3 +473,5 @@ html.atlas .mz .mz-search:is(*,#at-x){background:#fff !important; border:1px sol
 .hm-open>*:not(.hm-emblem){position:relative; z-index:1}
 @media (max-width:980px){.hm-emblem{opacity:.22; right:-40px; height:80%}}
 html.atlas .at-brand,html.atlas .at-brand span{font-family:'Fraunces',Georgia,serif !important; font-weight:500 !important; letter-spacing:-.01em !important}
+/* any other main title keeps the same modest scale (research pages set their own) */
+html.atlas body main h1:not([data-atlas-keep] *):not(#at-x){font-size:clamp(1.45rem,2.2vw,2rem) !important; line-height:1.15 !important}

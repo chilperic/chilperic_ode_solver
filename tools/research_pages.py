@@ -103,7 +103,7 @@ def build(rel, cfg):
 <meta name="description" content="{desc['content'] if desc else title}"/>
 <title>{text_fix(title)} · Research · Fokosome</title>
 <link rel="icon" href="../assets/brand/fokosome-icon.svg" type="image/svg+xml"/>
-<script src="../src/integration/registry.js"></script><script src="../src/integration/transfer.js"></script><script defer="" src="../src/integration/shell.js"></script><link rel="stylesheet" href="../shared/platform.css?v=6054fa956e0d"/><script src="../shared/platform.js?v=1918f619f267"></script><link rel="stylesheet" href="../shared/foko-design.css?v=2026.12.22c"/><link rel="stylesheet" href="../shared/atlas.css?v=9"/><script defer src="../shared/atlas.js?v=12"></script>
+<script src="../src/integration/registry.js"></script><script src="../src/integration/transfer.js"></script><script defer="" src="../src/integration/shell.js"></script><link rel="stylesheet" href="../shared/platform.css?v=6054fa956e0d"/><script src="../shared/platform.js?v=1918f619f267"></script><link rel="stylesheet" href="../shared/foko-design.css?v=2026.12.22c"/><link rel="stylesheet" href="../shared/atlas.css?v=10"/><script defer src="../shared/atlas.js?v=13"></script>
 <link rel="stylesheet" href="../styles/research-acts.css?v={V}"/>
 </head>
 <body data-foko-integrated="true" data-lab="research" data-page-key="research" data-subject="research">

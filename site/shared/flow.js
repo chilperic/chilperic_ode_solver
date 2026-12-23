@@ -327,9 +327,9 @@
         c = { g, W: r.width, H: r.height, cx, cy, R: Math.min(r.width, r.height) * .42 * scale, pal, rgb: pal.map(hex), alpha, t: 0 };
         s = mot.init(c);
       }
-      function frame(ts) { if (!running) return; c.t = ts; mot.frame(c, s); c.g.globalAlpha = 1; requestAnimationFrame(frame); }
+      function frame(ts) { if (!running) return; if (c) { c.t = ts; mot.frame(c, s); c.g.globalAlpha = 1; } requestAnimationFrame(frame); }
       size();
-      if (reduce || cv.dataset.calm) { for (let k = 0; k < 900; k++) mot.frame(c, s); c.g.globalAlpha = 1; }
+      if (c && (reduce || cv.dataset.calm)) { for (let k = 0; k < 900; k++) mot.frame(c, s); c.g.globalAlpha = 1; }
       if (cv.dataset.calm && !reduce) {
         /* calm: a still picture that comes alive only while its window is hovered or focused */
         const host = cv.closest(cv.dataset.calm) || cv.parentElement;

@@ -108,8 +108,15 @@
   const plateNo = () => ({ home: 'Fokosome', model: 'Model', analyze: 'Analyze', learn: 'Learn', about: 'About' })[area];
 
   /* ── plate for runtime pages: move the existing title, kicker and lead into a new plate ── */
-  function pagePlate() {
+  function pagePlate(tool) {
     const main = d.querySelector('main') || d.body;
+    if (tool && /^(symbolic|sciml)$/.test(d.body.dataset.lab || '')) {
+      /* a laboratory with its own layout: title and lead come from the registry, on every screen size */
+      const plate = el('section', 'at-plate');
+      plate.append(el('p', 'at-plate-no', plateNo()), el('h1', '', tool[0]), el('p', 'at-plate-lead', tool[2]));
+      main.querySelectorAll('h1').forEach((n) => { const h = el('h2', n.className, n.textContent); if (n.id) h.id = n.id; n.replaceWith(h); });
+      main.before(plate); motif(plate); return;
+    }
     const h1 = [...main.querySelectorAll('h1')].find((n) => visible(n) && !n.closest('[data-atlas-keep]')); if (!h1) return;
     const old = h1.parentElement;
     const plate = el('section', 'at-plate');
@@ -156,7 +163,7 @@
       params.onclick = () => set(drawer.hidden); close.onclick = () => set(false);
       d.addEventListener('click', (e) => { const b = e.target.closest('.fl-command button'); if (b && /^Inputs$/.test(b.textContent.trim())) { e.preventDefault(); e.stopImmediatePropagation(); set(true); } }, true);
     } else params.hidden = true;
-    const mirror = () => { const s = d.querySelector('.fl-command-status'); if (s) { status.textContent = s.textContent.trim() || 'Ready'; return true; } return false; };
+    const mirror = () => { const s = d.querySelector('.fl-command-status'); if (s) { status.textContent = d.body.classList.contains('foko-service-offline') ? 'Simulation service offline' : s.textContent.trim() || 'Ready'; return true; } return false; };
     if (!mirror()) { let n = 0; const iv = setInterval(() => { if (mirror() || ++n > 40) { clearInterval(iv); const s = d.querySelector('.fl-command-status'); if (s) new MutationObserver(mirror).observe(s, { childList: true, characterData: true, subtree: true }); } }, 150); }
     else new MutationObserver(mirror).observe(d.querySelector('.fl-command-status'), { childList: true, characterData: true, subtree: true });
   }
@@ -192,14 +199,14 @@
     if (d.body.dataset.atlasStatic) { d.body.dataset.atlasKind = 'static'; const p = d.querySelector('.at-plate'); if (p) motif(p); }
     else if (path === 'index.html' || path === 'plant-logic.html') d.body.dataset.atlasKind = 'home';
     else if (isLab) { d.body.dataset.atlasKind = 'lab'; studio(tool); }
-    else { d.body.dataset.atlasKind = 'page'; pagePlate(); }
+    else { d.body.dataset.atlasKind = 'page'; pagePlate(tool); }
     sheets();
     /* home: the wall of windows is the navigation; any [data-mosaic] link opens the overlay */
     const whenMosaic = (fn) => { if (root.FokoMosaic) return fn(); let n = 0; const iv = setInterval(() => { if (root.FokoMosaic || ++n > 80) { clearInterval(iv); if (root.FokoMosaic) fn(); } }, 60); };
     const slot = d.getElementById('atlasMosaic');
     if (slot) whenMosaic(() => { const wrap = el('div', 'hm-mosaic'); slot.replaceWith(wrap); root.FokoMosaic.mount(wrap); });
     d.addEventListener('click', (e) => { const a = e.target.closest('[data-mosaic]'); if (a && root.FokoMosaic) { e.preventDefault(); root.FokoMosaic.open(a.dataset.mosaic); } });
-    if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=4'); d.head.append(s); }
+    if (!d.querySelector('script[src*="shared/flow.js"]')) { const s = el('script'); s.src = href('shared/flow.js?v=5'); d.head.append(s); }
   }
   const ready = () => (d.querySelector('.foko-header') || !d.querySelector('script[src*="integration/shell.js"]'));
   if (ready()) boot(); else { let done = false; const go = () => { if (!done) { done = true; boot(); } }; root.addEventListener('foko:integrated-ready', go, { once: true }); setTimeout(go, 1500); }
