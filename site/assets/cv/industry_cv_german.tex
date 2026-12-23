@@ -1,62 +1,6 @@
 % !TEX TS-program = xelatex
 \documentclass[10pt]{article}
-\newcommand{\Updated}{Stand: 22. Dezember 2026}
-\usepackage{graphbook}\input{cv-common}
-\hyphenpenalty=10000 % no automatic English hyphenation in German text
-\renewcommand{\PageWord}{S.}
-\hypersetup{pdftitle={Lebenslauf: Dr. Chilperic Armel Foko Kuate}}
-\begin{document}
-\cvhead{Arbeitsnotizen · Lebenslauf}{Mechanistische Modellierung · Numerik · Datenanalyse}{Computational Scientist · Promotion}{\Email\Sep Düsseldorf, Deutschland}
-\section{Profil}
-Computational Scientist mit Promotion in quantitativer und theoretischer Biologie. Forschungserfahrung in mechanistischer Modellierung, nichtlinearer Dynamik und wissenschaftlicher Software. Ich entwickle mathematische Modelle und reproduzierbare Arbeitsabläufe, die Annahmen, Simulationen, Daten und Interpretation verbinden.\par
-\fact{Sprachen}{Französisch (Muttersprache), Englisch (gute berufliche Kenntnisse), Deutsch (B1; B2-Kurs laufend).}
-\section{Fachliche Schwerpunkte}
-\skill{Modellierung}{ODE-/DAE-Systeme, Enzymkinetik, stochastische Prozesse, Zellpopulationen}{Mechanistische Modelle, Gleichgewichte und Stabilität.}
-\skill{Analyse}{Parameterschätzung, Sensitivitäts- und Unsicherheitsanalyse}{Beschränkte und ableitungsfreie Optimierung, statistische Datenanalyse.}
-\skill{Software}{Python, NumPy/SciPy, SALib, CasADi/IPOPT, CMA-ES, Git, Linux, Jupyter}{Tests und Dokumentation; Erfahrung mit Julia, R, MATLAB und wissenschaftlichen JavaScript-Oberflächen.}
-\section{Berufliche Erfahrung}
-\entry{Wissenschaftlicher Mitarbeiter}{seit Okt. 2026}{Computational Cell Biology, Heinrich-Heine-Universität Düsseldorf}
-\begin{itemize}
-\item Mechanistische Modelle zum Zusammenhang von Pflanzenmerkmalen, Temperatur, Bodenwasser und photosynthetischem Kohlenstoffgewinn.
-\item Numerische Vergleiche: Welche physiologischen Annahmen bestimmen das simulierte Ergebnis?
-\end{itemize}
-\entry{Eigenständige Forschung und wissenschaftliche Softwareentwicklung}{Nov. 2025–Sep. 2026}{Düsseldorf, Deutschland}
-\begin{itemize}
-\item Entwicklung von Fokosome (früher FokoLab), einer browserbasierten Umgebung für eigene mathematische Modelle, Simulation und Datenanalyse.
-\item Öffentliche Forschungsrepositorien mit modularem Code, ausführbaren Beispielen, Tests und Anleitungen.
-\end{itemize}
-\entry{Postdoktorand}{Nov. 2022–Okt. 2025}{CEPLAS / Computational Cell Biology, Heinrich-Heine-Universität Düsseldorf}
-\begin{itemize}
-\item Gekoppeltes Blattmodell für Kohlenstoffaufnahme, Energiebilanz, Stomata und Wasserversorgung (Gruppe Martin J. Lercher).
-\item Simulation, Optimierung und Sensitivitätsanalyse mit Python und CasADi/IPOPT entlang des C3–C4-Kontinuums.
-\item Zusammenarbeit mit experimentell Forschenden; Betreuung von zwei MSc- und zwei BSc-Projekten.
-\end{itemize}
-\entry{Marie-Skłodowska-Curie-Doktorand}{Aug. 2019–Aug. 2022}{PoLiMeR ITN, Heinrich-Heine-Universität Düsseldorf}
-\begin{itemize}
-\item ODE-Modell des hepatischen Fettsäurestoffwechsels mit vier Pools; Bedingungen für mehrere Gleichgewichte und lokale Stabilität.
-\item Anpassung eines kinetischen Synthesemodells an drei gemessene Zeitverläufe.
-\item Übersichtsartikel zur Enzymkinetik als Erstautor; Mitautor einer Arbeit zu differenzierbaren Stoffwechselmodellen.
-\end{itemize}
-\entry{Research Fellow}{Nov. 2017–März 2019}{African Institute for Mathematical Sciences, Kamerun und Ruanda}
-\begin{itemize}
-\item Deterministische und stochastische Modelle der T-Zell-Proliferation; Lehre in Mathematik und wissenschaftlichem Rechnen.
-\end{itemize}
-\section{Ausgewählte Projekte}
-\evidence{Fokosome, wissenschaftliche Anwendung}{Verbundene Labore für Simulation, Optimierung, Sensitivität, Parameterschätzung und Statistik; eigene Modelle und reproduzierbare Exporte.}{\href{https://chilperic.github.io/chilperic_ode_solver/site/}{Webanwendung}; \gh{chilperic_ode_solver}{Quellcode}.}
-\evidence{Pflanzen–Umwelt-Modellierung}{Biochemisch-thermisch-hydraulischer Ansatz zur photosynthetischen Anpassung mit reproduzierbaren Szenarien.}{\gh{photosynthesis-climate-adaptation-model}{Forschungssoftware}; gemeinsame Forschung.}
-\evidence{Stoffwechsel- und Zellpopulationsmodelle}{Fettsäurekinetik, nichtlineare Stoffwechseldynamik, Verzweigungsprozesse und Modelle von Zellteilungsdaten.}{\gh{fatty-acid-denovo-synthesis-model}{Synthese}; \gh{fatty-acid-metabolism-bistability}{Bistabilität}; \gh{tcell-proliferation-models}{T-Zellen}.}
-\section{Ausbildung}
-\entry{Promotion (PhD), Quantitative und Theoretische Biologie}{2019–2023}{Heinrich-Heine-Universität Düsseldorf; Abschluss am 7. März 2023}
-\entry{Master, Mathematik und grundlegende Anwendungen}{2017–2019}{Universität Yaoundé I, Kamerun; Schwerpunkt Modellierung}
-\entry{MSc, Mathematical Sciences (mit Auszeichnung)}{2015–2016}{AIMS Ghana / University of Cape Coast, Ghana}
-\entry{BSc, Mathematik}{2009–2012}{Universität Douala, Kamerun}
-\entry{Baccalauréat}{2009}{Collège La Confiance, Bafoussam, Kamerun}
-\section{Veröffentlichungen}
-\begin{itemize}
-\item \textbf{Foko Kuate, C. A.}, Ebenhöh, O., Bakker, B. M. und Raguin, A. (2023). Kinetic data for modeling the dynamics of the enzymes involved in animal fatty acid synthesis. \textit{Bioscience Reports} 43(7), BSR20222496. \doi{10.1042/BSR20222496}.
-\item Wilken, S. E. et al., mit \textbf{Foko Kuate, C. A.} (2022). Interrogating the effect of enzyme kinetics on metabolism using differentiable constraint-based models. \textit{Metabolic Engineering} 74, 72–82. \doi{10.1016/j.ymben.2022.09.002}.
-\item Dourado, H., \textbf{Foko Kuate, C. A.}, Liebermeister, W. und Lercher, M. J. (2025). Growth Mechanics and the emergence of metabolic oscillations in growing cells. \textit{bioRxiv}, Preprint. \doi{10.1101/2025.06.24.661369}.
-\end{itemize}
-\section{Lehre und Weiterbildung}
-Über 200 Lehr- und Übungsstunden. Weiterbildung in KI-Engineering und Machine Learning laufend.\par
-\end{document}
+\newcommand{\Updated}{Dezember 2026}
+\usepackage{notebookcv}
+\hypersetup{pdftitle={Lebenslauf: Dr. Chilperic Armel Foko Kuate, computational scientist}}
+\input{cv-german}

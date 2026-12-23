@@ -3,9 +3,9 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const SUBJECT = { water: ['Plant water & energy', '#1f8a8a'], metabolism: ['Metabolism & enzymes', '#c27a00'], control: ['Control', '#c2367f'], dynamics: ['Dynamics', '#1f7fd1'] };
-  const ORDER = ['water', 'metabolism', 'control', 'dynamics'];
-  const STATUS = { constant: 'physical constant', measured: 'measured', fitted: 'fitted to data', borrowed: 'from the literature', assumed: 'assumed (illustrative)' };
+  const SUBJECT = { research: ['From my own research', '#14945a'], water: ['Plant water & energy', '#1f8a8a'], metabolism: ['Metabolism & enzymes', '#c27a00'], control: ['Control', '#c2367f'], dynamics: ['Dynamics', '#1f7fd1'] };
+  const ORDER = ['research', 'water', 'metabolism', 'control', 'dynamics'];
+  const STATUS = { constant: 'physical constant', measured: 'measured', fitted: 'fitted to data', borrowed: 'from the literature', thesis: 'reported in my thesis', assumed: 'assumed (illustrative)' };
   let card, question = 'simulate', overrides = {}, last = null;
 
   function ready(fn) { const need = ['math', 'FokoODECore', 'FokoSteadyCore', 'FokoSensitivityCore', 'FokoStudioCompute', 'FokoModelCards', 'FokoAsk']; let n = 0; const go = () => { if (need.every((k) => window[k])) fn(); else if (++n < 200) setTimeout(go, 50); else $('askStatus').textContent = 'A computing module did not load: ' + need.filter((k) => !window[k]).join(', '); }; go(); }
@@ -42,7 +42,10 @@
     });
     t.append(tb); $('askParams').replaceChildren(t);
     $('askSources').textContent = card.sources + ' Checks this model should pass: ' + card.checks.join(' ');
-    setQuestion(question, true);
+    if (card.project) { const l = el('a', '', 'Project page'); l.href = card.project; const m = el('a', '', 'Full laboratory'); m.href = card.lab; $('askSources').append(' ', l, ' · ', m); }
+    document.querySelector('.ask-questions [data-q=steady]').hidden = !!card.steadyOff;
+    document.querySelector('.ask-questions [data-q=sensitivity]').hidden = !!card.sensitivityOff;
+    setQuestion((card.steadyOff && question === 'steady') || (card.sensitivityOff && question === 'sensitivity') ? 'simulate' : question, true);
   }
   function setQuestion(q, quiet) {
     question = q; document.querySelectorAll('.ask-questions [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.q === q)));

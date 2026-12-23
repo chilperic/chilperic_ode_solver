@@ -3,7 +3,8 @@
     python3 tools/build_cvs.py                      # needs xelatex and pdfinfo
     python3 tools/build_cvs.py --personal PATH      # also refresh assets/cv in chilperic.github.io
 
-One style (graphbook.sty) and one set of shared facts (cv-common.tex) feed all editions.
+One style (notebookcv.sty) and one text per language (cv-english.tex, cv-german.tex) feed all editions.
+scales.pdf is drawn by strip() in chilperic.github.io/tools/ink.py.
 """
 import hashlib
 import json
@@ -18,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site/cv/sources"
 EDITIONS = ["industry_cv", "industry_cv_with_photo", "academic_cv", "academic_cv_with_photo",
             "industry_cv_german", "industry_cv_german_with_photo"]
-SUPPORT = ["graphbook.sty", "cv-common.tex", "profile_photo.png"]
-UPDATED = "2026-12-22"
+SUPPORT = ["notebookcv.sty", "cv-english.tex", "cv-german.tex", "scales.pdf", "profile_photo.png"]
+UPDATED = "2026-12-23"
 
 
 def compile_tex(name, out):
@@ -56,6 +57,8 @@ def main():
         rec["updated"], rec["editions"] = UPDATED, []
         rec["shared_sources_sha256"] = {f: sha(SRC / f) for f in SUPPORT}
         flat = ROOT / "site/assets/cv"
+        for old in flat.glob("*.*"):
+            old.unlink()
         for n in EDITIONS:
             pdf = compile_tex(n, t)
             shutil.copy(pdf, ROOT / "site/cv")
@@ -71,11 +74,9 @@ def main():
             shutil.copytree(ROOT / "site" / d, ROOT / "docs" / d)
         if "--personal" in sys.argv:
             dst = Path(sys.argv[sys.argv.index("--personal") + 1]) / "assets/cv"
-            pdf = compile_tex("professional_cv", t)
-            shutil.copy(pdf, dst)
-            shutil.copy(SRC / "professional_cv.tex", dst)
-            copy_support(dst)
-            print("professional_cv", pages(pdf), "pages")
+            shutil.rmtree(dst)  # only the old public address remains; cv.html links to the editions above
+            dst.mkdir()
+            shutil.copy(t / "industry_cv_with_photo.pdf", dst / "professional_cv.pdf")
 
 
 if __name__ == "__main__":

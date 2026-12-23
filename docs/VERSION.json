@@ -1,10 +1,10 @@
 {
-  "version": "81.1.0",
-  "release": "Smaller headings, Fokosome identity page, clearer notice when the simulation service is offline",
-  "built": "2026-12-22",
+  "version": "82.0.0",
+  "release": "Rebuilt from zero: draw your guess, then ask the model. Four pages, 22 models, earlier laboratories kept",
+  "built": "2026-12-23",
   "baseline_commit": "607951a",
   "legacy_branch": "legacy/80.1.0-user-approved",
   "distribution": "GitHub Pages",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "verification": "science-80.7.json"
 }

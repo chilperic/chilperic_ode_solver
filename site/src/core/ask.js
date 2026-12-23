@@ -53,9 +53,9 @@
     const n = card.states.length; const rnd = mulberry32(opts.seed || 7);
     const y0 = card.states.map((s) => s.y0);
     const starts = [y0.slice()];
-    try { const sim = simulate(card, { params: opts.params, points: 50 }); starts.push(sim.result.Y.map((r) => r[r.length - 1])); } catch (_e) { /* a failed run only removes one start */ }
+    try { const sim = simulate(card, { params: opts.params, points: 50 }); [49, 8, 16, 24, 32, 40].forEach((i) => starts.push(sim.result.Y.map((r) => r[i]))); } catch (_e) { /* a failed run only removes one start */ }
     const scale = y0.map((v) => Math.max(1, Math.abs(v)));
-    for (let k = 0; k < (opts.starts || 24); k += 1) starts.push(scale.map((s) => s * Math.pow(10, -2 + 2.6 * rnd())));
+    for (let k = 0; k < (opts.starts || 24); k += 1) starts.push(scale.map((s) => { const v = s * Math.pow(10, -2 + 2.6 * rnd()); return card.signed && rnd() < 0.5 ? -v : v; }));
     const residual = (x) => rhs(tEval, x, params);
     const out = ST.solveMultiStart({ residual, starts, tolerance: 1e-10, maxIterations: 200, rootTolerance: 1e-6 });
     const solutions = out.uniqueSolutions.map((r) => {
