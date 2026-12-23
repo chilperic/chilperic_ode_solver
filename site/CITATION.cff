@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "FokoLab: Scientific Modelling, Analysis and Visualisation"
+title: "FokoLab: draw your guess, then ask the model"
 message: "Please cite FokoLab and the applicable model and method references when using this software in research."
 type: software
 authors:
@@ -7,8 +7,8 @@ authors:
     given-names: "Chilperic Armel"
 repository-code: "https://github.com/chilperic/chilperic_ode_solver"
 url: "https://chilperic.github.io/chilperic_ode_solver/"
-version: "80.2.0"
-date-released: "2026-10-05"
+version: "83.0.0"
+date-released: "2026-12-23"
 keywords:
   - mechanistic modelling
   - computational biology

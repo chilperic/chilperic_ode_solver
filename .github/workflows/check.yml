@@ -1,0 +1,48 @@
+name: Check FokoLab
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  numbers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: npm test
+  pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Install a browser outside the repository
+        run: |
+          mkdir -p "$RUNNER_TEMP/b" && cd "$RUNNER_TEMP/b" && npm init -y >/dev/null && npm install playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Every model, page, link and old address
+        run: |
+          python3 -m http.server 8941 >/dev/null 2>&1 &
+          sleep 1
+          NODE_PATH="$RUNNER_TEMP/b/node_modules" node tests/app-browser.mjs
+  published:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Published files equal this commit
+        run: |
+          base=https://chilperic.github.io/chilperic_ode_solver
+          files="$(git ls-files '*.html' app site/src site/VERSION.json site/cv/*.pdf site/assets/brand)"
+          for try in $(seq 20); do
+            bad=""
+            for f in $files; do curl -sfL "$base/$f?check=$GITHUB_SHA-$try" | cmp -s - "$f" || bad="$bad $f"; [ -n "$bad" ] && [ "$try" -lt 20 ] && break; done
+            [ -z "$bad" ] && echo "all published files match" && exit 0
+            sleep 20
+          done
+          echo "not matching:$bad"; exit 1

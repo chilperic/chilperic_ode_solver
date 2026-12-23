@@ -56,7 +56,7 @@
 
   function side() {
     const box = $('side'); box.replaceChildren(el('h2', '', 'Change something'));
-    if (special) { special.side(box); return; }
+    if (special) { special.side(box, q); return; }
     const outs = card.states.filter((s) => !/^EC\d|^En/.test(s.id)); if (q === 'scan') { box.append(choice('What if this changes…', Object.keys(card.params).filter((k) => card.params[k].max > card.params[k].min).map((k) => [k, label(k)]), scanKey, (v) => { scanKey = v; go(); })); }
     if (outs.length > 1 && q !== 'fit') box.append(choice(q === 'time' ? 'Show' : 'Follow', (q === 'time' ? [['', 'main quantities']] : []).concat(outs.map((s) => [s.id, s.name])), out || (q === 'time' ? '' : defaults()[0]), (v) => { out = v; go(); }));
     M.main.filter((s) => q !== 'scan' || s[0] !== scanKey).forEach(([k, lab, lo, hi, step]) => box.append(slider({ key: k, label: lab, lo, hi, step, unit: card.params[k].unit, value: params[k] != null ? params[k] : card.params[k].value, on: (v) => { params[k] = v; later(M.slow || q === 'matters' || q === 'scan' ? 350 : 60); } })));
@@ -96,7 +96,7 @@
   function address() { const u = new URLSearchParams(); if (M.own) u.set('own', '1'); else u.set('m', M.id); if (q && q !== (special ? Object.keys(special.asks)[0] : first())) u.set('q', q); Object.entries(params).forEach(([k, v]) => u.set(k, +Number(v).toPrecision(6))); Object.entries(y0).forEach(([k, v]) => u.set(k + '.0', v)); if (t1) u.set('time', t1); if (q === 'scan' && scanKey !== M.scan) u.set('if', scanKey); if (out) u.set('show', out); history.replaceState(null, '', '?' + u + (M.own ? '#' + encodeURIComponent(ownText) : '')); }
   const first = () => M.first || M.q[0];
   function go() {
-    clearTimeout(timer); address(); $('extra').replaceChildren(); if (special) { $('guessbar').hidden = true; special.draw(); return; }
+    clearTimeout(timer); address(); $('extra').replaceChildren(); if (special) { $('guessbar').hidden = true; special.draw(q); return; }
     const o = { params, y0, t1, outputs: out ? [out] : defaults() }; if (q === 'scan') { o.key = scanKey; if (scanKey === M.scan && M.scanSpan) o.span = M.scanSpan; else { const s = M.main.find((x) => x[0] === scanKey); if (s) o.span = [Math.max(s[2], s[2] === 0 ? s[3] * 1e-3 : s[2]), s[3]]; } if (!out && M.scanOut) o.outputs = [M.scanOut]; }
     if (q === 'fit') { const D = readData(); if (!D.t.length) { $('plot').innerHTML = ''; $('plot').classList.remove('busy'); $('answer').classList.remove('bad'); $('answer').textContent = 'Paste your measurements, choose which values to estimate, then compare. Nothing leaves your computer.'; $('checked').hidden = true; return; } o.data = D; o.keys = fitKeys; }
     if (M.slow || q === 'scan' || q === 'matters') { $('answer').classList.remove('bad'); if (!last || M.slow) $('answer').textContent = 'Calculating… this one takes a few seconds.'; } ask(q, o);
@@ -150,6 +150,7 @@
         eqs: 'du/dt = spreading of u − u·v² + feed·(1 − u)<br>dv/dt = slower spreading of v + u·v² − (feed + loss)·v', sources: 'Gray–Scott reaction; pattern types after Pearson (1993), Science 261, 189. The idea that spreading can create pattern goes back to Turing (1952).' };
     },
   };
+  Object.assign(SP, window.FokoKinds({ params, slider, choice, el, say, plotBox, pageCanvas, later, go: () => go(), side: () => side(), keep: (d) => { last = d; }, begin: (t) => { $('answer').classList.remove('bad'); $('answer').textContent = t; $('checked').hidden = true; $('csv').hidden = true; } }));
 
   /* ── own model ── */
   function own() {

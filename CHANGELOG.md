@@ -1,3 +1,11 @@
+## 83.0.0 — 23 December 2026
+
+- The laboratories from before December 2026 are no longer published. Every old address forwards to its successor. The old version is on the branch `legacy/82.1.0`.
+- Eight new experiments: season, ball of cells, contacts, town, boom and bust, climbers, matrix, fern.
+- New page `data.html`: four questions about your own table. New page `book.html`.
+- New logo with living cells.
+- Tests: the browser tests of the old laboratories went with them; `tests/app-browser.mjs`, `tests/app-more.mjs` and `tests/app-data.mjs` cover the new pages. The numerical tests are unchanged.
+
 ## Design refresh — 21 December 2026
 
 Visual redesign only; no model, solver, example or export code changed.

@@ -1,10 +1,8 @@
 {
-  "version": "82.1.0",
-  "release": "The name is FokoLab, with a new hand-written logo",
+  "version": "83.0.0",
+  "release": "The old laboratories are gone: 30 models, a page for your own numbers and a new logo",
   "built": "2026-12-23",
-  "baseline_commit": "607951a",
-  "legacy_branch": "legacy/80.1.0-user-approved",
+  "legacy_branch": "legacy/82.1.0",
   "distribution": "GitHub Pages",
-  "updated": "2026-12-23",
-  "verification": "science-80.7.json"
+  "updated": "2026-12-23"
 }
