@@ -1,4 +1,4 @@
-/* Fokosome live research-model hero. The trace is computed on page load by FokoODECore. */
+/* FokoLab live research-model hero. The trace is computed on page load by FokoODECore. */
 (function (root) {
   'use strict';
 

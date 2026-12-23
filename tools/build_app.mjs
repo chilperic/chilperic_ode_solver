@@ -1,4 +1,4 @@
-// Builds the Fokosome pages (index, models, run, about) and the model thumbnails.
+// Builds the FokoLab pages (index, models, run, about) and the model thumbnails.
 //   node tools/build_app.mjs            pages only
 //   node tools/build_app.mjs --tiles    also redraw app/tiles/*.svg by running every model
 import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';import crypto from 'node:crypto';import {build as guesses} from './guesses.mjs';
@@ -12,18 +12,18 @@ const page=(file,title,desc,body,scripts='')=>{const nav=NAV.map(([h,t])=>`<a hr
 fs.writeFileSync(J(file),`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
-<link rel="icon" href="site/assets/brand/fokosome-icon.svg" type="image/svg+xml"><link rel="preload" href="app/fonts/Caveat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="site/assets/brand/fokolab-ink-icon.svg" type="image/svg+xml"><link rel="preload" href="app/fonts/Caveat-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="https://chilperic.github.io/chilperic_ode_solver/app/card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="app/notebook.css?v=${V}"><link rel="stylesheet" href="app/app.css?v=${V}">${scripts.replace(/src="([^"?]+)"/g,`src="$1?v=${V}"`)}
 </head><body><a class="skip" href="#main">Skip to content</a>
-<header class="bar wrap"><a class="logo" href="index.html" aria-label="Fokosome, start page"><img src="site/assets/brand/fokosome-word-light.svg" alt="Fokosome"></a><nav aria-label="Main">${nav}</nav></header>
+<header class="bar wrap"><a class="logo" href="index.html" aria-label="FokoLab, start page"><img src="site/assets/brand/fokolab-ink.svg?v=2" alt="FokoLab"></a><nav aria-label="Main">${nav}</nav></header>
 <main id="main" class="sheet">${body}</main>
 <footer class="foot"><div class="wrap"><span>Made by <a href="https://chilperic.github.io/">Chilperic Foko Kuate</a></span><a href="https://github.com/chilperic/chilperic_ode_solver">Source code</a><a href="about.html#limits">How far to trust it</a><a href="about.html#earlier">Earlier laboratories</a></div></footer>
 </body></html>
 `);};
 const tile=(m)=>`<a class="tile" href="run.html?m=${m.id}" data-group="${m.group}" data-find="${esc((m.name+' '+m.ask+' '+C.GROUPS[m.group][0]).toLowerCase())}"><span class="pic paper"><img src="app/tiles/${m.id}.svg?v=${V}" alt="" loading="lazy" width="320" height="180"></span><b>${m.ask}</b><span class="n">${m.name}</span></a>`;
 const by=(ids)=>ids.map(i=>tile(C.byId(i))).join('');
-page('index.html','Fokosome · draw your guess, then ask the model','Draw what you think will happen. Then let a model of an epidemic, a leaf, a gene or a liver answer. Free, in your browser.',`
+page('index.html','FokoLab · draw your guess, then ask the model','Draw what you think will happen. Then let a model of an epidemic, a leaf, a gene or a liver answer. Free, in your browser.',`
 <section class="wrap top"><h1>Draw your guess. <mark>Then ask the model.</mark></h1><p class="lead">Eight questions about living things. Your first idea will often be wrong, and that is where it gets interesting.</p></section>
 <section class="wrap board" aria-label="Guess"><div class="card q"><div class="deck" id="deck" role="group" aria-label="Questions"></div><h2 id="q-ask" tabindex="-1">&nbsp;</h2><p id="q-set"></p></div><div class="sheetbox paper" id="sheet"></div>
 <div class="card a"><div id="before"><p class="btns"><button type="button" class="btn" id="show" disabled>Show what happens</button><button type="button" class="textlink" id="clear" hidden>Clear my line</button></p><p class="small"><button type="button" class="textlink small" id="skip">Show it without guessing</button></p></div>
@@ -36,10 +36,10 @@ dy/dt = s*y*(1 - y - b*x)
 r = 1
 a = 0.6 [0, 2]</pre></div></section>
 `,`<script defer src="app/plot.js"></script><script defer src="app/guess.js"></script><script defer src="app/home.js"></script>`);
-page('models.html','Models · Fokosome',`${C.MODELS.length} models of plants, metabolism, cells, populations and motion, each opened by one question.`,`
+page('models.html','Models · FokoLab',`${C.MODELS.length} models of plants, metabolism, cells, populations and motion, each opened by one question.`,`
 <div class="wrap" style="padding-top:30px"><h1>What would you like to know?</h1><div class="filters" id="filters" role="group" aria-label="Subject"><button type="button" aria-pressed="true" data-g="">All</button>${Object.entries(C.GROUPS).map(([k,[t]])=>`<button type="button" aria-pressed="false" data-g="${k}">${esc(t)}</button>`).join('')}<input type="search" id="find" placeholder="Search" aria-label="Search the models" style="margin-left:auto"></div>
 <div class="tiles" id="tiles">${C.MODELS.map(tile).join('')}</div><p id="none" hidden>No model matches. <a href="run.html?own=1">Write your own</a>.</p></div>`,`<script defer src="app/models.js"></script>`);
-page('run.html','Run a model · Fokosome','Ask one model several questions: what happens, where it settles, what if, what matters most, and whether it matches your data.',`
+page('run.html','Run a model · FokoLab','Ask one model several questions: what happens, where it settles, what if, what matters most, and whether it matches your data.',`
 <div class="wrap"><div class="run-head"><p class="back"><a id="group" href="models.html">All models</a> <span class="quiet" id="where"></span></p><h1 id="title">Your own model</h1><p class="quiet" id="intro" hidden></p></div>
 <div id="own" hidden style="margin-top:14px"><textarea class="editor paper" id="editor" spellcheck="false" aria-label="Your model: one equation or value per line" aria-describedby="own-msg"></textarea><p style="margin:4px 0"><span id="own-msg" role="alert" style="color:var(--red)"></span></p><p class="small quiet" style="margin:0">One equation or value per line. <code>[0, 2]</code> sets the range of a slider, <code>#</code> starts a note. Your model stays in this browser. <button type="button" class="textlink small" id="own-new">Start with a blank model</button></p></div>
 <div class="asks" id="asks" role="group" aria-label="Question"></div>
@@ -47,7 +47,7 @@ page('run.html','Run a model · Fokosome','Ask one model several questions: what
 <div class="more"><details><summary>How it works</summary><div class="eq paper" id="eqs"></div><div id="vals-box" class="scroll"><p class="small quiet">Every value can be changed here.</p><div id="values"></div></div><p class="small quiet" id="sources" style="margin-top:14px"></p><p id="mine-row"><a id="mine" hidden>This model comes from my research. Read the project.</a></p></details>
 <details><summary>Take it with you</summary><div class="take"><button type="button" class="btn line" id="link">Copy link</button><button type="button" class="btn line" id="pic">Picture</button><button type="button" class="btn line" id="csv">Numbers (CSV)</button><button type="button" class="btn line" id="py" hidden>Python script</button><a class="btn line" id="pyfile" hidden download>Python version</a></div></details></div>
 <p id="next-row" style="margin-top:26px">Next question: <a id="next"></a></p></div>`,`<script defer src="site/assets/vendor/mathjs/math-15.2.0.js"></script><script defer src="site/src/models/model-cards.js"></script><script defer src="site/src/core/leaf-c3c4.js"></script><script defer src="app/catalog.js"></script><script defer src="app/special.js"></script><script defer src="app/ops.js"></script><script defer src="app/plot.js"></script><script defer src="app/guess.js"></script><script defer src="app/run.js"></script>`);
-page('about.html','About · Fokosome','What Fokosome is for, how far to trust it, who made it and how to cite it.',`<div class="wrap" style="padding-top:30px"><div class="read">${ABOUT(version)}</div></div>`);
+page('about.html','About · FokoLab','What FokoLab is for, how far to trust it, who made it and how to cite it.',`<div class="wrap" style="padding-top:30px"><div class="read">${ABOUT(version)}</div></div>`);
 console.log('pages built, asset key',V);
 if(process.argv.includes('--tiles'))await tiles();
 

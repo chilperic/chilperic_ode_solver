@@ -1,4 +1,4 @@
-/* Fokosome browser-scale sensitivity core.
+/* FokoLab browser-scale sensitivity core.
  * Pure, DOM-free estimators around deterministic scalar/vector evaluators.
  * Browser: window.FokoSensitivityCore. Node: require(...).
  */

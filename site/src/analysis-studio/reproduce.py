@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce an exported Fokosome scientific analysis independently in Python.
+"""Reproduce an exported FokoLab scientific analysis independently in Python.
 Requires Python 3.10+, numpy, scipy, matplotlib (pip install numpy scipy matplotlib).
 No JavaScript kernel or network calls are used. The selected table and complete
 source provenance are embedded below. Biological validation is not implied.
@@ -239,6 +239,6 @@ def main():
         for g in result['groups']:ax.step([0]+[r['time'] for r in g['rows']],[1]+[r['survival'] for r in g['rows']],where='post',label=g['name'])
         ax.set_xlabel(columns[yi]);ax.set_ylabel('Event-free probability');ax.legend()
     elif len(y):ax.hist(y,bins='auto');ax.set_xlabel(columns[yi]);ax.set_ylabel('Count')
-    ax.set_title('Fokosome · '+m);fig.tight_layout();fig.savefig('fokolab_python_figure.svg');fig.savefig('fokolab_python_figure.png',dpi=180)
+    ax.set_title('FokoLab · '+m);fig.tight_layout();fig.savefig('fokolab_python_figure.svg');fig.savefig('fokolab_python_figure.png',dpi=180)
 
 if __name__=='__main__':main()

@@ -1,4 +1,4 @@
-/* Fokosome CMA-ES numerical core — pure, DOM-free, seeded ask/tell strategy.
+/* FokoLab CMA-ES numerical core — pure, DOM-free, seeded ask/tell strategy.
  *
  * The strategy operates in a normalized [0, 1]^n coordinate system so that
  * heterogeneous user bounds do not silently dominate covariance adaptation.

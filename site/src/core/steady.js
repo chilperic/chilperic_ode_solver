@@ -1,4 +1,4 @@
-/* Fokosome steady-state numerical core.
+/* FokoLab steady-state numerical core.
  * Pure numerical functions only: no DOM, storage, plotting, or network access.
  */
 (function (root, factory) {

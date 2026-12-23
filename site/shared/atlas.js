@@ -1,4 +1,4 @@
-/* Fokosome Atlas page architecture (Dec 2026). Runs after the integration shell, which still
+/* FokoLab Atlas page architecture (Dec 2026). Runs after the integration shell, which still
    provides search, the lab switcher and the profile dialogs; this file replaces how pages
    are framed: a left spine, a plate at the top of every page, and a studio for every lab.
    No scientific code, input or output is changed; lab controls are moved, not rebuilt. */
@@ -81,9 +81,9 @@
   /* ── spine ── */
   /* ── top bar: no list navigation; every destination opens as a wall of live windows (shared/mosaic.js) ── */
   function spine() {
-    const s = el('nav', 'at-spine at-top'); s.setAttribute('aria-label', 'Fokosome');
+    const s = el('nav', 'at-spine at-top'); s.setAttribute('aria-label', 'FokoLab');
     const brand = el('a', 'at-brand'); brand.href = href('index.html');
-    const img = el('img'); img.src = href('assets/brand/fokosome-word.svg?v=81.0.0'); img.alt = 'Fokosome'; brand.append(img);
+    const img = el('img'); img.src = href('assets/brand/fokolab-ink-dark.svg?v=1'); img.alt = 'FokoLab'; brand.append(img);
     const open = (k) => () => { if (root.FokoMosaic) root.FokoMosaic.open(k); };
     const labs = el('button', 'at-labs'); labs.type = 'button'; labs.setAttribute('aria-haspopup', 'dialog');
     const ic = el('span', 'at-labs-ic'); for (let i = 0; i < 9; i++) ic.append(el('i')); labs.append(ic, el('span', '', 'Laboratories')); labs.onclick = open('all');
@@ -105,7 +105,7 @@
 
 
   const visible = (n) => n && n.offsetParent !== null;
-  const plateNo = () => ({ home: 'Fokosome', model: 'Model', analyze: 'Analyze', learn: 'Learn', about: 'About' })[area];
+  const plateNo = () => ({ home: 'FokoLab', model: 'Model', analyze: 'Analyze', learn: 'Learn', about: 'About' })[area];
 
   /* ── plate for runtime pages: move the existing title, kicker and lead into a new plate ── */
   function pagePlate(tool) {
@@ -211,5 +211,5 @@
   const ready = () => (d.querySelector('.foko-header') || !d.querySelector('script[src*="integration/shell.js"]'));
   if (ready()) boot(); else { let done = false; const go = () => { if (!done) { done = true; boot(); } }; root.addEventListener('foko:integrated-ready', go, { once: true }); setTimeout(go, 1500); }
 })(window);
-/* earlier laboratories point to the new Fokosome */
-(function () { const s = document.querySelector('script[src*="shared/atlas.js"]'); if (!s || /earlier-notice/.test(document.body && document.body.className)) return; const up = s.getAttribute('src').replace(/shared\/atlas\.js.*$/, ''); const add = () => { const d = document.createElement('div'); d.setAttribute('role', 'note'); d.style.cssText = 'background:#ffef9f;color:#192c3a;font:15px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;text-align:center;position:relative;z-index:5'; d.innerHTML = 'This is an earlier laboratory. <a style="color:#234b7a;text-decoration:underline" href="' + up + '../index.html">Go to the new Fokosome</a>'; const nav = document.querySelector('.at-spine'); if (nav) nav.after(d); else document.body.prepend(d); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(add, 0)); else setTimeout(add, 0); }());
+/* earlier laboratories point to the new FokoLab */
+(function () { const s = document.querySelector('script[src*="shared/atlas.js"]'); if (!s || /earlier-notice/.test(document.body && document.body.className)) return; const up = s.getAttribute('src').replace(/shared\/atlas\.js.*$/, ''); const add = () => { const d = document.createElement('div'); d.setAttribute('role', 'note'); d.style.cssText = 'background:#ffef9f;color:#192c3a;font:15px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;text-align:center;position:relative;z-index:5'; d.innerHTML = 'This is an earlier laboratory. <a style="color:#234b7a;text-decoration:underline" href="' + up + '../index.html">Go to the new FokoLab</a>'; const nav = document.querySelector('.at-spine'); if (nav) nav.after(d); else document.body.prepend(d); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(add, 0)); else setTimeout(add, 0); }());

@@ -1,4 +1,4 @@
-/* The notebook: one look for Fokosome, the personal site and the CVs. Paper, ink, a red margin line, a yellow marker. */
+/* The notebook: one look for FokoLab, the personal site and the CVs. Paper, ink, a red margin line, a yellow marker. */
 @font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(fonts/Caveat-Bold.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/Nunito-Regular.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/Nunito-Bold.woff2) format("woff2")}
@@ -18,7 +18,7 @@ mark,.mk{background:linear-gradient(transparent 12%,var(--mark) 12% 88%,transpar
 .wrap{max-width:calc(var(--w) + 48px);margin:0 auto;padding:0 24px}
 /* red margin line runs down the page beside the text */
 @media (min-width:1220px){.sheet{position:relative}.sheet::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - var(--w)/2 - 28px);width:1.5px;background:var(--margin);opacity:.65}}
-.bar{display:flex;align-items:center;gap:28px;height:64px}.bar .logo{display:flex;align-items:center;margin-right:auto;text-decoration:none;color:var(--ink)}.bar .logo img{height:30px;width:auto;display:block}
+.bar{display:flex;align-items:center;gap:28px;height:64px}.bar .logo{display:flex;align-items:center;margin-right:auto;text-decoration:none;color:var(--ink)}.bar .logo img{height:47px;width:auto;display:block}
 .bar nav{display:flex;gap:24px}.bar nav a{color:var(--ink);text-decoration:none;padding:6px 0;font-size:15.5px}.bar nav a:hover{text-decoration:underline}.bar nav a[aria-current]{background:linear-gradient(transparent 55%,var(--mark) 55% 92%,transparent 92%)}
 .paper{background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;border:1px solid var(--rule);border-radius:4px}
 .btn{display:inline-block;font:700 15.5px var(--text);color:#fff;background:var(--blue);border:1.5px solid var(--blue);border-radius:6px;padding:9px 18px;text-decoration:none;cursor:pointer}.btn:hover{background:#1a3a61}

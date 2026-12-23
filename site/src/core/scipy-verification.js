@@ -1,4 +1,4 @@
-/* Fokosome v72.24 SciPy verification comparison core. */
+/* FokoLab v72.24 SciPy verification comparison core. */
 (function(root){
   'use strict';
   function assert(cond,msg){if(!cond)throw new Error(msg);}

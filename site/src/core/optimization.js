@@ -1,4 +1,4 @@
-/* Fokosome optimization numerical core — pure, DOM-free, testable.
+/* FokoLab optimization numerical core — pure, DOM-free, testable.
  * Scope: small bounded continuous nonlinear programs with optional inequality
  * g(x) <= 0 and equality h(x) = 0 constraints. Constraints are handled by a
  * quadratic penalty during search and independently checked against a declared

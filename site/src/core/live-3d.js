@@ -1,4 +1,4 @@
-/* Fokosome live 3D scientific view builders.
+/* FokoLab live 3D scientific view builders.
  * Pure specification helpers: workspaces own playback; the shared plot lifecycle owns rendering.
  */
 (function (root) {

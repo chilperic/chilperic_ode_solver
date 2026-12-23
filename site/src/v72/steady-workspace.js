@@ -1,4 +1,4 @@
-/* Fokosome v72.1 Steady-State workspace.
+/* FokoLab v72.1 Steady-State workspace.
  * Authored DOM controller and Plotly adapter for the pure FokoSteadyCore.
  * It does not move or reconstruct page structure after load.
  */
@@ -1121,7 +1121,7 @@
   function pythonExport() {
     const names = state.model.vars.map(function (entry) { return entry[0]; });
     const guesses = state.model.vars.map(function (entry) { return Number(entry[1]); });
-    return `# Fokosome v72.1 Steady-State validation export\n# Browser results are exploratory. Validate residuals, conditioning, and branches locally.\nimport numpy as np\nfrom scipy.optimize import root\n\nvariables = ${JSON.stringify(names)}\nx0 = np.array(${JSON.stringify(guesses)}, dtype=float)\nparams = ${JSON.stringify(state.model.params, null, 2)}\nequations = ${JSON.stringify(state.model.equations, null, 2)}\n\ndef system(x, params=params):\n    scope = dict(params)\n    scope.update({name: float(x[i]) for i, name in enumerate(variables)})\n    scope.update({'sin': np.sin, 'cos': np.cos, 'tan': np.tan, 'exp': np.exp, 'log': np.log, 'sqrt': np.sqrt, 'abs': abs, 'min': min, 'max': max, 'pow': pow, 'pi': np.pi, 'e': np.e})\n    return np.array([eval(expr.replace('^', '**'), {'__builtins__': {}}, scope) for expr in equations], dtype=float)\n\nsolution = root(system, x0, method='hybr')\nprint('success:', solution.success)\nprint('message:', solution.message)\nprint('root:', dict(zip(variables, solution.x)))\nprint('residual norm:', np.linalg.norm(system(solution.x)))\n\n# For robust continuation and bifurcation analysis, use a dedicated package\n# such as AUTO-07p, PyDSTool, BifurcationKit.jl, or COCO.\n`;
+    return `# FokoLab v72.1 Steady-State validation export\n# Browser results are exploratory. Validate residuals, conditioning, and branches locally.\nimport numpy as np\nfrom scipy.optimize import root\n\nvariables = ${JSON.stringify(names)}\nx0 = np.array(${JSON.stringify(guesses)}, dtype=float)\nparams = ${JSON.stringify(state.model.params, null, 2)}\nequations = ${JSON.stringify(state.model.equations, null, 2)}\n\ndef system(x, params=params):\n    scope = dict(params)\n    scope.update({name: float(x[i]) for i, name in enumerate(variables)})\n    scope.update({'sin': np.sin, 'cos': np.cos, 'tan': np.tan, 'exp': np.exp, 'log': np.log, 'sqrt': np.sqrt, 'abs': abs, 'min': min, 'max': max, 'pow': pow, 'pi': np.pi, 'e': np.e})\n    return np.array([eval(expr.replace('^', '**'), {'__builtins__': {}}, scope) for expr in equations], dtype=float)\n\nsolution = root(system, x0, method='hybr')\nprint('success:', solution.success)\nprint('message:', solution.message)\nprint('root:', dict(zip(variables, solution.x)))\nprint('residual norm:', np.linalg.norm(system(solution.x)))\n\n# For robust continuation and bifurcation analysis, use a dedicated package\n# such as AUTO-07p, PyDSTool, BifurcationKit.jl, or COCO.\n`;
   }
 
   function downloadText(filename, content, mime) {

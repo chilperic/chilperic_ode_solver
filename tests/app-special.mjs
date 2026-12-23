@@ -1,4 +1,4 @@
-// Special models of the new Fokosome against theory, and the catalogue against the model cards.
+// Special models of the new FokoLab against theory, and the catalogue against the model cards.
 import {createRequire} from 'node:module';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const S=require(root+'/app/special.js'),C=require(root+'/app/catalog.js');require(root+'/site/src/models/model-cards.js');const {CARDS,byId}=globalThis.FokoModelCards;

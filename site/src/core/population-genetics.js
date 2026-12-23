@@ -1,4 +1,4 @@
-/* Fokosome population-genetics core — seeded, DOM-free Wright–Fisher model.
+/* FokoLab population-genetics core — seeded, DOM-free Wright–Fisher model.
  *
  * Two equal-sized diploid demes evolve under viability selection, bidirectional
  * mutation, symmetric migration and exact binomial genetic drift. The output is

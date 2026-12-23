@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Coupled C3-C4 leaf: independent SciPy solution of the Fokosome leaf laboratory.
+"""Coupled C3-C4 leaf: independent SciPy solution of the FokoLab leaf laboratory.
 
 All unknowns (two temperatures, conductance, two CO2 concentrations) are solved from the raw balances with
 general root finders. The browser uses a different algorithm, so agreement checks the numerics of both.
 
-    python3 leaf_c3c4.py fokosome-leaf-record.json     # repeat a run saved in the browser
+    python3 leaf_c3c4.py fokolab-leaf-record.json     # repeat a run saved in the browser
 """
 import json
 import sys

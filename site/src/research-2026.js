@@ -16,9 +16,9 @@
 
   const nav=d.createElement('nav');
   nav.className='rx-nav';
-  nav.setAttribute('aria-label','Fokosome research navigation');
+  nav.setAttribute('aria-label','FokoLab research navigation');
   nav.innerHTML='<div class="rx-nav-inner">'+
-    '<a class="rx-brand" href="'+href('index.html')+'" aria-label="Fokosome home"><img src="'+href('assets/brand/foko-lab-logo.svg')+'" alt="Fokosome"></a>'+
+    '<a class="rx-brand" href="'+href('index.html')+'" aria-label="FokoLab home"><img src="'+href('assets/brand/foko-lab-logo.svg')+'" alt="FokoLab"></a>'+
     '<div class="rx-nav-links">'+
       '<a href="'+href('research.html')+'" data-path="research.html">Research</a>'+
       '<a href="'+href('experiments.html')+'" data-path="experiments.html">Experiments</a>'+

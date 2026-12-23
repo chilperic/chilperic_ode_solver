@@ -161,7 +161,7 @@ jobs:
                   page.wait_for_function('document.getElementById("status").textContent==="Calculation complete."',timeout=60000)
                   verify('Interactive leaf result',page.locator('#metrics strong').count()==4 and page.locator('math').count()==0)
                   page.goto(base+'../about.html',wait_until='domcontentloaded');text=page.locator('main').inner_text()
-                  verify('Curated collaborator acknowledgements',all(x in text for x in ('Jérémie','Yvonne','Adélaïde','Barbara','Wilfred','AIMS','CEPLAS')))
+                  verify('Curated collaborator acknowledgements',all(x in text for x in ('Jérémie','Yvonne','Adélaïde','Barbara','Wilfred','African Institute','CEPLAS')))
                   page.goto(base+'../index.html',wait_until='domcontentloaded');page.wait_for_function('document.querySelectorAll("#deck button").length===8');page.click('#skip');verify('Start page answers a question',page.locator('#why').is_visible() and len(page.locator('#why').inner_text())>40)
                   page.goto(base+'../models.html',wait_until='domcontentloaded');verify('Model library is complete',page.locator('.tile').count()>=22)
                   page.goto('https://chilperic.github.io/cv.html',wait_until='domcontentloaded');verify('CV editions accessible',page.locator('a[href$=".pdf"], a[href*=".pdf?"]').count()>=3)

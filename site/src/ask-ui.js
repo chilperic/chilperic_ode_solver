@@ -111,12 +111,12 @@
   function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 
   ready(() => {
-    fetch('VERSION.json').then((r) => r.json()).then((v) => { window.FOKOSOME_VERSION = v.version; }).catch(() => {});
+    fetch('VERSION.json').then((r) => r.json()).then((v) => { window.FOKOLAB_VERSION = v.version; }).catch(() => {});
     list();
     document.querySelectorAll('.ask-questions [role=tab]').forEach((b) => { b.onclick = () => setQuestion(b.dataset.q); });
     $('askRun').onclick = run;
-    $('askPy').onclick = () => last && download('fokosome-' + card.id + '-' + question + '.py', FokoAsk.pythonScript(card, last.record), 'text/x-python');
-    $('askJson').onclick = () => last && download('fokosome-' + card.id + '-' + question + '.json', JSON.stringify(last.record, null, 1), 'application/json');
+    $('askPy').onclick = () => last && download('fokolab-' + card.id + '-' + question + '.py', FokoAsk.pythonScript(card, last.record), 'text/x-python');
+    $('askJson').onclick = () => last && download('fokolab-' + card.id + '-' + question + '.json', JSON.stringify(last.record, null, 1), 'application/json');
     const h = readHash(); if (h.q && ['simulate', 'steady', 'sensitivity'].includes(h.q)) question = h.q;
     choose(h.id || 'leaf-energy');
   });

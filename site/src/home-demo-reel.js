@@ -1,5 +1,5 @@
-/* Fokosome interactive home-page demo reel.
- * Every result shown by this module is computed by a real Fokosome core.
+/* FokoLab interactive home-page demo reel.
+ * Every result shown by this module is computed by a real FokoLab core.
  * The module contains model inputs and rendering helpers, never hard-coded output curves.
  */
 (function (root) {

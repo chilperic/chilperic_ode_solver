@@ -1,4 +1,4 @@
-/* Fokosome v72.4 data-ingestion core.
+/* FokoLab v72.4 data-ingestion core.
  * Pure parsing and preparation helpers. No DOM and no plotting dependencies.
  */
 (function (root) {

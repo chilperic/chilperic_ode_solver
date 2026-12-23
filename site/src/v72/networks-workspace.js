@@ -1,4 +1,4 @@
-/* Fokosome v72.7 Network authored workspace.
+/* FokoLab v72.7 Network authored workspace.
  * The controller binds authored markup to the pure FokoNetworksReference core.
  */
 (function (root) {
@@ -389,7 +389,7 @@
   function pythonScript() {
     const graphClass = state.config.directed ? 'DiGraph' : 'Graph';
     const componentCall = state.config.directed ? 'list(nx.weakly_connected_components(G))' : 'list(nx.connected_components(G))';
-    return `# Fokosome v${RELEASE} NetworkX validation scaffold
+    return `# FokoLab v${RELEASE} NetworkX validation scaffold
 import networkx as nx
 
 edges = ${JSON.stringify(state.edges.map(function (edge) { return [edge.source, edge.target, edge.weight]; }))}

@@ -1,6 +1,6 @@
 {
-  "version": "82.0.0",
-  "release": "Rebuilt from zero: draw your guess, then ask the model. Four pages, 22 models, earlier laboratories kept",
+  "version": "82.1.0",
+  "release": "The name is FokoLab, with a new hand-written logo",
   "built": "2026-12-23",
   "baseline_commit": "607951a",
   "legacy_branch": "legacy/80.1.0-user-approved",

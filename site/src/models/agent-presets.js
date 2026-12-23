@@ -1,4 +1,4 @@
-/* Fokosome v72.16 curated Agent presets.
+/* FokoLab v72.16 curated Agent presets.
  * All presets are synthetic teaching or numerical stress-test mechanisms.
  * Research-inspired examples are explicitly distinguished from published,
  * calibrated or validated models.

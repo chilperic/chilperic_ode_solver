@@ -1,4 +1,4 @@
-/* Fokosome v72.24 optional independent SciPy referee via lazy Pyodide. */
+/* FokoLab v72.24 optional independent SciPy referee via lazy Pyodide. */
 (function(root){
   'use strict';
   const DEFAULT_INDEX='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';

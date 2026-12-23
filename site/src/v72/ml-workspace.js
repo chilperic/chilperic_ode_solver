@@ -1,4 +1,4 @@
-/* Fokosome v72.16 authored Machine Learning workspace.
+/* FokoLab v72.16 authored Machine Learning workspace.
  * Binds local data to the pure FokoMLReference core with leakage-aware CV.
  */
 (function (root) {
@@ -372,7 +372,7 @@
 
   function exportPlot(side,format){const host=$(side+'MlPlot');if(!state.result||!root.Plotly||!host||!host.data)return;root.Plotly.downloadImage(host,{format:format||'png',filename:'fokolab-ml-'+state.plotTypes[side],height:760,width:1050,scale:1});}
   function resultJson(){return JSON.stringify({release:RELEASE,generated:new Date().toISOString(),config:configForStorage(),result:state.result},null,2);}
-  function pythonScript(){const c=configForStorage();return '# Fokosome v72.16 ML validation scaffold\n# Validate preprocessing and cross-validation in a production Python environment.\nimport io, pandas as pd\nfrom sklearn.model_selection import StratifiedKFold, KFold, cross_validate\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge, LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.naive_bayes import GaussianNB\n\ncsv_data = '+JSON.stringify(c.data)+'\ndf = pd.read_csv(io.StringIO(csv_data))\nfeatures = '+JSON.stringify(c.featureNames)+'\ntarget = '+JSON.stringify(c.targetName)+'\nX = df[features]\ny = df[target] if target else None\n# Fit scaling inside the pipeline and inside each fold; do not pre-scale the full dataset.\n';}
+  function pythonScript(){const c=configForStorage();return '# FokoLab v72.16 ML validation scaffold\n# Validate preprocessing and cross-validation in a production Python environment.\nimport io, pandas as pd\nfrom sklearn.model_selection import StratifiedKFold, KFold, cross_validate\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge, LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.naive_bayes import GaussianNB\n\ncsv_data = '+JSON.stringify(c.data)+'\ndf = pd.read_csv(io.StringIO(csv_data))\nfeatures = '+JSON.stringify(c.featureNames)+'\ntarget = '+JSON.stringify(c.targetName)+'\nX = df[features]\ny = df[target] if target else None\n# Fit scaling inside the pipeline and inside each fold; do not pre-scale the full dataset.\n';}
 
   function bind() {
     renderPresetLibrary(); const requested = new URL(location.href).searchParams.get('example'); loadPreset(requested && PRESETS[requested] ? requested : state.preset);

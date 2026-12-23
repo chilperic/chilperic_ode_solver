@@ -1,7 +1,7 @@
-# Fokosome
+# FokoLab
 
 Draw what you think will happen. Then let a mathematical model of a living system answer.
-**https://chilperic.github.io/chilperic_ode_solver/** · made by Chilperic Armel Foko Kuate · formerly FokoLab · MIT licence
+**https://chilperic.github.io/chilperic_ode_solver/** · made by Chilperic Armel Foko Kuate · MIT licence
 
 | Page | What it is for |
 | --- | --- |

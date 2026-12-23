@@ -1,4 +1,4 @@
-/* Fokosome v72.4 Statistics workspace controller.
+/* FokoLab v72.4 Statistics workspace controller.
  * Authored layout only. Data preparation and statistical computation are delegated
  * to pure FokoDataCore and FokoStatistics functions.
  */
@@ -871,10 +871,10 @@
   function exportValidation(language) {
     const config = currentConfig(); const dataset = state.dataset || parseDatasetFromEditor(false); const x = dataset.names[config.x]; const y = dataset.names[config.y]; const group = dataset.names[config.group]; const event = dataset.names[config.event];
     if (language === 'python') {
-      const text = `"""Validation scaffold exported by Fokosome v78.2.0.\nInspect assumptions and adapt the method before scientific use.\n"""\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv("your_data.csv")\nmode = ${JSON.stringify(config.mode)}\nalpha = ${config.alpha}\n\n# Selected columns\nx = df[${JSON.stringify(x)}]\ny = df[${JSON.stringify(y)}]\ngroup = df[${JSON.stringify(group)}]\nevent = df[${JSON.stringify(event)}]\n\nprint(df.describe(include="all"))\n# Implement and validate the selected mode explicitly; do not rely on the browser result alone.\n`;
+      const text = `"""Validation scaffold exported by FokoLab v78.2.0.\nInspect assumptions and adapt the method before scientific use.\n"""\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv("your_data.csv")\nmode = ${JSON.stringify(config.mode)}\nalpha = ${config.alpha}\n\n# Selected columns\nx = df[${JSON.stringify(x)}]\ny = df[${JSON.stringify(y)}]\ngroup = df[${JSON.stringify(group)}]\nevent = df[${JSON.stringify(event)}]\n\nprint(df.describe(include="all"))\n# Implement and validate the selected mode explicitly; do not rely on the browser result alone.\n`;
       download('foko-lab-statistics-validation.py', text, 'text/x-python');
     } else {
-      const text = `# Validation scaffold exported by Fokosome v78.2.0.\n# Inspect assumptions and adapt the method before scientific use.\ndf <- read.csv("your_data.csv")\nmode <- ${JSON.stringify(config.mode)}\nalpha <- ${config.alpha}\nsummary(df)\n# Selected columns: X=${x}, Y=${y}, group=${group}, event=${event}\n# Implement and validate the selected analysis explicitly.\n`;
+      const text = `# Validation scaffold exported by FokoLab v78.2.0.\n# Inspect assumptions and adapt the method before scientific use.\ndf <- read.csv("your_data.csv")\nmode <- ${JSON.stringify(config.mode)}\nalpha <- ${config.alpha}\nsummary(df)\n# Selected columns: X=${x}, Y=${y}, group=${group}, event=${event}\n# Implement and validate the selected analysis explicitly.\n`;
       download('foko-lab-statistics-validation.R', text, 'text/x-r-source');
     }
   }

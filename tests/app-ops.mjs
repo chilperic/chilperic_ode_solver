@@ -1,4 +1,4 @@
-// New Fokosome (app/): every question on every model, plus checks against known answers.
+// New FokoLab (app/): every question on every model, plus checks against known answers.
 import {createRequire} from 'node:module';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 globalThis.math=require(path.join(root,'site/assets/vendor/mathjs/math-15.2.0.js'));

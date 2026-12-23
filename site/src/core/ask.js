@@ -1,4 +1,4 @@
-/* Fokosome "Ask a model": the operations that work on any model card.
+/* FokoLab "Ask a model": the operations that work on any model card.
  * DOM-free. Uses the shared cores only: FokoStudioCompute.compile (equations), FokoODECore (integration,
  * Jacobians, eigenvalues), FokoSteadyCore (Newton), FokoSensitivityCore (Morris). Each operation returns its
  * result with diagnostics and a run record; pythonScript(record) writes a SciPy script that repeats the question.
@@ -20,9 +20,9 @@
   function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function record(card, question, settings, params, extra) {
     return Object.assign({
-      schema: 'fokosome.run/1', card: card.id, cardTitle: card.title, cardHash: cardHash(card), question,
+      schema: 'fokolab.run/1', card: card.id, cardTitle: card.title, cardHash: cardHash(card), question,
       params, settings, createdAt: new Date().toISOString(), engine: 'browser',
-      version: (root.FOKOSOME_VERSION || 'unknown'),
+      version: (root.FOKOLAB_VERSION || 'unknown'),
     }, extra || {});
   }
 
@@ -104,7 +104,7 @@
     const ids = card.states.map((s) => s.id); const p = rec.params; const s = rec.settings;
     const lines = [
       '#!/usr/bin/env python3',
-      `"""Fokosome run record ${rec.cardHash}: "${card.title}", question "${rec.question}".`,
+      `"""FokoLab run record ${rec.cardHash}: "${card.title}", question "${rec.question}".`,
       `Recreated with SciPy from the model card; created ${rec.createdAt}.`,
       'Units: ' + card.states.map((x) => `${x.id} [${x.unit}]`).join(', ') + `; time [${card.timeUnit}].`,
       '"""',

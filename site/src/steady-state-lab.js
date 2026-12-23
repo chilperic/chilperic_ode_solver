@@ -202,7 +202,7 @@ function pythonExport(){
   const guesses=model.vars.map(v=>Number(v[1])||0);
   const params=JSON.stringify(model.params||{}, null, 2);
   const eqs=JSON.stringify(model.equations||[], null, 2);
-  return `# Fokosome Steady-State export
+  return `# FokoLab Steady-State export
 # Browser result is exploratory. Validate locally with SciPy root/fsolve.
 import numpy as np
 from scipy.optimize import root, fsolve

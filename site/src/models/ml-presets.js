@@ -1,4 +1,4 @@
-/* Fokosome v72.9 ML example library.
+/* FokoLab v72.9 ML example library.
  * Synthetic teaching and stress-test datasets; not empirical evidence.
  */
 (function (root) {

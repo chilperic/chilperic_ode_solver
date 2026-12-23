@@ -1,7 +1,7 @@
 /* The start page: a stack of questions. You draw first; the model answers second. */
 (function () {
   'use strict';
-  const $ = (id) => document.getElementById(id), KEY = 'fokosome-guessed'; let Q, k = 0, sheet, done = []; try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { done = []; }
+  const $ = (id) => document.getElementById(id), KEY = 'fokolab-guessed'; let Q, k = 0, sheet, done = []; try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { done = []; }
   const marks = () => { [...$('deck').children].forEach((b, i) => { b.setAttribute('aria-pressed', String(i === k)); b.classList.toggle('done', done.includes(Q[i].id)); b.setAttribute('aria-label', `Question ${i + 1}: ${Q[i].ask}${done.includes(Q[i].id) ? ' (answered)' : ''}`); }); };
   function open(i, focus) {
     k = i; const q = Q[k]; $('q-ask').textContent = q.ask; $('q-set').textContent = q.set; $('q-set').hidden = false; $('before').hidden = false; $('after').hidden = true; $('show').disabled = true; $('clear').hidden = true; marks();

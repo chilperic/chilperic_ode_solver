@@ -1,4 +1,4 @@
-/* Fokosome v72.16 model intermediate representation.
+/* FokoLab v72.16 model intermediate representation.
  * Project-owned, dependency-free schema inspired by the uploaded mxlweb-core
  * separation between model definition, lowering and numerical execution.
  */
