@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-25T16:45:15.803Z",
+  "generatedAt": "2026-12-23T14:04:04.492Z",
   "scope": "All declared additive example configurations, pure numerical kernels in Node; not UI or empirical validation.",
   "results": [
     {
@@ -8,7 +8,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 8,
-      "ms": 13,
+      "ms": 5,
       "metrics": {
         "Final live carbon (g C m⁻²)": 0.021423169154351225,
         "Seed carbon (g C m⁻²)": 7.122489152646973,
@@ -27,7 +27,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 8,
-      "ms": 7,
+      "ms": 3,
       "metrics": {
         "Final live carbon (g C m⁻²)": 0.011942942180425964,
         "Seed carbon (g C m⁻²)": 1.545109561364759,
@@ -46,7 +46,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 8,
-      "ms": 7,
+      "ms": 3,
       "metrics": {
         "Final live carbon (g C m⁻²)": 0.02066094831138701,
         "Seed carbon (g C m⁻²)": 6.448863157984521,
@@ -65,7 +65,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 8,
-      "ms": 5,
+      "ms": 2,
       "metrics": {
         "Final live carbon (g C m⁻²)": 0.005975038174774589,
         "Seed carbon (g C m⁻²)": 0.37532211175375274,
@@ -84,7 +84,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 8,
-      "ms": 21,
+      "ms": 4,
       "metrics": {
         "Final live carbon (g C m⁻²)": 60.388964066591626,
         "Seed carbon (g C m⁻²)": 0,
@@ -103,7 +103,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 8,
-      "ms": 56,
+      "ms": 6,
       "metrics": {
         "Final live carbon (g C m⁻²)": 3.512481643322435,
         "Seed carbon (g C m⁻²)": 14.049926466817144,
@@ -122,7 +122,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 8,
-      "ms": 12,
+      "ms": 2,
       "metrics": {
         "Final live carbon (g C m⁻²)": 0.02575767551050209,
         "Seed carbon (g C m⁻²)": 9.277500653457862,
@@ -141,7 +141,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 8,
-      "ms": 38,
+      "ms": 2,
       "metrics": {
         "Final live carbon (g C m⁻²)": 0.009881319855603478,
         "Seed carbon (g C m⁻²)": 1.9029103113953023,
@@ -155,12 +155,506 @@
       }
     },
     {
+      "lab": "plant",
+      "example": "c3-c4",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 2,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.01927354484022986,
+        "Seed carbon (g C m⁻²)": 5.920663229786315,
+        "Final water (mm)": 139.95965206674967,
+        "Final mineral N (g N m⁻²)": 2.5400076980330963,
+        "Max water residual": 5.115907697472721e-13,
+        "Max carbon residual": 3.197442310920451e-14,
+        "Max nitrogen residual": 3.1585845050585704e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "short-season",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.13271202459040704,
+        "Seed carbon (g C m⁻²)": 2.424752370952431,
+        "Final water (mm)": 139.95918582997405,
+        "Final mineral N (g N m⁻²)": 3.491229082818336,
+        "Max water residual": 2.1316282072803006e-13,
+        "Max carbon residual": 2.3092638912203256e-14,
+        "Max nitrogen residual": 1.7930101847696278e-14,
+        "Germination events": 0,
+        "Substeps": 720
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "long-season",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.09038987032689234,
+        "Seed carbon (g C m⁻²)": 16.659196180236794,
+        "Final water (mm)": 139.9395723338085,
+        "Final mineral N (g N m⁻²)": 1.3574790302130586,
+        "Max water residual": 8.242295734817162e-13,
+        "Max carbon residual": 1.2789769243681803e-13,
+        "Max nitrogen residual": 7.26640969617165e-14,
+        "Germination events": 0,
+        "Substeps": 1680
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "early-drought",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.021370169366035942,
+        "Seed carbon (g C m⁻²)": 7.196451674014134,
+        "Final water (mm)": 139.9525306517846,
+        "Final mineral N (g N m⁻²)": 2.566800129896827,
+        "Max water residual": 5.968558980384842e-13,
+        "Max carbon residual": 3.907985046680551e-14,
+        "Max nitrogen residual": 3.6637359812630166e-14,
+        "Germination events": 0,
+        "Substeps": 1202
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "late-drought",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.021430660475814624,
+        "Seed carbon (g C m⁻²)": 6.918378251957214,
+        "Final water (mm)": 139.9525306325902,
+        "Final mineral N (g N m⁻²)": 2.5007563701563003,
+        "Max water residual": 6.536993168992922e-13,
+        "Max carbon residual": 3.197442310920451e-14,
+        "Max nitrogen residual": 2.7200464103316335e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "recurrent-drought",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 62.04394714720334,
+        "Seed carbon (g C m⁻²)": 0,
+        "Final water (mm)": 79.47794072405833,
+        "Final mineral N (g N m⁻²)": 0.27779987120498156,
+        "Max water residual": 2.7569058147491887e-12,
+        "Max carbon residual": 3.694822225952521e-13,
+        "Max nitrogen residual": 6.972200594645983e-14,
+        "Germination events": 0,
+        "Substeps": 3840
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "high-co2",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.029136066947340736,
+        "Seed carbon (g C m⁻²)": 10.875389480408272,
+        "Final water (mm)": 139.95252628832768,
+        "Final mineral N (g N m⁻²)": 2.164066974534079,
+        "Max water residual": 6.536993168992922e-13,
+        "Max carbon residual": 7.105427357601002e-14,
+        "Max nitrogen residual": 4.6407322429331543e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "low-co2",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.014538412060098763,
+        "Seed carbon (g C m⁻²)": 3.8856974360874057,
+        "Final water (mm)": 139.95253448581755,
+        "Final mineral N (g N m⁻²)": 2.9177472132577575,
+        "Max water residual": 2.8421709430404007e-13,
+        "Max carbon residual": 3.552713678800501e-14,
+        "Max nitrogen residual": 3.952393967665557e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "heat-wave",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.007533711705114033,
+        "Seed carbon (g C m⁻²)": 0.7887418780159822,
+        "Final water (mm)": 139.9288076141822,
+        "Final mineral N (g N m⁻²)": 3.504802465490544,
+        "Max water residual": 3.126388037344441e-13,
+        "Max carbon residual": 1.7763568394002505e-14,
+        "Max nitrogen residual": 2.9476421303797906e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "cool-season",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.38300362340402455,
+        "Seed carbon (g C m⁻²)": 8.261341323430626,
+        "Final water (mm)": 139.9520368214218,
+        "Final mineral N (g N m⁻²)": 2.2856610698509945,
+        "Max water residual": 3.552713678800501e-13,
+        "Max carbon residual": 6.394884621840902e-14,
+        "Max nitrogen residual": 2.681188604469753e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "waterlogged",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.015350152314665692,
+        "Seed carbon (g C m⁻²)": 3.0705490829525606,
+        "Final water (mm)": 119.95253410368879,
+        "Final mineral N (g N m⁻²)": 0.41205067007164586,
+        "Max water residual": 1.1368683772161603e-12,
+        "Max carbon residual": 3.907985046680551e-14,
+        "Max nitrogen residual": 2.3647750424515834e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "fertilized",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.020968514027908718,
+        "Seed carbon (g C m⁻²)": 7.393208228934946,
+        "Final water (mm)": 139.95253085156335,
+        "Final mineral N (g N m⁻²)": 6.28250339169505,
+        "Max water residual": 3.694822225952521e-13,
+        "Max carbon residual": 1.2789769243681803e-13,
+        "Max nitrogen residual": 7.283063041541027e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "root-heavy",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.019393291854215948,
+        "Seed carbon (g C m⁻²)": 2.471996674446521,
+        "Final water (mm)": 139.95253880219843,
+        "Final mineral N (g N m⁻²)": 3.018276984171052,
+        "Max water residual": 6.821210263296962e-13,
+        "Max carbon residual": 2.3092638912203256e-14,
+        "Max nitrogen residual": 2.5590640717609858e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "shoot-heavy",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.017461131561916456,
+        "Seed carbon (g C m⁻²)": 11.48671186094061,
+        "Final water (mm)": 139.9525210976392,
+        "Final mineral N (g N m⁻²)": 2.0209105982157127,
+        "Max water residual": 6.821210263296962e-13,
+        "Max carbon residual": 7.105427357601002e-14,
+        "Max nitrogen residual": 3.835820550079916e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "yaounde",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.025066742441029216,
+        "Seed carbon (g C m⁻²)": 8.812444795878266,
+        "Final water (mm)": 139.9525285778503,
+        "Final mineral N (g N m⁻²)": 1.264733428781533,
+        "Max water residual": 1.3642420526593924e-12,
+        "Max carbon residual": 7.815970093361102e-14,
+        "Max nitrogen residual": 4.2799097599299785e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "germany",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.006848932801636618,
+        "Seed carbon (g C m⁻²)": 1.7118733514346078,
+        "Final water (mm)": 139.95253871752587,
+        "Final mineral N (g N m⁻²)": 3.4133571283693693,
+        "Max water residual": 6.536993168992922e-13,
+        "Max carbon residual": 1.865174681370263e-14,
+        "Max nitrogen residual": 8.643086246706844e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "namibia",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.02017174184905699,
+        "Seed carbon (g C m⁻²)": 6.413925728407365,
+        "Final water (mm)": 20.093021806061152,
+        "Final mineral N (g N m⁻²)": 3.463236166218907,
+        "Max water residual": 2.1316282072803006e-13,
+        "Max carbon residual": 2.842170943040401e-14,
+        "Max nitrogen residual": 3.069766663088558e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "australia",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.021835117479364213,
+        "Seed carbon (g C m⁻²)": 7.972717300834604,
+        "Final water (mm)": 92.56638412570584,
+        "Final mineral N (g N m⁻²)": 3.2330972518634744,
+        "Max water residual": 2.913225216616411e-13,
+        "Max carbon residual": 2.842170943040401e-14,
+        "Max nitrogen residual": 2.7700064464397656e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "russia",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.00527024951704589,
+        "Seed carbon (g C m⁻²)": 0.8655149614496387,
+        "Final water (mm)": 139.95253960616444,
+        "Final mineral N (g N m⁻²)": 3.81478377615402,
+        "Max water residual": 2.1316282072803006e-13,
+        "Max carbon residual": 1.532107773982716e-14,
+        "Max nitrogen residual": 1.166289287368727e-13,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "canada",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.005251408950763822,
+        "Seed carbon (g C m⁻²)": 0.8174895912911772,
+        "Final water (mm)": 139.95253961906306,
+        "Final mineral N (g N m⁻²)": 3.7557963030566643,
+        "Max water residual": 1.8474111129762605e-13,
+        "Max carbon residual": 1.0658141036401503e-14,
+        "Max nitrogen residual": 7.338574192772285e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "nepal",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.010648624558909279,
+        "Seed carbon (g C m⁻²)": 3.0447287333919366,
+        "Final water (mm)": 139.95253661573994,
+        "Final mineral N (g N m⁻²)": 2.554216958765068,
+        "Max water residual": 5.115907697472721e-13,
+        "Max carbon residual": 1.7763568394002505e-14,
+        "Max nitrogen residual": 3.402833570476105e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "sudan",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 1,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.017445082397491502,
+        "Seed carbon (g C m⁻²)": 4.2081637666152565,
+        "Final water (mm)": 107.58540045464619,
+        "Final mineral N (g N m⁻²)": 3.7028956993812394,
+        "Max water residual": 6.306066779870889e-14,
+        "Max carbon residual": 3.907985046680551e-14,
+        "Max nitrogen residual": 3.7636560534792807e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "spain",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.02247306052043513,
+        "Seed carbon (g C m⁻²)": 6.472046795305366,
+        "Final water (mm)": 82.0251939491598,
+        "Final mineral N (g N m⁻²)": 3.2649828841673805,
+        "Max water residual": 2.5579538487363607e-13,
+        "Max carbon residual": 4.263256414560601e-14,
+        "Max nitrogen residual": 4.368727601899991e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "italy",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.02220405704245298,
+        "Seed carbon (g C m⁻²)": 6.0547086090455915,
+        "Final water (mm)": 119.4946055440317,
+        "Final mineral N (g N m⁻²)": 2.9882606362680675,
+        "Max water residual": 3.694822225952521e-13,
+        "Max carbon residual": 2.1316282072803006e-14,
+        "Max nitrogen residual": 3.186340080674199e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "brazil",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.022254582419982773,
+        "Seed carbon (g C m⁻²)": 7.784713375202756,
+        "Final water (mm)": 139.9525301429966,
+        "Final mineral N (g N m⁻²)": 1.7865165382262427,
+        "Max water residual": 5.115907697472721e-13,
+        "Max carbon residual": 6.394884621840902e-14,
+        "Max nitrogen residual": 4.9904524956900786e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
+      "lab": "plant",
+      "example": "niger",
+      "status": "passed",
+      "rows": 241,
+      "plots": 8,
+      "ms": 0,
+      "metrics": {
+        "Final live carbon (g C m⁻²)": 0.01731551698380934,
+        "Seed carbon (g C m⁻²)": 4.159324522214614,
+        "Final water (mm)": 64.41926226559909,
+        "Final mineral N (g N m⁻²)": 3.7115937525022122,
+        "Max water residual": 1.7053025658242404e-13,
+        "Max carbon residual": 4.973799150320701e-14,
+        "Max nitrogen residual": 3.302913498259841e-14,
+        "Germination events": 0,
+        "Substeps": 1201
+      }
+    },
+    {
       "lab": "leaf",
       "example": "reference",
       "status": "passed",
       "rows": 241,
       "plots": 2,
-      "ms": 9,
+      "ms": 0,
       "metrics": {
         "Net A at selected Ci": 17.752293046199156,
         "Electron transport J": 116.78926210134107,
@@ -173,7 +667,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 2,
-      "ms": 4,
+      "ms": 0,
       "metrics": {
         "Net A at selected Ci": -1.2,
         "Electron transport J": 0,
@@ -186,7 +680,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 2,
-      "ms": 5,
+      "ms": 0,
       "metrics": {
         "Net A at selected Ci": 3.184605688837082,
         "Electron transport J": 27.01915075692229,
@@ -199,7 +693,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 2,
-      "ms": 60,
+      "ms": 5,
       "metrics": {
         "Final leaf temperature (°C)": 30.431033628087523,
         "Final heat storage (W m⁻²)": 0.015097520926673269
@@ -211,10 +705,173 @@
       "status": "passed",
       "rows": 241,
       "plots": 2,
-      "ms": 19,
+      "ms": 3,
       "metrics": {
         "Final leaf temperature (°C)": 34.65869693352795,
         "Final heat storage (W m⁻²)": 0.025161874571182352
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "high-light",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Net A at selected Ci": 17.98761273055216,
+        "Electron transport J": 132.43537937724443,
+        "Day respiration": 1.2
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "low-ci",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Net A at selected Ci": 6.253147775386965,
+        "Electron transport J": 116.78926210134107,
+        "Day respiration": 1.2
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "high-ci",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Net A at selected Ci": 23.23021722345844,
+        "Electron transport J": 116.78926210134107,
+        "Day respiration": 1.2
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "low-vcmax",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Net A at selected Ci": 7.19458056961657,
+        "Electron transport J": 116.78926210134107,
+        "Day respiration": 1.2
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "high-vcmax",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Net A at selected Ci": 17.752293046199156,
+        "Electron transport J": 116.78926210134107,
+        "Day respiration": 1.2
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "low-jmax",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Net A at selected Ci": 9.058857733130873,
+        "Electron transport J": 63.21791361786021,
+        "Day respiration": 1.2
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "high-jmax",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Net A at selected Ci": 17.98761273055216,
+        "Electron transport J": 161.16284983265697,
+        "Day respiration": 1.2
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "warm-air",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Final leaf temperature (°C)": 40.3260614070388,
+        "Final heat storage (W m⁻²)": 0.02446395443644178
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "cool-air",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Final leaf temperature (°C)": 17.563518721155113,
+        "Final heat storage (W m⁻²)": -0.008199325228389398
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "high-radiation",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Final leaf temperature (°C)": 47.815442538066776,
+        "Final heat storage (W m⁻²)": 0.04798150722493233
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "high-transpiration",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Final leaf temperature (°C)": 17.53958159819875,
+        "Final heat storage (W m⁻²)": -0.024999852446853765
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "low-emissivity",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Final leaf temperature (°C)": 30.667499871800167,
+        "Final heat storage (W m⁻²)": 0.02240845424358895
+      }
+    },
+    {
+      "lab": "leaf",
+      "example": "slow-convection",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Final leaf temperature (°C)": 36.735398652893494,
+        "Final heat storage (W m⁻²)": 2.287919721613548
       }
     },
     {
@@ -223,7 +880,7 @@
       "status": "passed",
       "rows": 351,
       "plots": 5,
-      "ms": 36,
+      "ms": 6,
       "metrics": {
         "Accepted substitutions": 13,
         "Mutation attempts": 350,
@@ -239,7 +896,7 @@
       "status": "passed",
       "rows": 351,
       "plots": 5,
-      "ms": 16,
+      "ms": 3,
       "metrics": {
         "Accepted substitutions": 5,
         "Mutation attempts": 350,
@@ -255,7 +912,7 @@
       "status": "passed",
       "rows": 351,
       "plots": 5,
-      "ms": 19,
+      "ms": 3,
       "metrics": {
         "Accepted substitutions": 18,
         "Mutation attempts": 350,
@@ -271,7 +928,7 @@
       "status": "passed",
       "rows": 351,
       "plots": 5,
-      "ms": 13,
+      "ms": 3,
       "metrics": {
         "Accepted substitutions": 6,
         "Mutation attempts": 350,
@@ -287,7 +944,7 @@
       "status": "passed",
       "rows": 501,
       "plots": 5,
-      "ms": 23,
+      "ms": 5,
       "metrics": {
         "Accepted substitutions": 13,
         "Mutation attempts": 500,
@@ -298,12 +955,284 @@
       }
     },
     {
+      "lab": "adaptation",
+      "example": "c3-start",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 16,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9923388595921963,
+        "Final fitness proxy": 37.81642081301581,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "intermediate-start",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 7,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9892377102813628,
+        "Final fitness proxy": 37.82801848175807,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "c4-start",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 3,
+      "metrics": {
+        "Accepted substitutions": 5,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9906436245811432,
+        "Final fitness proxy": 37.78650823126375,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "small-pop",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 3,
+      "metrics": {
+        "Accepted substitutions": 35,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.125,
+        "Final concentrating trait": 0.8942408040250367,
+        "Final fitness proxy": 36.39527844091369,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "large-pop",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 3,
+      "metrics": {
+        "Accepted substitutions": 12,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.001,
+        "Final concentrating trait": 0.99452638022222,
+        "Final fitness proxy": 37.89202930919526,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "high-mutation",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 7,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.991255924454177,
+        "Final fitness proxy": 37.85443068375798,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "low-mutation",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 25,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.7410145167397428,
+        "Final fitness proxy": 34.13816290986626,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "strong-selection",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 3,
+      "metrics": {
+        "Accepted substitutions": 17,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9962128573813538,
+        "Final fitness proxy": 37.828771183261736,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "drying",
+      "status": "passed",
+      "rows": 701,
+      "plots": 5,
+      "ms": 3,
+      "metrics": {
+        "Accepted substitutions": 19,
+        "Mutation attempts": 700,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9935702151329684,
+        "Final fitness proxy": 29.223021450018464,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "cooling",
+      "status": "passed",
+      "rows": 601,
+      "plots": 5,
+      "ms": 3,
+      "metrics": {
+        "Accepted substitutions": 22,
+        "Mutation attempts": 600,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.4717100839266779,
+        "Final fitness proxy": 35.13061728520869,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "high-co2",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 3,
+      "metrics": {
+        "Accepted substitutions": 14,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9964393099252793,
+        "Final fitness proxy": 41.30378866380976,
+        "Initial-grid maximum": 41.34754694735922
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "low-co2",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 12,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9951709554019263,
+        "Final fitness proxy": 32.66987594906312,
+        "Initial-grid maximum": 32.817514396227196
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "short-season",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 3,
+      "metrics": {
+        "Accepted substitutions": 14,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9964393099252793,
+        "Final fitness proxy": 19.347328301328,
+        "Initial-grid maximum": 19.371831399257385
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "long-season",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 16,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9896293638974525,
+        "Final fitness proxy": 76.05369073423023,
+        "Initial-grid maximum": 76.31477566193746
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "hot-seasonal",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 12,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9951709554019263,
+        "Final fitness proxy": 28.09958048890562,
+        "Initial-grid maximum": 28.237930742902986
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "wet-seasonal",
+      "status": "passed",
+      "rows": 351,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 11,
+        "Mutation attempts": 350,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.9875495022004559,
+        "Final fitness proxy": 63.24390934065935,
+        "Initial-grid maximum": 64.56020419557062
+      }
+    },
+    {
+      "lab": "adaptation",
+      "example": "landscape-only",
+      "status": "passed",
+      "rows": 1,
+      "plots": 5,
+      "ms": 2,
+      "metrics": {
+        "Accepted substitutions": 0,
+        "Mutation attempts": 0,
+        "Neutral fixation probability": 0.03333333333333333,
+        "Final concentrating trait": 0.08,
+        "Final fitness proxy": 22.179865079487957,
+        "Initial-grid maximum": 37.961325430118585
+      }
+    },
+    {
       "lab": "lipids",
       "example": "fadns",
       "status": "passed",
       "rows": 241,
       "plots": 6,
-      "ms": 358,
+      "ms": 86,
       "metrics": {
         "States": 18,
         "Function evaluations": 1812,
@@ -318,11 +1247,214 @@
       "status": "passed",
       "rows": 241,
       "plots": 5,
-      "ms": 217,
+      "ms": 18,
       "metrics": {
         "States": 4,
         "Function evaluations": 1500,
         "Accepted steps": 250,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "fadns-rk4",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 27,
+      "metrics": {
+        "States": 18,
+        "Function evaluations": 960,
+        "Accepted steps": 240,
+        "Rejected steps": 0,
+        "Max enzyme-pool deviation": 8.881784197001252e-16
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "fadns-rk45",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 50,
+      "metrics": {
+        "States": 18,
+        "Function evaluations": 1812,
+        "Accepted steps": 302,
+        "Rejected steps": 0,
+        "Max enzyme-pool deviation": 6.661338147750939e-16
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "fadns-short",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 46,
+      "metrics": {
+        "States": 18,
+        "Function evaluations": 1602,
+        "Accepted steps": 267,
+        "Rejected steps": 0,
+        "Max enzyme-pool deviation": 1.3322676295501878e-15
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "fadns-medium",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 39,
+      "metrics": {
+        "States": 18,
+        "Function evaluations": 1494,
+        "Accepted steps": 249,
+        "Rejected steps": 0,
+        "Max enzyme-pool deviation": 9.992007221626409e-16
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "fadns-long",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 47,
+      "metrics": {
+        "States": 18,
+        "Function evaluations": 1764,
+        "Accepted steps": 294,
+        "Rejected steps": 0,
+        "Max enzyme-pool deviation": 5.551115123125783e-16
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "metabolism-rk4",
+      "status": "passed",
+      "rows": 241,
+      "plots": 5,
+      "ms": 10,
+      "metrics": {
+        "States": 4,
+        "Function evaluations": 960,
+        "Accepted steps": 240,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "metabolism-rk45",
+      "status": "passed",
+      "rows": 241,
+      "plots": 5,
+      "ms": 12,
+      "metrics": {
+        "States": 4,
+        "Function evaluations": 1500,
+        "Accepted steps": 250,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "metabolism-short",
+      "status": "passed",
+      "rows": 241,
+      "plots": 5,
+      "ms": 14,
+      "metrics": {
+        "States": 4,
+        "Function evaluations": 1602,
+        "Accepted steps": 267,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "metabolism-medium",
+      "status": "passed",
+      "rows": 241,
+      "plots": 5,
+      "ms": 12,
+      "metrics": {
+        "States": 4,
+        "Function evaluations": 1446,
+        "Accepted steps": 241,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "metabolism-long",
+      "status": "passed",
+      "rows": 241,
+      "plots": 5,
+      "ms": 12,
+      "metrics": {
+        "States": 4,
+        "Function evaluations": 1500,
+        "Accepted steps": 250,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "fadns-solver-compare-a",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 42,
+      "metrics": {
+        "States": 18,
+        "Function evaluations": 1662,
+        "Accepted steps": 277,
+        "Rejected steps": 0,
+        "Max enzyme-pool deviation": 4.440892098500626e-16
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "fadns-solver-compare-b",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 25,
+      "metrics": {
+        "States": 18,
+        "Function evaluations": 960,
+        "Accepted steps": 240,
+        "Rejected steps": 0,
+        "Max enzyme-pool deviation": 3.3306690738754696e-16
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "metabolism-solver-compare-a",
+      "status": "passed",
+      "rows": 241,
+      "plots": 5,
+      "ms": 13,
+      "metrics": {
+        "States": 4,
+        "Function evaluations": 1452,
+        "Accepted steps": 242,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "lipids",
+      "example": "metabolism-solver-compare-b",
+      "status": "passed",
+      "rows": 241,
+      "plots": 5,
+      "ms": 8,
+      "metrics": {
+        "States": 4,
+        "Function evaluations": 960,
+        "Accepted steps": 240,
         "Rejected steps": 0
       }
     },
@@ -332,7 +1464,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 6,
-      "ms": 82,
+      "ms": 14,
       "metrics": {
         "States": 7,
         "Function evaluations": 1638,
@@ -346,7 +1478,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 6,
-      "ms": 85,
+      "ms": 13,
       "metrics": {
         "States": 7,
         "Function evaluations": 1596,
@@ -360,7 +1492,217 @@
       "status": "passed",
       "rows": 241,
       "plots": 6,
-      "ms": 71,
+      "ms": 11,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1446,
+        "Accepted steps": 241,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "fast",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 13,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1620,
+        "Accepted steps": 269,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "low-death",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 12,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1596,
+        "Accepted steps": 265,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "balanced",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 12,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1596,
+        "Accepted steps": 265,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "early-window",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 11,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1440,
+        "Accepted steps": 240,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "long-window",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 12,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1674,
+        "Accepted steps": 278,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "high-division-low-death",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 12,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1608,
+        "Accepted steps": 267,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "low-division-high-death",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 12,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1500,
+        "Accepted steps": 250,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "reference-rk4",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 9,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 960,
+        "Accepted steps": 240,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "reference-rk45",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 12,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1638,
+        "Accepted steps": 272,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "fast-rk4",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 8,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 960,
+        "Accepted steps": 240,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "fast-rk45",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 12,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1620,
+        "Accepted steps": 269,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "death-rk4",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 8,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 960,
+        "Accepted steps": 240,
+        "Rejected steps": 0
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "death-rk45",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 11,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1596,
+        "Accepted steps": 265,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "generation-burst",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 13,
+      "metrics": {
+        "States": 7,
+        "Function evaluations": 1608,
+        "Accepted steps": 267,
+        "Rejected steps": 1
+      }
+    },
+    {
+      "lab": "tcell",
+      "example": "near-static",
+      "status": "passed",
+      "rows": 241,
+      "plots": 6,
+      "ms": 11,
       "metrics": {
         "States": 7,
         "Function evaluations": 1446,
@@ -374,7 +1716,7 @@
       "status": "passed",
       "rows": 501,
       "plots": 2,
-      "ms": 3,
+      "ms": 1,
       "metrics": {
         "Rolls": 2000,
         "Sample mean": 3.5145,
@@ -389,7 +1731,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 2,
-      "ms": 24,
+      "ms": 4,
       "metrics": {
         "Replicates": 30,
         "Final ensemble mean": 0.3846588459999361,
@@ -403,7 +1745,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 2,
-      "ms": 36,
+      "ms": 3,
       "metrics": {
         "Replicates": 30,
         "Final ensemble mean": -0.06102703266479071,
@@ -417,7 +1759,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 2,
-      "ms": 14,
+      "ms": 2,
       "metrics": {
         "Replicates": 30,
         "Final ensemble mean": 7.166666666666667,
@@ -426,12 +1768,268 @@
       }
     },
     {
+      "lab": "randomness",
+      "example": "dice-d4",
+      "status": "passed",
+      "rows": 601,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Rolls": 3000,
+        "Sample mean": 2.498666666666667,
+        "Expected mean": 2.5,
+        "Pearson χ² statistic": 0.6186666666666667,
+        "Degrees of freedom": 3
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "dice-d20",
+      "status": "passed",
+      "rows": 557,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Rolls": 5000,
+        "Sample mean": 10.5422,
+        "Expected mean": 10.5,
+        "Pearson χ² statistic": 19.840000000000003,
+        "Degrees of freedom": 19
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "dice-small",
+      "status": "passed",
+      "rows": 120,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Rolls": 120,
+        "Sample mean": 3.4583333333333335,
+        "Expected mean": 3.5,
+        "Pearson χ² statistic": 1.8,
+        "Degrees of freedom": 5
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "dice-large",
+      "status": "passed",
+      "rows": 601,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Rolls": 30000,
+        "Sample mean": 3.5065333333333335,
+        "Expected mean": 3.5,
+        "Pearson χ² statistic": 1.4040000000000001,
+        "Degrees of freedom": 5
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "brownian-low",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 4,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 0.1346305960999776,
+        "Final ensemble median": 0.05721658494578747,
+        "Extinct fraction at horizon": "Not a population model"
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "brownian-high",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 3,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 0.9231812303998465,
+        "Final ensemble median": 0.3923422967711161,
+        "Extinct fraction at horizon": "Not a population model"
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "brownian-ensemble",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 13,
+      "metrics": {
+        "Replicates": 120,
+        "Final ensemble mean": -0.034133063731915186,
+        "Final ensemble median": -0.014650240614312443,
+        "Extinct fraction at horizon": "Not a population model"
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ou-slow",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 4,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 1.667770064678372,
+        "Final ensemble median": 1.6194700906724004,
+        "Extinct fraction at horizon": "Not a population model"
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ou-fast",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 4,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": -0.05921807125260698,
+        "Final ensemble median": -0.14533962424682365,
+        "Extinct fraction at horizon": "Not a population model"
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ou-noisy",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 3,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": -0.14863623448720453,
+        "Final ensemble median": -0.5518487834108862,
+        "Extinct fraction at horizon": "Not a population model"
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ssa-subcritical",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 3,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 6.033333333333333,
+        "Final ensemble median": 6,
+        "Extinct fraction at horizon": 0.03333333333333333
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ssa-critical",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 29.433333333333334,
+        "Final ensemble median": 26,
+        "Extinct fraction at horizon": 0
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ssa-supercritical",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 50.166666666666664,
+        "Final ensemble median": 50,
+        "Extinct fraction at horizon": 0
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ssa-small",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 1.9,
+        "Final ensemble median": 1.5,
+        "Extinct fraction at horizon": 0.3333333333333333
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ssa-large",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 3,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 66.93333333333334,
+        "Final ensemble median": 68,
+        "Extinct fraction at horizon": 0
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ssa-long",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 3,
+      "metrics": {
+        "Replicates": 30,
+        "Final ensemble mean": 6.9,
+        "Final ensemble median": 7,
+        "Extinct fraction at horizon": 0.1
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "seed-replay",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Replicates": 20,
+        "Final ensemble mean": 0.5343622557783514,
+        "Final ensemble median": 0.25353756809181827,
+        "Extinct fraction at horizon": "Not a population model"
+      }
+    },
+    {
+      "lab": "randomness",
+      "example": "ensemble-uncertainty",
+      "status": "passed",
+      "rows": 241,
+      "plots": 2,
+      "ms": 17,
+      "metrics": {
+        "Replicates": 160,
+        "Final ensemble mean": 0.058434274832046884,
+        "Final ensemble median": -0.048213266376185615,
+        "Extinct fraction at horizon": "Not a population model"
+      }
+    },
+    {
       "lab": "branching",
       "example": "subcritical",
       "status": "passed",
       "rows": 26,
       "plots": 2,
-      "ms": 10,
+      "ms": 1,
       "metrics": {
         "Replicates": 80,
         "Final ensemble mean": 3.225,
@@ -446,7 +2044,7 @@
       "status": "passed",
       "rows": 26,
       "plots": 2,
-      "ms": 7,
+      "ms": 1,
       "metrics": {
         "Replicates": 80,
         "Final ensemble mean": 8.5,
@@ -461,7 +2059,7 @@
       "status": "passed",
       "rows": 19,
       "plots": 2,
-      "ms": 6,
+      "ms": 1,
       "metrics": {
         "Replicates": 80,
         "Final ensemble mean": 127.5,
@@ -471,12 +2069,207 @@
       }
     },
     {
+      "lab": "branching",
+      "example": "deep-subcritical",
+      "status": "passed",
+      "rows": 26,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 0,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 1,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "near-critical-low",
+      "status": "passed",
+      "rows": 26,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 5.05,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 0.5875,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "near-critical-high",
+      "status": "passed",
+      "rows": 26,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 16.025,
+        "Final ensemble median": 8,
+        "Extinct at horizon": 0.325,
+        "Theoretical eventual extinction": 0.6702842880044195
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "high-growth",
+      "status": "passed",
+      "rows": 15,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 716.125,
+        "Final ensemble median": 706,
+        "Extinct at horizon": 0,
+        "Theoretical eventual extinction": 0.0005326116432003364
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "single-founder",
+      "status": "passed",
+      "rows": 26,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 0.1,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 0.9875,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "many-founders",
+      "status": "passed",
+      "rows": 26,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 26.25,
+        "Final ensemble median": 24,
+        "Extinct at horizon": 0.1125,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "few-replicates",
+      "status": "passed",
+      "rows": 26,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Replicates": 12,
+        "Final ensemble mean": 0.5,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 0.8333333333333334,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "many-replicates",
+      "status": "passed",
+      "rows": 26,
+      "plots": 2,
+      "ms": 2,
+      "metrics": {
+        "Replicates": 180,
+        "Final ensemble mean": 2.9555555555555557,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 0.7055555555555556,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "short-horizon",
+      "status": "passed",
+      "rows": 9,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 6.25,
+        "Final ensemble median": 6,
+        "Extinct at horizon": 0.1875,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "long-horizon",
+      "status": "passed",
+      "rows": 41,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 0.45,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 0.9375,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "critical-single",
+      "status": "passed",
+      "rows": 36,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 0.8,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 0.95,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "supercritical-single",
+      "status": "passed",
+      "rows": 26,
+      "plots": 2,
+      "ms": 0,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 28.775,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 0.8125,
+        "Theoretical eventual extinction": 0.7241379310344829
+      }
+    },
+    {
+      "lab": "branching",
+      "example": "subcritical-many",
+      "status": "passed",
+      "rows": 31,
+      "plots": 2,
+      "ms": 1,
+      "metrics": {
+        "Replicates": 80,
+        "Final ensemble mean": 0.375,
+        "Final ensemble median": 0,
+        "Extinct at horizon": 0.925,
+        "Theoretical eventual extinction": 1
+      }
+    },
+    {
       "lab": "diffusion",
       "example": "periodic",
       "status": "passed",
       "rows": 241,
       "plots": 4,
-      "ms": 28,
+      "ms": 6,
       "metrics": {
         "Cells": 60,
         "Substeps": 1200,
@@ -492,7 +2285,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 4,
-      "ms": 21,
+      "ms": 5,
       "metrics": {
         "Cells": 60,
         "Substeps": 1200,
@@ -507,7 +2300,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 4,
-      "ms": 25,
+      "ms": 5,
       "metrics": {
         "Cells": 60,
         "Substeps": 1200,
@@ -522,7 +2315,7 @@
       "status": "passed",
       "rows": 241,
       "plots": 4,
-      "ms": 18,
+      "ms": 4,
       "metrics": {
         "Cells": 60,
         "Substeps": 1200,
@@ -532,12 +2325,232 @@
       }
     },
     {
+      "lab": "diffusion",
+      "example": "fine-grid",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 22,
+      "metrics": {
+        "Cells": 140,
+        "Substeps": 2400,
+        "Maximum stable substep": 0.00045918367346938773,
+        "Maximum balance error": 1.1102230246251565e-15,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.00003864879791382059
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "coarse-grid",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 2,
+      "metrics": {
+        "Cells": 24,
+        "Substeps": 1200,
+        "Maximum stable substep": 0.015624999999999998,
+        "Maximum balance error": 7.771561172376096e-16,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.0006492510037479082
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "slow-diffusion",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 5,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 1200,
+        "Maximum stable substep": 0.0125,
+        "Maximum balance error": 7.771561172376096e-16,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.00009604717281241903
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "fast-diffusion",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 7,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 1680,
+        "Maximum stable substep": 0.000625,
+        "Maximum balance error": 1.2212453270876722e-15,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.0000021526051230402743
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "long-domain",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 11,
+      "metrics": {
+        "Cells": 120,
+        "Substeps": 1200,
+        "Maximum stable substep": 0.005625000000000001,
+        "Maximum balance error": 5.329070518200751e-15,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.00001078168526680301
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "short-domain",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 7,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 1680,
+        "Maximum stable substep": 0.000625,
+        "Maximum balance error": 6.106226635438361e-16,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.0000021526051230402743
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "periodic-gaussian",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 5,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 1200,
+        "Maximum stable substep": 0.0025,
+        "Maximum balance error": 1.3877787807814457e-16,
+        "Boundary transfer": 0
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "noflux-sine",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 5,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 1200,
+        "Maximum stable substep": 0.0025,
+        "Maximum balance error": 7.771561172376096e-16,
+        "Boundary transfer": 0
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "fixed-symmetric",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 5,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 1200,
+        "Maximum stable substep": 0.0016666666666666666,
+        "Maximum balance error": 2.7755575615628914e-16,
+        "Boundary transfer": 0.21335716510771915
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "fixed-gradient",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 5,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 1200,
+        "Maximum stable substep": 0.0016666666666666666,
+        "Maximum balance error": 6.106226635438361e-16,
+        "Boundary transfer": 0.3645497974072866
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "short-time",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 2,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 240,
+        "Maximum stable substep": 0.0025,
+        "Maximum balance error": 7.771561172376096e-16,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.00003268907045161917
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "long-time",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 13,
+      "metrics": {
+        "Cells": 60,
+        "Substeps": 3120,
+        "Maximum stable substep": 0.004166666666666667,
+        "Maximum balance error": 9.992007221626409e-16,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.000016968274319406618
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "resolution-check-a",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 3,
+      "metrics": {
+        "Cells": 30,
+        "Substeps": 1200,
+        "Maximum stable substep": 0.01,
+        "Maximum balance error": 7.771561172376096e-16,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.0003713950027330881
+      }
+    },
+    {
+      "lab": "diffusion",
+      "example": "resolution-check-b",
+      "status": "passed",
+      "rows": 241,
+      "plots": 4,
+      "ms": 14,
+      "metrics": {
+        "Cells": 120,
+        "Substeps": 1680,
+        "Maximum stable substep": 0.000625,
+        "Maximum balance error": 1.4432899320127035e-15,
+        "Boundary transfer": 0,
+        "Analytic final max error": 0.00005042441659841579
+      }
+    },
+    {
       "lab": "fractals",
       "example": "triangle",
       "status": "passed",
       "rows": 12000,
       "plots": 1,
-      "ms": 27,
+      "ms": 4,
       "metrics": {
         "Computed points": 12000,
         "Discarded burn-in": 30,
@@ -550,7 +2563,7 @@
       "status": "passed",
       "rows": 12000,
       "plots": 1,
-      "ms": 26,
+      "ms": 3,
       "metrics": {
         "Computed points": 12000,
         "Discarded burn-in": 30,
@@ -563,10 +2576,174 @@
       "status": "passed",
       "rows": 22500,
       "plots": 1,
-      "ms": 42,
+      "ms": 10,
       "metrics": {
         "Grid points": 22500,
         "Iteration limit": 240
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "triangle-small",
+      "status": "passed",
+      "rows": 1000,
+      "plots": 1,
+      "ms": 1,
+      "metrics": {
+        "Computed points": 1000,
+        "Discarded burn-in": 30,
+        "Seed": 42
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "triangle-large",
+      "status": "passed",
+      "rows": 40000,
+      "plots": 1,
+      "ms": 11,
+      "metrics": {
+        "Computed points": 40000,
+        "Discarded burn-in": 30,
+        "Seed": 42
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "triangle-resolution",
+      "status": "passed",
+      "rows": 20000,
+      "plots": 1,
+      "ms": 3,
+      "metrics": {
+        "Computed points": 20000,
+        "Discarded burn-in": 30,
+        "Seed": 42
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "fern-small",
+      "status": "passed",
+      "rows": 2000,
+      "plots": 1,
+      "ms": 1,
+      "metrics": {
+        "Computed points": 2000,
+        "Discarded burn-in": 30,
+        "Seed": 42
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "fern-medium",
+      "status": "passed",
+      "rows": 12000,
+      "plots": 1,
+      "ms": 4,
+      "metrics": {
+        "Computed points": 12000,
+        "Discarded burn-in": 30,
+        "Seed": 42
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "fern-large",
+      "status": "passed",
+      "rows": 40000,
+      "plots": 1,
+      "ms": 8,
+      "metrics": {
+        "Computed points": 40000,
+        "Discarded burn-in": 30,
+        "Seed": 42
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "mandelbrot-lowres",
+      "status": "passed",
+      "rows": 3600,
+      "plots": 1,
+      "ms": 4,
+      "metrics": {
+        "Grid points": 3600,
+        "Iteration limit": 80
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "mandelbrot-medium",
+      "status": "passed",
+      "rows": 14400,
+      "plots": 1,
+      "ms": 3,
+      "metrics": {
+        "Grid points": 14400,
+        "Iteration limit": 160
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "mandelbrot-highres",
+      "status": "passed",
+      "rows": 48400,
+      "plots": 1,
+      "ms": 12,
+      "metrics": {
+        "Grid points": 48400,
+        "Iteration limit": 240
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "mandelbrot-shallow",
+      "status": "passed",
+      "rows": 22500,
+      "plots": 1,
+      "ms": 4,
+      "metrics": {
+        "Grid points": 22500,
+        "Iteration limit": 50
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "mandelbrot-deep",
+      "status": "passed",
+      "rows": 22500,
+      "plots": 1,
+      "ms": 10,
+      "metrics": {
+        "Grid points": 22500,
+        "Iteration limit": 500
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "iterated-map-comparison",
+      "status": "passed",
+      "rows": 15000,
+      "plots": 1,
+      "ms": 4,
+      "metrics": {
+        "Computed points": 15000,
+        "Discarded burn-in": 30,
+        "Seed": 42
+      }
+    },
+    {
+      "lab": "fractals",
+      "example": "affine-map-comparison",
+      "status": "passed",
+      "rows": 15000,
+      "plots": 1,
+      "ms": 1,
+      "metrics": {
+        "Computed points": 15000,
+        "Discarded burn-in": 30,
+        "Seed": 42
       }
     }
   ]

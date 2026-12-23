@@ -8,7 +8,7 @@
 | Academic, English | [PDF](academic_cv.pdf) | [PDF](academic_cv_with_photo.pdf) | 4 pages |
 | Lebenslauf, German | [PDF](industry_cv_german.pdf) | [PDF](industry_cv_german_with_photo.pdf) | 3 pages |
 
-These PDFs are ready to read or send; no document-building software is required. Each photo/no-photo pair has the same substantive content. Every edition describes five projects as question, method and outcome. The academic edition adds the scale drawing, manuscripts in preparation, FokoPlot, earlier studies and mentoring. All editions carry one title: computational scientist.
+These PDFs are ready to read or send; no document-building software is required. Each photo/no-photo pair has the same substantive content. Every edition describes five projects as question, method and outcome. The academic edition adds the scale drawing, manuscripts in preparation, FokoPlot, earlier studies and mentoring. All editions carry one title: computational scientist. Each project has a small ink icon that shows its idea (a plant between two soil layers, the cell wreath of a C₄ leaf, a growing fatty-acid chain, a ball between two valleys, a dye shared out at each cell division, a guess against a model curve). The same icons mark the jobs and papers that belong to the project. They are sketches, drawn by `tools/cv_icons.py` in the chilperic.github.io repository.
 
 The supplied portrait is included without retouching or cropping. Education is reverse chronological; Baccalauréat 2009 is included in the academic and German editions. The visible update date is in the footer. Ongoing training is not described as a completed qualification.
 

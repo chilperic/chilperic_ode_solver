@@ -4,7 +4,7 @@
     python3 tools/build_cvs.py --personal PATH      # also refresh assets/cv in chilperic.github.io
 
 One style (notebookcv.sty) and one text per language (cv-english.tex, cv-german.tex) feed all editions.
-scales.pdf is drawn by strip() in chilperic.github.io/tools/ink.py.
+scales.pdf is drawn by strip() in chilperic.github.io/tools/ink.py, icons/ by tools/cv_icons.py there.
 """
 import hashlib
 import json
@@ -20,6 +20,7 @@ SRC = ROOT / "site/cv/sources"
 EDITIONS = ["industry_cv", "industry_cv_with_photo", "academic_cv", "academic_cv_with_photo",
             "industry_cv_german", "industry_cv_german_with_photo"]
 SUPPORT = ["notebookcv.sty", "cv-english.tex", "cv-german.tex", "scales.pdf", "profile_photo.png"]
+SUPPORT += sorted(f"icons/{p.name}" for p in (SRC / "icons").glob("*.pdf"))
 UPDATED = "2026-12-23"
 
 
@@ -45,8 +46,9 @@ def sha(p):
 
 
 def copy_support(dst):
+    (dst / "icons").mkdir(exist_ok=True)
     for f in SUPPORT:
-        shutil.copy(SRC / f, dst)
+        shutil.copy(SRC / f, dst / f)
     shutil.copytree(SRC / "fonts", dst / "fonts", dirs_exist_ok=True)
 
 
