@@ -286,6 +286,16 @@
       sources: 'Foko Kuate, PhD thesis (Heinrich Heine University Düsseldorf), chapter 5, equations 5.1.3–5.1.28; values rounded from tables 5.4 and 5.7.',
     },
     {
+      id: 'glycolysis', subject: 'metabolism', title: 'Sugar burning in waves',
+      question: 'Why does yeast fed evenly with sugar burn it in pulses?',
+      states: [{ id: 'x', name: 'Split product (ADP)', unit: 'a.u.', y0: 0.4 }, { id: 'y', name: 'Sugar waiting (F6P)', unit: 'a.u.', y0: 1 }],
+      params: { b: P(0.6, 0.1, 1.2, 'a.u.', 'assumed', 'sugar supply'), a: P(0.08, 0.02, 0.2, 'a.u.', 'assumed', 'speed of the enzyme without its product') },
+      eqs: ['-x + a*y + x^2*y', 'b - a*y - x^2*y'],
+      t1: 60, timeUnit: 'a.u.', outputs: ['y', 'x'],
+      checks: ['The only resting point is x = b, y = b/(a + b²).'],
+      sources: 'Sel’kov (1968), European Journal of Biochemistry 4, 79, in its dimensionless form. One enzyme, phosphofructokinase, is switched on by its own product. Real glycolysis has about ten steps; amounts and time have no units here.',
+    },
+    {
       id: 'tcell-generations', subject: 'research', title: 'T cells dividing, generation by generation',
       question: 'How many cells sit in each generation after activation, and when does death overtake division?',
       lab: 'tcells/index.html', project: 'research/tcell-proliferation.html',

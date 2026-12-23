@@ -1,3 +1,10 @@
+## 87.0.0 — 23 December 2026
+
+- **Watch it move**, a new question for twelve models: water and carbon dioxide in a leaf pore, sugar burned in waves, an enzyme and its channel, T cells dividing, a ball between the two valleys of a chemical switch, and crowds of starts that circulate (Lorenz, Van der Pol, nerve, hunters and prey, epidemic, gene switch). It also works for your own equations. Every dot stands for an amount the model computed. Data in `app/live-model.js`, drawing in `app/live.js`, tests in `tests/app-live.mjs`.
+- New model: sugar burning in waves (Sel'kov 1968).
+- The map moves: water up the plant, carbon dioxide into the leaves, sugar to fruit and roots, a dividing cell, rivers, rain, seeds, climbers. "Hold still" stops it. Visitors who ask their device for less motion get the still map.
+- A fifth trail across the map: "everything that moves".
+
 ## 86.0.0 — 23 December 2026
 
 - The start page is one landscape in which every lab is a place. Click, zoom or drag; a card shows what is there and opens its models. Four questions can be followed from place to place. Drawn by `tools/bigmap.py` in chilperic.github.io into `app/map.svg`; behaviour in `app/map.js`.

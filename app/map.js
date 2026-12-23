@@ -36,6 +36,7 @@
     rain: ['A drop of rain', [['soil', 'It soaks into sand and runs off clay.', 'run.html?m=soak'], ['plants', 'A leaf pulls it up and spends it through its pores.', 'run.html?m=stomata-vpd'], ['optimization', 'The season may end early. When should the plant switch to seeds?', 'run.html?m=season'], ['numbers', 'Did the watered plants really grow better?', 'data.html?q=groups']]],
     cells: ['Cells that divide', [['cells', 'A hundred T cells wake up and divide.', 'run.html?m=tcell-generations'], ['ode', 'Count every generation with its own equation.', 'run.html?m=tcell-generations&q=scan'], ['chance', 'Follow single families. Many die out.', 'run.html?m=families'], ['numbers', 'Read the division rate from counted cells.', 'run.html?m=tcell-generations&q=fit']]],
   };
+  WAYS.moving = ['Watch it move', [['plants', 'Water leaves a leaf and CO₂ comes in through the same pores.', 'run.html?m=stomata-vpd&q=live'], ['metabolism', 'Yeast gets sugar evenly and burns it in pulses.', 'run.html?m=glycolysis&q=live'], ['cells', 'T cells wake up, divide and die.', 'run.html?m=tcell-generations&q=live'], ['ode', 'A chemical switch: push the ball into the other valley.', 'run.html?m=schlogl&q=live'], ['motion', 'Thirty-six almost equal worlds circle together, then lose each other.', 'run.html?m=lorenz&q=live']]];
   let cam = { x: 0, y: 0, w: W }, frame = 0, now = null, way = null; const strip = document.getElementById('map-way');
   const ratio = () => svg.clientWidth / Math.max(1, svg.clientHeight), full = () => Math.min(W, H * ratio()), small = () => innerWidth <= 760;
   const clamp = (c) => { const w = Math.max(260, Math.min(full(), c.w)), h = w / ratio(); return { w, x: Math.max(0, Math.min(W - w, c.x)), y: Math.max(0, Math.min(H - h, c.y)) }; };
@@ -85,6 +86,6 @@
   document.getElementById('map-in').onclick = () => zoom(0.65); document.getElementById('map-out').onclick = () => zoom(1.55); document.getElementById('map-all').onclick = () => whole(false);
   document.querySelectorAll('[data-way]').forEach((b) => { b.onclick = () => (way === b.dataset.way ? whole(false) : follow(b.dataset.way)); });
   let width = 0; new ResizeObserver(() => { if (box.clientWidth === width) { draw(); return; } width = box.clientWidth; if (now) go(frameOf(boxOf(find(now))), true); else if (!way) go({ w: full(), x: small() ? 20 : 0, y: 0 }, true); }).observe(box);
-  if (calm.matches) svg.querySelectorAll('.runner').forEach((n) => n.remove());
+  const still = document.getElementById('map-still'); if (calm.matches) { svg.querySelectorAll('.runner').forEach((n) => n.remove()); still.remove(); } else still.onclick = () => { const stop = !svg.animationsPaused(); svg[stop ? 'pauseAnimations' : 'unpauseAnimations'](); still.textContent = stop ? 'Let it move' : 'Hold still'; };
   box.classList.add('live');
 }());

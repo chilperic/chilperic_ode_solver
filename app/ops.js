@@ -153,7 +153,14 @@
     Object.keys(init).forEach((k) => { if (!eq[k]) throw new Error(`${k}(0) is set, but there is no equation d${k}/dt.`); });
     return { id: 'own', subject: 'own', title, question: '', states: order.map((s) => ({ id: s, name: s, unit: 'a.u.', y0: init[s] != null ? init[s] : 1 })), params: par, eqs: order.map((s) => eq[s].src), t1, timeUnit: unit, outputs: order.slice(0, 4), signed: true, checks: [], sources: 'Your own model.' };
   }
-  const OPS = { time, settle, scan, matters, chance, fit };
+  /* the moving pictures: a solved run plus the moments at which dots move, or many solved runs from many starts */
+  function live(card, o) {
+    const L = root.FokoLiveModel || require('./live-model.js'), k = L.kind(card.id), r = time(card, o); r.live = { kind: k, p: Object.fromEntries(Object.entries(card.params).map(([a, q]) => [a, o.params && o.params[a] != null ? o.params[a] : q.value])) };
+    if (k === 'dots') { const p = r.live.p, sim = A().simulate(card, { params: o.params, y0: o.y0, t1: o.t1, points: 2000 }).result, m = L.moments(card.id, sim.T, sim.Y, card.states.map((s) => s.id), p); Object.assign(r.live, { moves: m.list, first: m.first }); r.checks = r.checks.concat([{ pass: m.worst < 3, text: Object.keys(m.first).length ? `${m.list.length} moves drawn; in every pool the number of dots stays within ${Math.ceil(m.worst)} of the solution` : `${m.list.length} moves drawn, each when the solution has carried that much` }]); }
+    if (k === 'swarm') { const s = L.swarm(card, A().simulate, o); Object.assign(r.live, s); r.checks = [{ pass: s.lost === 0, text: `${s.runs.length} starting points, each followed with the full equations` }].concat(r.checks); }
+    return r;
+  }
+  const OPS = { time, live, settle, scan, matters, chance, fit };
   const api = Object.assign({ OPS, describe, parse, fmt, range, rng, run(op, card, o) { cards.validate(card); if (!OPS[op]) throw new Error('Unknown question.'); return OPS[op](card, o || {}); } });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.FokoOps = api;

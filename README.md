@@ -6,7 +6,7 @@ Draw what you think will happen. Then let a mathematical model of a living syste
 | Page | What it is for |
 | --- | --- |
 | `index.html` | Eight questions. You draw the curve first; the model draws its own; one paragraph says why. |
-| `models.html` | Sixteen labs, each with its own logo; behind them 37 models, each opened by one question. |
+| `models.html` | Sixteen labs, each with its own logo; behind them 38 models, each opened by one question. |
 | `run.html` | Runs any model: what happens, where it settles, what if, chance, what matters most, comparison with data. `?own=1` runs your own equations. |
 | `data.html` | Your own table, four questions: are the groups different, do two things go together, which curve fits, can I predict it? |
 | `book.html` | The free book, by part and chapter. |
@@ -27,6 +27,7 @@ NODE_PATH=$(npm root -g) node tests/app-browser.mjs   # every model, page, link 
 - The small experiments (season, ball of cells, contacts, town, boom and bust, climbers, matrix, fern): `app/more.js`, drawn by `app/run-more.js`
 - What visitors read about each model: `app/catalog.js`
 - "Your numbers": `app/data-ops.js`; `tests/app-data.mjs` compares it with SciPy
+- "Watch it move": what moves in which model is `app/live-model.js` (every dot stands for an amount the model computed), drawn by `app/live.js`, tested by `tests/app-live.mjs`
 - The eight guesses: `tools/guesses.mjs`; every curve is computed there, and `tests/app-guesses.mjs` checks it against theory
 - Numerical methods: `site/src/core/`; the questions of the run page: `app/ops.js`; the drawing sheet: `app/guess.js`
 - C3-C4 leaf: `site/src/core/leaf-c3c4.js`, with an independent Python version in `site/downloads/leaf_c3c4.py`

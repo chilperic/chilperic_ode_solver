@@ -18,7 +18,7 @@
   function show(m) {
     $('plot').classList.remove('busy'); const a = $('answer'); a.classList.toggle('bad', !m.ok);
     if (!m.ok) { a.textContent = m.message; $('checked').hidden = true; return; }
-    const r = last = m.r; a.textContent = plain(r.answer); let d = r;
+    const r = last = m.r; if (q === 'live') { film(r); return; } a.textContent = plain(r.answer); let d = r;
     if (r.series && r.series.length > 1 && q === 'time') { r.series = r.series.filter((s) => s.y); }
     if (q === 'time') { d = Object.assign({}, r, { ylabel: (r.series.length === 1 ? r.series[0].name : 'amount') + unit(r.unit) }); if (special && special.plane) d = plane(r); }
     else if (r.unit && !r.bars) d = Object.assign({}, r, { ylabel: r.ylabel + unit(r.unit) });
@@ -30,6 +30,12 @@
     if (can && !changed) base = { x: d.x, s: d.series.map((s) => ({ y: s.y, color: s.color })) };
     if (can && changed && base) d = Object.assign({}, d, { series: d.series.concat(base.s.map((s, i) => ({ name: i ? '' : 'before', y: resample(base.x, s.y, d.x), color: FokoStyle.muted, dash: true }))) });
     P.mount($('plot'), d); checks(r.checks); if (q === 'fit') estimates(r); $('py').hidden = !r.python; $('csv').hidden = !(r.x || r.bars);
+  }
+  /* the moving picture (app/live.js). A ball in a valley keeps its place when a slider changes the ground under it. */
+  function film(r) {
+    const moved = Object.keys(params).length > 0, w = window.FokoLive.spoken(card, r), rest = r.live.kind === 'valley' ? window.FokoLiveModel.rests(card.id, Object.fromEntries(Object.entries(card.params).map(([k, p]) => [k, params[k] != null ? params[k] : p.value]))).filter((x) => x.stable).length : 0;
+    const t = w || (rest > 1 ? 'The slope of the ground is the speed of the reaction. Push the ball over the hill and it stays there. Then bend the ground with a slider: where the ball rests depends on where it was.' : 'With these values there is only one valley, so the ball always comes back.');
+    $('guessbar').hidden = true; $('answer').textContent = t; checks(r.checks); $('py').hidden = !r.python; $('csv').hidden = false; window.FokoLive.mount($('plot'), card, r.live, r, { params, y0, moved, alt: `Moving picture: ${M.name}. ${t}` });
   }
   const resample = (x, y, to) => to.map((v) => { if (v < x[0] || v > x[x.length - 1] * (1 + 1e-9)) return NaN; let a = 0, b = x.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (x[m] <= v) a = m; else b = m; } return y[a] + (y[b] - y[a]) * (v - x[a]) / (x[b] - x[a]); });
   /* guess the next change: the old curve stays, the new one is covered until you have drawn it */
@@ -59,9 +65,9 @@
     const box = $('side'); box.replaceChildren(el('h2', '', 'Change something'));
     if (special) { special.side(box, q); return; }
     const outs = card.states.filter((s) => !/^EC\d|^En/.test(s.id)); if (q === 'scan') { box.append(choice('What if this changes…', Object.keys(card.params).filter((k) => card.params[k].max > card.params[k].min).map((k) => [k, label(k)]), scanKey, (v) => { scanKey = v; go(); })); }
-    if (outs.length > 1 && q !== 'fit') box.append(choice(q === 'time' ? 'Show' : 'Follow', (q === 'time' ? [['', 'main quantities']] : []).concat(outs.map((s) => [s.id, s.name])), out || (q === 'time' ? '' : defaults()[0]), (v) => { out = v; go(); }));
-    M.main.filter((s) => q !== 'scan' || s[0] !== scanKey).forEach(([k, lab, lo, hi, step]) => box.append(slider({ key: k, label: lab, lo, hi, step, unit: card.params[k].unit, value: params[k] != null ? params[k] : card.params[k].value, on: (v) => { params[k] = v; later(M.slow || q === 'matters' || q === 'scan' ? 350 : 60); } })));
-    if (M.start && ['time', 'chance'].includes(q)) { const [k, lo, hi, step] = M.start; box.append(slider({ key: 'start', label: 'Start: ' + card.states.find((s) => s.id === k).name.toLowerCase(), lo, hi, step, value: y0[k] != null ? y0[k] : card.states.find((s) => s.id === k).y0, on: (v) => { y0[k] = v; later(); } })); }
+    if (outs.length > 1 && !['fit', 'live'].includes(q)) box.append(choice(q === 'time' ? 'Show' : 'Follow', (q === 'time' ? [['', 'main quantities']] : []).concat(outs.map((s) => [s.id, s.name])), out || (q === 'time' ? '' : defaults()[0]), (v) => { out = v; go(); }));
+    M.main.filter((s) => q !== 'scan' || s[0] !== scanKey).forEach(([k, lab, lo, hi, step]) => box.append(slider({ key: k, label: lab, lo, hi, step, unit: card.params[k].unit, value: params[k] != null ? params[k] : card.params[k].value, on: (v) => { params[k] = v; later(M.slow || ['matters', 'scan', 'live'].includes(q) ? 350 : 60); } })));
+    if (M.start && (['time', 'chance'].includes(q) || (q === 'live' && M.id !== 'toggle' && window.FokoLiveModel.kind(M.id) !== 'swarm'))) { const [k, lo, hi, step] = M.start; box.append(slider({ key: 'start', label: 'Start: ' + card.states.find((s) => s.id === k).name.toLowerCase(), lo, hi, step, value: y0[k] != null ? y0[k] : card.states.find((s) => s.id === k).y0, on: (v) => { y0[k] = v; later(); } })); }
     if (M.plane && q === 'time') { M.view = M.view || {}; const b = el('button', 'textlink', M.view.plane ? 'Show it over time' : 'Show the shape of the path'); b.type = 'button'; b.onclick = () => { M.view.plane = !M.view.plane; side(); redraw(); }; box.append(b); }
     if (q === 'fit') fitBox(box);
     if (Object.keys(params).length || Object.keys(y0).length || t1) { const b = el('button', 'textlink', 'Start again'); b.type = 'button'; b.onclick = () => { params = {}; y0 = {}; t1 = undefined; out = ''; side(); values(); go(); }; box.append(b); }
@@ -102,7 +108,7 @@
     if (q === 'fit') { const D = readData(); if (!D.t.length) { $('plot').innerHTML = ''; $('plot').classList.remove('busy'); $('answer').classList.remove('bad'); $('answer').textContent = 'Paste your measurements, choose which values to estimate, then compare. Nothing leaves your computer.'; $('checked').hidden = true; return; } o.data = D; o.keys = fitKeys; }
     if (M.slow || q === 'scan' || q === 'matters') { $('answer').classList.remove('bad'); if (!last || M.slow) $('answer').textContent = 'Calculating… this one takes a few seconds.'; } ask(q, o);
   }
-  function pick(k) { q = k; armed = cover = null; guessText('', 'Guess my next change'); $('guessbar').hidden = true; document.querySelectorAll('#asks button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === k))); $('py').hidden = true; side(); go(); }
+  function pick(k) { q = k; window.FokoLive.stop(); window.FokoLive.forget(); armed = cover = null; guessText('', 'Guess my next change'); $('guessbar').hidden = true; document.querySelectorAll('#asks button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === k))); $('py').hidden = true; side(); go(); }
   function tabs(list) { const box = $('asks'); box.replaceChildren(...Object.entries(list).map(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.dataset.q = k; b.onclick = () => pick(k); return b; })); box.hidden = Object.keys(list).length < 2; }
 
   /* ── special models ── */
@@ -155,7 +161,7 @@
 
   /* ── own model ── */
   function own() {
-    M = { id: 'own', own: true, group: null, name: 'My model', ask: 'My own model', q: ['time', 'settle', 'scan', 'matters', 'fit'], main: [], scan: '' }; ownText = decodeURIComponent(location.hash.slice(1)) || localStorage.getItem('foko-own') || OWN; $('own').hidden = false; const ed = $('editor'); ed.value = ownText;
+    M = { id: 'own', own: true, group: null, name: 'My model', ask: 'My own model', q: ['time', 'live', 'settle', 'scan', 'matters', 'fit'], main: [], scan: '' }; ownText = decodeURIComponent(location.hash.slice(1)) || localStorage.getItem('foko-own') || OWN; $('own').hidden = false; const ed = $('editor'); ed.value = ownText;
     ed.oninput = () => { clearTimeout(ed._t); ed._t = setTimeout(() => { if (read()) { side(); works(); go(); } }, 450); }; $('own-new').onclick = () => { ed.value = '# My model\ndx/dt = -k*x\nk = 0.5\nx(0) = 1\ntime = 10'; ed.oninput(); }; return read();
   }
   function read() { const t = $('editor').value, msg = $('own-msg'); try { card = window.FokoOps.parse(t); ownText = t; try { localStorage.setItem('foko-own', t); } catch (_e) { /* private window */ } msg.textContent = ''; M.main = Object.entries(card.params).filter(([, p]) => p.max > p.min).slice(0, 6).map(([k, p]) => [k, p.note || k, p.min, p.max, 10 ** Math.floor(Math.log10((p.max - p.min) / 100))]); if (!card.params[scanKey]) scanKey = M.scan = M.main.length ? M.main[0][0] : ''; params = {}; y0 = {}; t1 = undefined; if (out && !card.states.some((s) => s.id === out)) out = ''; $('title').textContent = card.title; return true; } catch (e) { msg.textContent = e.message; return false; } }
