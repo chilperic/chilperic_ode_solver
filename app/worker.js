@@ -1,7 +1,7 @@
 /* Runs one question at a time, away from the page, so the page stays responsive. */
 'use strict';
 const V = self.location.search;
-importScripts('../site/assets/vendor/mathjs/math-15.2.0.js', ...['core/ode.js', 'core/steady.js', 'core/sensitivity.js', 'core/studio-compute.js', 'models/model-cards.js', 'core/ask.js'].map((f) => '../site/src/' + f + V), 'ops.js' + V);
+importScripts('fokoplot-style.js'); importScripts('../site/assets/vendor/mathjs/math-15.2.0.js', ...['core/ode.js', 'core/steady.js', 'core/sensitivity.js', 'core/studio-compute.js', 'models/model-cards.js', 'core/ask.js'].map((f) => '../site/src/' + f + V), 'ops.js' + V);
 self.onmessage = (e) => {
   const { id, op, card, own, options } = e.data;
   try {

@@ -100,15 +100,34 @@
     return String(src).replace(/\^/g, '**').replace(/\b(exp|log|sqrt|sin|cos|tan|abs)\(/g, 'np.$1(')
       .replace(/\bmax\(/g, 'np.maximum(').replace(/\bmin\(/g, 'np.minimum(').replace(/\(t > (\w+)\)/g, '(1.0 if t > $1 else 0.0)');
   }
+  /* The picture of a downloaded script: FokoPlot if it is installed, otherwise the same style written out as rcParams. */
+  function pythonPlot(card) {
+    const F = root.FokoStyle || (typeof require !== 'undefined' ? require('../../../app/fokoplot-style.js') : null); if (!F) return [];
+    const pt = (v) => +(v * 0.75).toFixed(2), units = [...new Set(card.states.map((x) => x.unit))];
+    return ['', 'if "--plot" in sys.argv:', '    import matplotlib', '    matplotlib.use("Agg")', '    import matplotlib.pyplot as plt', '    try:', '        import fokoplot', `        fokoplot.use("${F.theme}", "${F.context}")`,
+      '    except (ImportError, AssertionError):  # the FokoPlot style, written out', '        plt.rcParams.update({',
+      `            "figure.facecolor": "${F.surface}", "axes.facecolor": "${F.surface}", "savefig.facecolor": "${F.surface}",`,
+      `            "text.color": "${F.ink}", "axes.labelcolor": "${F.ink2}", "xtick.labelcolor": "${F.ink2}", "ytick.labelcolor": "${F.ink2}",`,
+      `            "axes.edgecolor": "${F.axis}", "xtick.color": "${F.axis}", "ytick.color": "${F.axis}", "grid.color": "${F.grid}",`,
+      `            "font.size": ${pt(F.px.font)}, "lines.linewidth": ${pt(F.px.line)}, "axes.linewidth": ${pt(F.px.axis)}, "grid.linewidth": ${pt(F.px.grid)},`,
+      '            "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "axes.grid.axis": "y", "axes.axisbelow": True,',
+      `            "legend.frameon": False, "axes.prop_cycle": plt.cycler(color=${JSON.stringify(F.series)}),`, '        })',
+      `    units = ${JSON.stringify(units)}`, `    states = ${JSON.stringify(card.states.map((x) => [x.name || x.id, x.unit]))}`,
+      '    fig, axes = plt.subplots(len(units), 1, figsize=(7.2, 1.2 + 2.8 * len(units)), sharex=True, squeeze=False, layout="constrained")',
+      '    for ax, unit in zip(axes[:, 0], units):', '        for (name, u), values in zip(states, sol.y):', '            if u == unit:', '                ax.plot(sol.t, values, label=name)',
+      '        ax.set_ylabel(unit); ax.legend()', `    axes[-1, 0].set_xlabel("time [${card.timeUnit}]")`,
+      '    name = os.path.splitext(os.path.basename(sys.argv[0]))[0] + ".png"', '    fig.savefig(name, dpi=200)', '    print("picture:", name, file=sys.stderr)'];
+  }
   function pythonScript(card, rec) {
     const ids = card.states.map((s) => s.id); const p = rec.params; const s = rec.settings;
     const lines = [
       '#!/usr/bin/env python3',
       `"""FokoLab run record ${rec.cardHash}: "${card.title}", question "${rec.question}".`,
       `Recreated with SciPy from the model card; created ${rec.createdAt}.`,
+      ...(rec.question === 'simulate' ? ['Add --plot to also save the picture (needs matplotlib).'] : []),
       'Units: ' + card.states.map((x) => `${x.id} [${x.unit}]`).join(', ') + `; time [${card.timeUnit}].`,
       '"""',
-      'import json', 'import numpy as np', 'from scipy.integrate import solve_ivp', '',
+      'import json', 'import os', 'import sys', 'import numpy as np', 'from scipy.integrate import solve_ivp', '',
       'params = ' + JSON.stringify(p, null, 1).replace(/\n\s*/g, ' '),
       'y0 = ' + JSON.stringify(card.states.map((x) => x.y0)), '',
       'def rhs(t, y, params=params):',
@@ -121,7 +140,7 @@
       lines.push(`t = np.linspace(${s.t0}, ${s.t1}, ${s.points})`,
         `sol = solve_ivp(rhs, (${s.t0}, ${s.t1}), y0, method="${method}", t_eval=t, rtol=${s.rtol}, atol=${s.atol})`,
         'assert sol.success, sol.message',
-        `print(json.dumps({${ids.map((id, i) => `"${id}_end": float(sol.y[${i}, -1])`).join(', ')}}))`);
+        `print(json.dumps({${ids.map((id, i) => `"${id}_end": float(sol.y[${i}, -1])`).join(', ')}}))`, ...pythonPlot(card));
     } else if (rec.question === 'steady') {
       lines.push('from scipy.optimize import root', `rng = np.random.default_rng(${s.seed})`,
         `scale = np.maximum(1, np.abs(np.array(y0, float)))`,

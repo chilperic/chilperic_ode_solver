@@ -1,3 +1,11 @@
+## 84.0.0 — 23 December 2026
+
+- Every plot now uses the FokoPlot style, theme "lab", from one generated file (`app/fokoplot-style.js`): colours checked for colour-blind readers, grid lines at the ticks, names in ink joined to their line. The squared paper behind plots is gone.
+- Downloaded Python scripts accept `--plot` and save the picture in the same style, with FokoPlot if it is installed and with written-out settings otherwise.
+- New logo: each letter is one subject, from a molecule to a plant, above a logarithmic scale.
+- CVs with more detail: five projects as question, method and outcome.
+- No model, solver or test threshold changed.
+
 ## 83.0.0 — 23 December 2026
 
 - The laboratories from before December 2026 are no longer published. Every old address forwards to its successor. The old version is on the branch `legacy/82.1.0`.

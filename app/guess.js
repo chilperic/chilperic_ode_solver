@@ -2,7 +2,8 @@
  * FokoGuess.mount(el, q, on): q = { x, y, ref, refName, name, xl, yl, min, max, mark, markLabel }; on.change(share drawn), returns { reveal, clear }. */
 (function (root) {
   'use strict';
-  const N = 80, RED = '#a83a36', BLUE = '#234b7a', GREEN = '#1f6a57', still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FokoStyle = (typeof self !== 'undefined' ? self : globalThis).FokoStyle || require('./fokoplot-style.js');
+  const N = 80, RED = FokoStyle.series[1], BLUE = FokoStyle.series[0], GREEN = FokoStyle.series[2], still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mount(el, q, on) {
     const P = root.FokoPlot, g = new Array(N).fill(null), xs = q.x, lo = q.min, hi = q.max, x0 = xs[0], x1 = xs[xs.length - 1]; let shown = false, out, svg, prev = null, cur = 0, W, H;
     const truth = (v) => { let i = 1; while (i < xs.length - 1 && xs[i] < v) i += 1; return q.y[i - 1] + (q.y[i] - q.y[i - 1]) * (v - xs[i - 1]) / (xs[i] - xs[i - 1]); }, xi = (i) => x0 + (x1 - x0) * i / (N - 1);
@@ -12,10 +13,10 @@
     function render(animate) {
       W = Math.max(300, Math.round(el.clientWidth)); H = W < 520 ? 330 : Math.min(470, Math.round(W * 0.56));
       const series = []; if (q.ref) series.push({ name: q.refName, color: q.refColor || BLUE, y: q.ref }); if (shown) series.push({ name: q.name || 'the model', color: GREEN, y: q.y, heavy: true });
-      out = P.draw({ x: xs, series, xlabel: q.xl, ylabel: q.yl, mark: q.mark, markLabel: q.markLabel, range: [lo, hi] }, W, H);
+      out = P.draw({ x: xs, series, xlabel: q.xl, ylabel: q.yl, mark: q.mark, markLabel: q.markLabel, range: [lo, hi], reserve: [q.name || 'the model', q.refName || ''] }, W, H);
       el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" ${shown ? 'role="img"' : 'role="application" tabindex="0"'} aria-label="${shown ? 'Your guess and the curve of the model' : 'Drawing sheet: ' + P.esc(q.yl) + ' against ' + P.esc(q.xl) + '. Draw with the pointer, or use the arrow keys: up and down set the height, right moves on.'}">${out.g}<path class="mine" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ${shown ? 'stroke-dasharray="1 7"' : ''}/><circle class="pen" r="6" fill="${RED}" visibility="hidden"/>${shown ? '' : `<text class="hint" x="${out.M.l + (W - out.M.l - out.M.r) / 2}" y="${out.M.t + (H - out.M.t - out.M.b) * (q.ref ? 0.12 : 0.45)}" text-anchor="middle" font-size="${W < 520 ? 21 : 25}" style="font-family:var(--hand);font-weight:700" fill="${RED}">draw your line here, from left to right</text>`}</svg>`;
       svg = el.firstChild; svg.style.touchAction = shown ? 'auto' : 'none'; svg.style.cursor = shown ? '' : 'crosshair'; update();
-      if (shown && animate && !still()) { const p = [...svg.querySelectorAll('path')].filter((n) => n.getAttribute('stroke') === GREEN).pop(); if (p) { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 1.4s ease-in-out'; p.style.strokeDashoffset = 0; } }
+      if (shown && animate && !still()) { const p = [...svg.querySelectorAll('path')].filter((n) => n.hasAttribute('data-line')).pop(); if (p) { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 1.4s ease-in-out'; p.style.strokeDashoffset = 0; } }
       if (!shown) listen();
     }
     function update() { svg.querySelector('.mine').setAttribute('d', line()); const h = svg.querySelector('.hint'); if (h && share() > 0) h.remove(); }

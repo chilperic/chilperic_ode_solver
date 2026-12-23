@@ -31,6 +31,8 @@ NODE_PATH=$(npm root -g) node tests/app-browser.mjs   # every model, page, link 
 - Numerical methods: `site/src/core/`; the questions of the run page: `app/ops.js`; the drawing sheet: `app/guess.js`
 - C3-C4 leaf: `site/src/core/leaf-c3c4.js`, with an independent Python version in `site/downloads/leaf_c3c4.py`
 - CVs: `site/cv/sources`, built by `tools/build_cvs.py`
+- Plots: the style (colours, strokes, type sizes) is `app/fokoplot-style.js`, written by the Python package FokoPlot 0.7.0:
+  `python3 -c "from fokoplot import web; web.write('app/fokoplot-style.js')"`. `app/plot.js` draws with it, and downloaded Python scripts use it with `--plot`.
 - Logo: written by `tools/logo.py` in the repository chilperic.github.io, then `tools/brand_raster.js` and `tools/brand_ico.py`
 
 Passing tests show that the arithmetic is right. They do not show that a model is right about nature.

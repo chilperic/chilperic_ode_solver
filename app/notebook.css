@@ -3,7 +3,7 @@
 @font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/Nunito-Regular.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/Nunito-Bold.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/Nunito-Italic.woff2) format("woff2")}
-:root{--paper:#fcfdfe;--grid:#e6edf3;--ink:#192c3a;--soft:#51626f;--rule:#d5dee6;--margin:#d98c8c;--mark:#ffef9f;--blue:#234b7a;--green:#1f6a57;--ochre:#9a6410;--violet:#6a4590;--red:#a83a36;
+:root{--paper:#fcfdfe;--grid:#e6edf3;--ink:#192c3a;--soft:#51626f;--rule:#d5dee6;--margin:#d98c8c;--mark:#ffef9f;--blue:#005a9d;--green:#1f6a57;--ochre:#9a6410;--violet:#822e88;--red:#b13e06;
  --hand:Caveat,"Segoe Print","Bradley Hand",cursive;--text:Nunito,"Segoe UI",system-ui,sans-serif;--w:1080px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--text)}
@@ -21,7 +21,7 @@ mark,.mk{background:linear-gradient(transparent 12%,var(--mark) 12% 88%,transpar
 .bar{display:flex;align-items:center;gap:28px;height:64px}.bar .logo{display:flex;align-items:center;margin-right:auto;text-decoration:none;color:var(--ink)}.bar .logo img{height:47px;width:auto;display:block}
 .bar nav{display:flex;gap:24px}.bar nav a{color:var(--ink);text-decoration:none;padding:6px 0;font-size:15.5px}.bar nav a:hover{text-decoration:underline}.bar nav a[aria-current]{background:linear-gradient(transparent 55%,var(--mark) 55% 92%,transparent 92%)}
 .paper{background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;border:1px solid var(--rule);border-radius:4px}
-.btn{display:inline-block;font:700 15.5px var(--text);color:#fff;background:var(--blue);border:1.5px solid var(--blue);border-radius:6px;padding:9px 18px;text-decoration:none;cursor:pointer}.btn:hover{background:#1a3a61}
+.btn{display:inline-block;font:700 15.5px var(--text);color:#fff;background:var(--blue);border:1.5px solid var(--blue);border-radius:6px;padding:9px 18px;text-decoration:none;cursor:pointer}.btn:hover{background:#00467b}
 .btn.line{background:none;color:var(--blue)}.btn.line:hover{background:#eaf1f8}
 .foot{border-top:1px solid var(--rule);margin-top:80px;padding:22px 0 40px;font-size:14.5px;color:var(--soft)}.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}.foot .wrap>:first-child{margin-right:auto}.foot a{color:var(--soft)}
 input[type=range]{width:100%;height:24px;margin:0;accent-color:var(--blue);cursor:pointer}

@@ -7,7 +7,7 @@ authors:
     given-names: "Chilperic Armel"
 repository-code: "https://github.com/chilperic/chilperic_ode_solver"
 url: "https://chilperic.github.io/chilperic_ode_solver/"
-version: "83.0.0"
+version: "84.0.0"
 date-released: "2026-12-23"
 keywords:
   - mechanistic modelling

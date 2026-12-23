@@ -5,20 +5,31 @@
 \renewcommand{\SideNote}{Curriculum\\vitae}
 \newcommand{\Methods}{%
 \section{Methods and tools}
-\lab{Models}{Differential equations, stochastic and branching processes, enzyme kinetics, leaf and plant physiology}
-\lab{Analysis}{Steady states, stability and bifurcation; parameter estimation, identifiability, sensitivity, uncertainty}
-\lab{Optimisation}{Constrained optimisation and optimal control with CasADi and IPOPT; CMA-ES}
-\lab{Software}{Python (NumPy, SciPy, SALib), Julia, R, MATLAB, JavaScript; Git, Linux, automated tests, LaTeX}
+\lab{Mechanistic models}{Ordinary and delay differential equations, mass action and enzyme rate laws, stochastic and branching processes, master equations, coupled carbon, heat and water balances}
+\lab{Dynamics}{Steady states, stability, bifurcation, bistability, oscillations, stiff systems}
+\lab{Inference}{Likelihood and least squares, identifiability, uncertainty, model comparison, Morris and Sobol sensitivity}
+\lab{Optimisation}{Constrained nonlinear optimisation and optimal control with CasADi and IPOPT; CMA-ES and evolutionary search}
+\lab{Programming}{Python (NumPy, SciPy, pandas, Matplotlib, SALib, CasADi), R, Julia, MATLAB, JavaScript}
+\lab{Working practice}{Git and GitHub, automated tests, continuous integration, Docker, conda, Linux, Jupyter, LaTeX}
 \lab{Languages}{French (native), English (proficient), German (B1, B2 course in progress)}
+}
+\newcommand{\Projects}{%
+\section{Selected projects}
+\project{2026, ongoing}{Which traits help a plant when water, nitrogen and cool air run short?}{A season model follows water and nitrate from two soil layers through roots and xylem to the leaf, day by day. Candidate plants are chosen under a price for nitrogen or under what the roots can supply, and then judged on seasons they were not chosen on. Predictions are fixed before each run.}{Python. Unpublished; code and reports on request. \href{https://chilperic.github.io/projects/plant-logic.html}{Summary}}
+\project{2022 – 2025}{When does a leaf profit from being C₄?}{A leaf model that solves carbon uptake in two cell types, leaf temperature, stomata and water supply together. Global sensitivity analysis ranked the traits; evolutionary search then looked for good combinations in seven climates.}{Python, CasADi, IPOPT, SALib. \href{https://chilperic.github.io/projects/leaf-model.html}{Summary}\enspace·\enspace\gh{photosynthesis-climate-adaptation-model}{code}}
+\project{2019 – 2023}{How does the liver build fat, and what makes it stop?}{Two models. The first has four pools, eight reactions and eighteen parameters; I derived the conditions under which it has two stable states. The second describes how fatty acid synthase lengthens the chain. Fitted to measured time courses of three fatty acids, it shows when a simple Michaelis–Menten law is good enough.}{Python. \href{https://chilperic.github.io/projects/fatty-acid.html}{Summary}\enspace·\enspace\gh{fatty-acid-denovo-synthesis-model}{synthesis code}\enspace·\enspace\gh{fatty-acid-metabolism-bistability}{liver code}}
+\project{2015 – 2019}{How can you count the divisions of a cell you cannot see?}{Smith–Martin and Cyton models of dividing and dying T cells, fitted by maximum likelihood to synthetic counts per generation, later extended to branching processes and master equations.}{R. \href{https://chilperic.github.io/projects/tcell.html}{Summary}\enspace·\enspace\gh{tcell-proliferation-models}{code}}
+\project{since 2025}{Can anyone question a model without installing anything?}{FokoLab runs 30 models in the browser. Visitors draw what they expect before the model answers, change the values, write their own equations or bring their own data. It solves stiff equations, finds steady states, ranks parameters, fits data and writes a Python script that repeats the run. Automated tests compare it with exact solutions and with SciPy.}{JavaScript, Python. \href{https://chilperic.github.io/chilperic_ode_solver/}{Open FokoLab}\enspace·\enspace\gh{chilperic_ode_solver}{code}}
+\ifacademic\project{since 2026}{Can every figure of a project share one readable style?}{FokoPlot, a Python package on top of Matplotlib: palettes checked for colour-blind readers, uniform colour maps, and sizes for papers, slides and web pages. FokoLab draws its plots from the same style.}{Python. Code on request.}\fi
 }
 \newcommand{\Education}{%
 \section{Education}
 \entry{2019 – 2023}{PhD, Quantitative and Theoretical Biology}{Heinrich Heine University Düsseldorf. Defended 7 March 2023.}
-\ifacademic Dissertation: \textit{Dynamic computational modeling of fatty acid de novo synthesis in the liver and qualitative analysis of fatty acid metabolism.} Supervisors: Oliver Ebenhöh and Adélaïde Raguin.\par\fi
+Dissertation: \textit{Dynamic computational modeling of fatty acid de novo synthesis in the liver and qualitative analysis of fatty acid metabolism.} Supervisors: Oliver Ebenhöh and Adélaïde Raguin.\par
 \entry{2017 – 2019}{Master in Mathematics and Fundamental Applications, modelling}{University of Yaoundé I, Cameroon. Grade: good (\textit{bien}).}
-\ifacademic Thesis on mathematical models of cell populations.\par\fi
-\entry{2015 – 2016}{MSc in Mathematical Sciences, with distinction}{AIMS Ghana and University of Cape Coast, Ghana}
-\ifacademic Overall mark 88 \%. Thesis: \textit{Reverse-engineering of T cell proliferation dynamics.}\par\fi
+Thesis on mathematical models of cell populations. Numerical analysis, dynamical systems and inverse problems.\par
+\entry{2015 – 2016}{MSc in Mathematical Sciences, with distinction}{AIMS Ghana and University of Cape Coast, Ghana. Overall mark 88 \%.}
+Thesis: \textit{Reverse-engineering of T cell proliferation dynamics.}\par
 \ifacademic\entry{2013 – 2014}{Master’s courses in mathematics and applications}{University of Douala, Cameroon}\fi
 \entry{2009 – 2012}{Bachelor in Mathematics}{University of Douala, Cameroon. Analysis, algebra and geometry.}
 \ifacademic\entry{2009}{Baccalauréat}{Collège La Confiance, Bafoussam, Cameroon}\fi
@@ -26,69 +37,65 @@
 \newcommand{\Publications}{%
 \section{Publications}
 \lab{2025, preprint}{Dourado, H., \textbf{Foko Kuate, C. A.}, Liebermeister, W., Lercher, M. J. Growth mechanics and the emergence of metabolic oscillations in growing cells. \textit{bioRxiv}. \doi{10.1101/2025.06.24.661369}}
-\lab{2023}{\textbf{Foko Kuate, C. A.}, Ebenhöh, O., Bakker, B. M., Raguin, A. Kinetic data for modeling the dynamics of the enzymes involved in animal fatty acid synthesis. \textit{Bioscience Reports} 43(7), BSR20222496. \doi{10.1042/BSR20222496}}
+\lab{2023, first author}{\textbf{Foko Kuate, C. A.}, Ebenhöh, O., Bakker, B. M., Raguin, A. Kinetic data for modeling the dynamics of the enzymes involved in animal fatty acid synthesis. \textit{Bioscience Reports} 43(7), BSR20222496. \doi{10.1042/BSR20222496}}
 \lab{2022}{Wilken, S. E., Besançon, M., Kratochvíl, M., \textbf{Foko Kuate, C. A.}, Trefois, C., Gu, W., Ebenhöh, O. Interrogating the effect of enzyme kinetics on metabolism using differentiable constraint-based models. \textit{Metabolic Engineering} 74, 72–82. \doi{10.1016/j.ymben.2022.09.002}}
 \ifacademic\lab{in preparation}{Two first-author manuscripts on plant adaptation between C₃ and C₄ photosynthesis.}\fi
+\lab{Book}{Foko Kuate, C. A. \textit{Scientific Modelling, AI and Research Software Engineering.} Free teaching book, 27 chapters with worked problems. \href{https://chilperic.github.io/chilperic_ode_solver/book.html}{Read it}}
 }
 \begin{document}
 \cvhead
 \section{Profile}
-Applied mathematician with a PhD in quantitative and theoretical biology. I turn biological questions into mechanistic models, estimate their parameters from data, test how far the conclusions hold, and publish the code so that others can repeat the work.\par
+Applied mathematician with a PhD in quantitative and theoretical biology and four years of research since. I turn biological questions into mechanistic models, estimate their parameters from data, test how far the conclusions hold, and publish the code so that others can repeat the work. My projects span enzymes, immune cells, leaves and crops. They share one interest: how living systems with limited resources settle, switch or change course.\par
 \ifacademic\Scales\fi
 \section{Experience}
 \entry{since Oct 2026}{Research Associate}{Computational Cell Biology, Heinrich Heine University Düsseldorf}
 \begin{itemize}
 \item Model how crop traits, temperature and soil water together determine carbon gain over a season.
-\item Test which traits are worth choosing under limits on nitrogen, water and heat.
+\item Build a soil-to-leaf season model and a leaf model that covers C₃, C₄ and the forms in between.
+\item Test which traits are worth choosing under limits on nitrogen, water and heat, on seasons that were not used for the choice.
+\item Work out which physiological assumptions decide the simulated answer.
 \end{itemize}
 \entry{Nov 2025 –\\Sep 2026}{Independent research and scientific software}{Düsseldorf}
 \begin{itemize}
 \item Built \href{https://chilperic.github.io/chilperic_ode_solver/}{FokoLab}, which runs, analyses and fits models of living systems in the browser.
-\item Published the code of my earlier research with examples, tests and instructions.
+\item Published the code of my earlier research as four packages with examples, tests, fixed environments and instructions.
+\item Wrote a free book on scientific modelling and research software.
 \end{itemize}
 \entry{Nov 2022 –\\Oct 2025}{Postdoctoral Researcher}{CEPLAS and Computational Cell Biology, Heinrich Heine University Düsseldorf}
 \begin{itemize}
 \item Developed a leaf model that couples carbon uptake, leaf temperature, stomata and water supply for C₃ and C₄ plants, in the group of Martin J. Lercher.
-\item Used Sobol sensitivity analysis and evolutionary optimisation to find influential traits across contrasting climates.
-\item Worked with experimental scientists; supervised two MSc and two BSc projects.
+\item Solved the coupled equations as a constrained optimisation problem with CasADi and IPOPT.
+\item Used Sobol sensitivity analysis and evolutionary optimisation to find influential traits and trade-offs across contrasting climates.
+\item Co-authored a theory of growing cells that studies when their metabolism oscillates (preprint, 2025).
+\item Worked with experimental scientists on questions, assumptions and results; led the C₄ plant project group; supervised two MSc and two BSc projects.
 \end{itemize}
 \entry{Aug 2019 –\\Aug 2022}{Marie Skłodowska-Curie Doctoral Researcher}{PoLiMeR Innovative Training Network, Heinrich Heine University Düsseldorf}
 \begin{itemize}
-\item Derived the conditions under which a model of liver fatty-acid metabolism has more than one steady state.
-\item Fitted a kinetic model of fatty-acid synthesis to three measured time courses.
-\item Wrote a first-author review of the enzyme data and co-authored a study on differentiable metabolic models.
+\item Built a four-variable model of liver fatty-acid metabolism and derived the conditions for two stable states.
+\item Fitted a kinetic model of fatty-acid synthesis to three measured time courses and showed when simpler rate laws describe it well.
+\item Collected and reviewed the kinetic data of the enzymes involved, published as first author.
+\item Co-authored a study on differentiable metabolic models that link enzyme kinetics with metabolic fluxes.
 \end{itemize}
 \entry{Nov 2017 –\\Mar 2019}{Research Fellow}{African Institute for Mathematical Sciences, Cameroon and Rwanda}
 \begin{itemize}
 \item Modelled T-cell division and death with branching processes, delay equations and master equations.
+\item Studied in R what can be inferred from counts of cells per generation.
 \item Taught applied mathematics, stochastic processes and scientific computing.
 \end{itemize}
-\newpage
-\ifacademic
-\Publications
-\section{Research software}
-\lab{FokoLab}{Models of living systems in the browser: simulation, steady states, sensitivity, fitting, export to Python. \href{https://chilperic.github.io/chilperic_ode_solver/}{Open it}; \gh{chilperic_ode_solver}{source}.}
-\lab{Leaves}{A leaf that must balance carbon, heat and water, for C₃ and C₄ plants in seven climates; built with Jérémie Muller-Prokob, Yvonne Danisch, Antonio Rigueiro and Jonas Brass. \gh{photosynthesis-climate-adaptation-model}{Source}.}
-\lab{Fatty acids}{\gh{fatty-acid-denovo-synthesis-model}{Synthesis model} and \gh{fatty-acid-metabolism-bistability}{liver metabolism model} from my doctoral work: when does one liver settle in two different states?}
-\lab{T cells}{Smith–Martin and Cyton models in R, compared on synthetic data. \gh{tcell-proliferation-models}{Source}.}
-\Education
-\newpage
-\Methods
-\else
-\Methods\Education\Publications
-\fi
+\Projects
+\ifacademic\Publications\Education\Methods\else\Methods\Education\Publications\fi
+\ifacademic\newpage\fi
 \section{Teaching, awards and training}
-\lab{Teaching}{More than 200 hours in mathematics, modelling, stochastic processes and scientific computing}
-\ifacademic\lab{Supervision}{Two MSc and two BSc research projects at Heinrich Heine University Düsseldorf}
-\lab{Service}{Representative of the early-career researchers in the PoLiMeR network; leader of the C₄ plant project group}\fi
-\lab{Awards}{F. K. A. Allotey Meritorious Award for best student and hackathon winner, AIMS Ghana, 2016; Marie Skłodowska-Curie fellowship, 2019–2022\ifacademic; Post-AIMS research bursary, 2017–2019\fi}
-\ifacademic
+\lab{Teaching}{More than 200 hours at AIMS and Heinrich Heine University: mathematics, modelling, stochastic processes and scientific computing}
+\lab{Supervision}{Two MSc and two BSc research projects at Heinrich Heine University Düsseldorf}
+\lab{Service}{Representative of the early-career researchers in the PoLiMeR network; leader of the C₄ plant project group}
+\lab{Awards}{F. K. A. Allotey Meritorious Award for best student, and hackathon winner, AIMS Ghana, 2016}
+\lab{Fellowships}{Marie Skłodowska-Curie fellowship, 2019–2022; Post-AIMS research bursary, 2017–2019}
 \lab{Training}{\textit{Hands-on Optimal Control with CasADi}, Leuven, 2023}
 \lab{}{\textit{Advanced Workshop on AI and Data Science for Doctoral Researchers in Medicine and Biology}, HeiCAD, December 2021}
 \lab{}{PoLiMeR network courses, 14 ECTS, 2020–2021: metabolism, combinatorial models of molecules, enzyme catalysis at surfaces, spatial regulation, intellectual property and entrepreneurship}
+\ifacademic
 \lab{}{Epidemiological Modelling Clinic, AIMS South Africa and SACEMA, 2018}
 \lab{Mentoring}{Bayer B4U University Mentoring Programme, with Benjamin Buer}
-\else
-\lab{Training}{Optimal control with CasADi, Leuven, 2023; AI and data science workshop, HeiCAD, 2021; PoLiMeR courses in metabolism and enzyme modelling, 14 ECTS, 2020–2021}
 \fi
 \end{document}

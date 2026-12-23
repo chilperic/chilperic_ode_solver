@@ -8,54 +8,73 @@
 \begin{document}
 \cvhead
 \section{Profil}
-Angewandter Mathematiker mit Promotion in quantitativer und theoretischer Biologie. Ich übersetze biologische Fragen in mechanistische Modelle, schätze ihre Parameter aus Daten, prüfe, wie weit die Schlüsse tragen, und veröffentliche den Code, damit andere die Arbeit wiederholen können.\par
+Angewandter Mathematiker mit Promotion in quantitativer und theoretischer Biologie und vier Jahren Forschung danach. Ich übersetze biologische Fragen in mechanistische Modelle, schätze ihre Parameter aus Daten, prüfe, wie weit die Schlüsse tragen, und veröffentliche den Code, damit andere die Arbeit wiederholen können. Meine Projekte reichen von Enzymen über Immunzellen und Blätter bis zu Nutzpflanzen. Sie verbindet eine Frage: Wie finden lebende Systeme mit knappen Mitteln ihr Gleichgewicht, und wann kippen sie?\par
 \section{Berufserfahrung}
 \entry{seit Okt. 2026}{Wissenschaftlicher Mitarbeiter}{Computational Cell Biology, Heinrich-Heine-Universität Düsseldorf}
 \begin{itemize}
 \item Modelle dazu, wie Pflanzenmerkmale, Temperatur und Bodenwasser den Kohlenstoffgewinn einer Saison bestimmen.
-\item Prüfung, welche Merkmale sich bei knappem Stickstoff, wenig Wasser und Hitze lohnen.
+\item Aufbau eines Saisonmodells vom Boden bis zum Blatt und eines Blattmodells für C₃, C₄ und Zwischenformen.
+\item Prüfung, welche Merkmale sich bei knappem Stickstoff, wenig Wasser und Hitze lohnen, mit Jahren, die nicht zur Auswahl dienten.
+\item Analyse, welche physiologischen Annahmen das Ergebnis bestimmen.
 \end{itemize}
 \entry{Nov. 2025 –\\Sep. 2026}{Eigenständige Forschung und wissenschaftliche Software}{Düsseldorf}
 \begin{itemize}
 \item Entwicklung von \href{https://chilperic.github.io/chilperic_ode_solver/}{FokoLab}: Modelle lebender Systeme im Browser rechnen, analysieren und an Daten anpassen.
-\item Veröffentlichung des Codes meiner früheren Forschung mit Beispielen, Tests und Anleitungen.
+\item Veröffentlichung des Codes meiner früheren Forschung als vier Pakete mit Beispielen, Tests und Anleitungen.
+\item Freies Lehrbuch zu wissenschaftlicher Modellierung und Forschungssoftware (Englisch).
 \end{itemize}
 \entry{Nov. 2022 –\\Okt. 2025}{Postdoktorand}{CEPLAS und Computational Cell Biology, Heinrich-Heine-Universität Düsseldorf}
 \begin{itemize}
 \item Blattmodell für C₃- und C₄-Pflanzen, das Kohlenstoffaufnahme, Blatttemperatur, Spaltöffnungen und Wasserversorgung verbindet (Gruppe Martin J. Lercher).
+\item Lösung der gekoppelten Gleichungen als Optimierungsproblem mit CasADi und IPOPT.
 \item Sensitivitätsanalyse nach Sobol und evolutionäre Optimierung für verschiedene Klimazonen.
-\item Zusammenarbeit mit experimentell Forschenden; Betreuung von zwei Master- und zwei Bachelorarbeiten.
+\item Mitautor einer Theorie wachsender Zellen, die untersucht, wann ihr Stoffwechsel schwingt (Preprint, 2025).
+\item Zusammenarbeit mit experimentell Forschenden; Leitung der Projektgruppe C₄-Pflanzen; Betreuung von zwei Master- und zwei Bachelorarbeiten.
 \end{itemize}
 \entry{Aug. 2019 –\\Aug. 2022}{Marie-Skłodowska-Curie-Doktorand}{PoLiMeR Innovative Training Network, Heinrich-Heine-Universität Düsseldorf}
 \begin{itemize}
-\item Bedingungen, unter denen ein Modell des Fettsäurestoffwechsels der Leber mehrere Gleichgewichte hat.
+\item Modell des Fettsäurestoffwechsels der Leber mit vier Größen; Herleitung der Bedingungen für zwei stabile Zustände.
 \item Anpassung eines kinetischen Modells der Fettsäuresynthese an drei gemessene Zeitverläufe.
-\item Übersichtsartikel zu Enzymdaten als Erstautor; Mitautor einer Studie zu differenzierbaren Stoffwechselmodellen.
+\item Übersichtsartikel zu den Enzymdaten als Erstautor.
+\item Mitautor einer Studie zu differenzierbaren Stoffwechselmodellen.
+\item Sprecher der Nachwuchsforschenden im Netzwerk.
 \end{itemize}
 \entry{Nov. 2017 –\\März 2019}{Research Fellow}{African Institute for Mathematical Sciences, Kamerun und Ruanda}
 \begin{itemize}
-\item Modelle für Teilung und Tod von T-Zellen: Verzweigungsprozesse, Differentialgleichungen mit Verzögerung.
+\item Modelle für Teilung und Tod von T-Zellen: Verzweigungsprozesse, Differentialgleichungen mit Verzögerung, Mastergleichungen.
 \item Lehre in angewandter Mathematik, stochastischen Prozessen und wissenschaftlichem Rechnen.
 \end{itemize}
-\newpage
+\section{Ausgewählte Projekte}
+\project{2026, laufend}{Welche Merkmale helfen einer Pflanze, wenn Wasser, Stickstoff und Kühle fehlen?}{Ein Saisonmodell verfolgt Wasser und Nitrat Tag für Tag aus zwei Bodenschichten durch Wurzeln und Xylem bis ins Blatt. Pflanzen werden nach einem Preis für Stickstoff oder nach dem Angebot der Wurzeln ausgewählt und dann in Jahren geprüft, die nicht zur Auswahl dienten.}{Python. Unveröffentlicht; Code und Berichte auf Anfrage. \href{https://chilperic.github.io/projects/plant-logic.html}{Zusammenfassung}}
+\project{2022 – 2025}{Wann lohnt es sich für ein Blatt, C₄ zu sein?}{Das Modell löst Kohlenstoffaufnahme in zwei Zelltypen, Blatttemperatur, Spaltöffnungen und Wasserversorgung gemeinsam. Eine globale Sensitivitätsanalyse ordnet die Merkmale; eine evolutionäre Suche findet gute Kombinationen für sieben Klimazonen.}{Python, CasADi, IPOPT, SALib. \href{https://chilperic.github.io/projects/leaf-model.html}{Zusammenfassung}\enspace·\enspace\gh{photosynthesis-climate-adaptation-model}{Code}}
+\project{2019 – 2023}{Wie baut die Leber Fett auf, und was hält sie an?}{Zwei Modelle. Das erste hat vier Größen, acht Reaktionen und achtzehn Parameter und kann in zwei stabilen Zuständen ruhen. Das zweite beschreibt, wie das Enzym Fettsäuresynthase die Kette verlängert, angepasst an Messungen von drei Fettsäuren.}{Python. \href{https://chilperic.github.io/projects/fatty-acid.html}{Zusammenfassung}\enspace·\enspace\gh{fatty-acid-denovo-synthesis-model}{Code Synthese}\enspace·\enspace\gh{fatty-acid-metabolism-bistability}{Code Leber}}
+\project{2015 – 2019}{Wie zählt man die Teilungen einer Zelle, die man nicht sieht?}{Smith-Martin- und Cyton-Modelle für T-Zellen, mit Maximum Likelihood an synthetische Zellzahlen je Generation angepasst.}{R. \href{https://chilperic.github.io/projects/tcell.html}{Zusammenfassung}\enspace·\enspace\gh{tcell-proliferation-models}{Code}}
+\project{seit 2025}{Kann jeder ein Modell befragen, ohne etwas zu installieren?}{FokoLab rechnet 30 Modelle im Browser. Man zeichnet zuerst die eigene Vermutung, dann antwortet das Modell. Eigene Gleichungen und eigene Daten sind möglich, und ein Python-Skript wiederholt jeden Lauf. Automatische Tests vergleichen die Ergebnisse mit exakten Lösungen und mit SciPy.}{JavaScript, Python. \href{https://chilperic.github.io/chilperic_ode_solver/}{FokoLab öffnen}\enspace·\enspace\gh{chilperic_ode_solver}{Code}}
 \section{Methoden und Werkzeuge}
-\lab{Modelle}{Differentialgleichungen, stochastische Prozesse, Enzymkinetik, Blatt- und Pflanzenphysiologie}
-\lab{Analyse}{Gleichgewichte, Stabilität, Bifurkation; Parameterschätzung, Identifizierbarkeit, Sensitivität, Unsicherheit}
+\lab{Modelle}{Differentialgleichungen, auch mit Verzögerung; Massenwirkung und Enzymkinetik; stochastische und Verzweigungsprozesse; gekoppelte Bilanzen für Kohlenstoff, Wärme und Wasser}
+\lab{Dynamik}{Gleichgewichte, Stabilität, Bifurkation, Bistabilität, Schwingungen, steife Systeme}
+\lab{Schätzung}{Likelihood und kleinste Quadrate, Identifizierbarkeit, Unsicherheit, Modellvergleich, Sensitivität nach Morris und Sobol}
 \lab{Optimierung}{Optimierung mit Nebenbedingungen und optimale Steuerung mit CasADi und IPOPT; CMA-ES}
-\lab{Software}{Python (NumPy, SciPy, SALib), Julia, R, MATLAB, JavaScript; Git, Linux, automatische Tests, LaTeX}
+\lab{Software}{Python (NumPy, SciPy, pandas, Matplotlib, SALib, CasADi), R, Julia, MATLAB, JavaScript}
+\lab{Arbeitsweise}{Git und GitHub, automatische Tests, Docker, conda, Linux, Jupyter, LaTeX}
 \lab{Sprachen}{Französisch (Muttersprache), Englisch (verhandlungssicher), Deutsch (B1, B2-Kurs läuft)}
+\newpage
 \section{Ausbildung}
 \entry{2019 – 2023}{Promotion (PhD), Quantitative und Theoretische Biologie}{Heinrich-Heine-Universität Düsseldorf. Disputation am 7. März 2023.}
+Dissertation zur dynamischen Modellierung der Fettsäuresynthese in der Leber. Betreuung: Oliver Ebenhöh und Adélaïde Raguin.\par
 \entry{2017 – 2019}{Master in Mathematik, Schwerpunkt Modellierung}{Universität Yaoundé I, Kamerun. Gesamtnote: gut (\textit{bien}).}
-\entry{2015 – 2016}{MSc in Mathematical Sciences, mit Auszeichnung}{AIMS Ghana und University of Cape Coast, Ghana}
+Masterarbeit zu mathematischen Modellen von Zellpopulationen.\par
+\entry{2015 – 2016}{MSc in Mathematical Sciences, mit Auszeichnung}{AIMS Ghana und University of Cape Coast, Ghana. Gesamtergebnis 88 \%.}
+Masterarbeit zur Vermehrung von T-Zellen.\par
 \entry{2009 – 2012}{Bachelor in Mathematik}{Universität Douala, Kamerun. Analysis, Algebra und Geometrie.}
 \entry{2009}{Baccalauréat (Hochschulreife)}{Collège La Confiance, Bafoussam, Kamerun}
 \section{Veröffentlichungen}
 \lab{2025, Preprint}{Dourado, H., \textbf{Foko Kuate, C. A.}, Liebermeister, W., Lercher, M. J. Growth mechanics and the emergence of metabolic oscillations in growing cells. \textit{bioRxiv}. \doi{10.1101/2025.06.24.661369}}
-\lab{2023}{\textbf{Foko Kuate, C. A.}, Ebenhöh, O., Bakker, B. M., Raguin, A. Kinetic data for modeling the dynamics of the enzymes involved in animal fatty acid synthesis. \textit{Bioscience Reports} 43(7), BSR20222496. \doi{10.1042/BSR20222496}}
+\lab{2023, Erstautor}{\textbf{Foko Kuate, C. A.}, Ebenhöh, O., Bakker, B. M., Raguin, A. Kinetic data for modeling the dynamics of the enzymes involved in animal fatty acid synthesis. \textit{Bioscience Reports} 43(7), BSR20222496. \doi{10.1042/BSR20222496}}
 \lab{2022}{Wilken, S. E., Besançon, M., Kratochvíl, M., \textbf{Foko Kuate, C. A.}, Trefois, C., Gu, W., Ebenhöh, O. Interrogating the effect of enzyme kinetics on metabolism using differentiable constraint-based models. \textit{Metabolic Engineering} 74, 72–82. \doi{10.1016/j.ymben.2022.09.002}}
 \section{Lehre, Preise und Weiterbildung}
 \lab{Lehre}{Mehr als 200 Stunden in Mathematik, Modellierung, stochastischen Prozessen und wissenschaftlichem Rechnen}
-\lab{Preise}{F. K. A. Allotey Meritorious Award für den besten Studenten und Sieger im Hackathon, AIMS Ghana, 2016; Marie-Skłodowska-Curie-Stipendium, 2019–2022}
+\lab{Preise}{F. K. A. Allotey Meritorious Award für den besten Studenten und Sieger im Hackathon, AIMS Ghana, 2016}
+\lab{Stipendien}{Marie-Skłodowska-Curie-Stipendium, 2019–2022; Post-AIMS-Forschungsstipendium, 2017–2019}
 \lab{Weiterbildung}{Optimale Steuerung mit CasADi, Leuven, 2023; Workshop zu KI und Data Science, HeiCAD, 2021; PoLiMeR-Kurse zu Stoffwechsel und Enzymmodellen, 14 ECTS, 2020–2021}
 \end{document}

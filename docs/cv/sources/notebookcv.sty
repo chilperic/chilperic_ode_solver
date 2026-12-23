@@ -10,7 +10,7 @@
 \setmainfont{Nunito}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
 \newfontfamily\hand{Caveat-Bold}[Path=fonts/,Extension=.ttf]
 \definecolor{Grid}{HTML}{E3EBF2}\definecolor{Margin}{HTML}{D98C8C}\definecolor{Mark}{HTML}{FFEF9F}
-\definecolor{Ink}{HTML}{192C3A}\definecolor{Navy}{HTML}{234B7A}\definecolor{Soft}{HTML}{51626F}
+\definecolor{Ink}{HTML}{192C3A}\definecolor{Navy}{HTML}{005A9D}\definecolor{Soft}{HTML}{51626F}
 \hypersetup{urlcolor=Navy,linkcolor=Navy,pdfauthor={Dr. Chilperic Armel Foko Kuate}}
 \newif\ifphoto \ifdefined\WithPhoto\phototrue\else\photofalse\fi
 \newif\ifacademic
@@ -53,6 +53,8 @@
 \renewcommand{\section}[1]{\Needspace{5\baselineskip}\vspace{9pt}\pdfbookmark[1]{#1}{#1}{\hand\fontsize{19}{20}\selectfont\color{Ink}#1\par}\nopagebreak\vspace{1pt}}
 % \entry{dates}{what}{where}
 \newcommand{\entry}[3]{\Needspace{4\baselineskip}\vspace{4pt}\side{#1}{\bfseries#2}\par\nopagebreak\vspace{-2.4pt}{\Small#3\par}\nopagebreak}
+% \project{years}{question}{what I did and what came out}{links}
+\newcommand{\project}[4]{\Needspace{5\baselineskip}\vspace{5pt}\side{#1}{\bfseries#2}\par\nopagebreak\vspace{-1pt}#3\par\nopagebreak{\Small#4\par}}
 \newcommand{\lab}[2]{\vspace{1.5pt}\side{#1}#2\par}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
 \newcommand{\gh}[2]{\href{https://github.com/chilperic/#1}{#2}}

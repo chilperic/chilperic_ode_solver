@@ -4,11 +4,11 @@
 
 | Edition | Without photo | With photo | Length |
 | --- | --- | --- | --- |
-| Two pages, English | [PDF](industry_cv.pdf) | [PDF](industry_cv_with_photo.pdf) | 2 pages |
-| Academic, English | [PDF](academic_cv.pdf) | [PDF](academic_cv_with_photo.pdf) | 3 pages |
-| Lebenslauf, German | [PDF](industry_cv_german.pdf) | [PDF](industry_cv_german_with_photo.pdf) | 2 pages |
+| Standard, English | [PDF](industry_cv.pdf) | [PDF](industry_cv_with_photo.pdf) | 3 pages |
+| Academic, English | [PDF](academic_cv.pdf) | [PDF](academic_cv_with_photo.pdf) | 4 pages |
+| Lebenslauf, German | [PDF](industry_cv_german.pdf) | [PDF](industry_cv_german_with_photo.pdf) | 3 pages |
 
-These PDFs are ready to read or send; no document-building software is required. Each photo/no-photo pair has the same substantive content. The academic edition adds the dissertation, theses, research software and training. All editions carry one title: computational scientist.
+These PDFs are ready to read or send; no document-building software is required. Each photo/no-photo pair has the same substantive content. Every edition describes five projects as question, method and outcome. The academic edition adds the scale drawing, manuscripts in preparation, FokoPlot, earlier studies and mentoring. All editions carry one title: computational scientist.
 
 The supplied portrait is included without retouching or cropping. Education is reverse chronological; Baccalauréat 2009 is included in the academic and German editions. The visible update date is in the footer. Ongoing training is not described as a completed qualification.
 
@@ -21,7 +21,7 @@ cd sources
 xelatex industry_cv_with_photo.tex   # run three times so the page totals settle
 ```
 
-`python3 tools/build_cvs.py` from the repository root rebuilds every edition, the copies in `assets/cv` and `docs`, and the hashes below; `--personal PATH` also refreshes the old public address `assets/cv/professional_cv.pdf` in the personal site, which now holds the two-page CV with photo.
+`python3 tools/build_cvs.py` from the repository root rebuilds every edition, the copies in `assets/cv` and `docs`, and the hashes below; `--personal PATH` also refreshes the old public address `assets/cv/professional_cv.pdf` in the personal site, which now holds the standard CV with photo.
 
 ## Verification
 
