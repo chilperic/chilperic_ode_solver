@@ -1,3 +1,9 @@
+## 94.0.0 — 24 December 2026
+
+- **A new map.** The start page begins with four old questions: What moves the world? What can I know? What is alive? How shall we live together? Each is the source of a river that runs through time. Along it stand 32 answers, from notches in a bone to a switch built from genes. Each one raises the next question, some were wrong, and every one can be tried. The rivers end in what nobody knows yet.
+- A slider and “Let time run” show what was known in which year. The scale is stretched where much happened.
+- Every lab has its place on a river. The data are in `app/rivers.js`; `tools/rivermap.py` in the repository chilperic.github.io draws them. The old landscape and its five trails are gone.
+
 ## 93.1.0 — 24 December 2026
 
 - Audit. The workshop now reads ordinary English: “if a, b”, “b if a”, “only if”, “if and only if”, “unless”, “it does not rain”, “isn’t”. Before, such sentences were taken as one piece and the answer could mislead. It also says when a word such as “all” or “nobody” is beyond it.
