@@ -1,3 +1,10 @@
+## 95.0.0 — 24 December 2026
+
+- **The landscape is back** as the main map: every place is a lab, as before. New: every road starts at one of six deep questions. A question leads from place to place, one answer after the other, and its trail grows on the land. Each place also shows the questions that led there.
+- **Through time** (`time.html`): the same questions as a long timeline with 62 answers in ten ages. New are the golden age of mathematics (Euler, Galois, Riemann, Hilbert, Noether, Grothendieck, Wiles), zero in India, relativity and the atom, DNA, gene scissors, protein folding, the printing press, the internet, the web, social media, deep learning, machines that talk, and the vaccines of 2020.
+- Two new questions: “Is mathematics found or invented?” and “Can a machine think?”. Every answer on the land links to its moment in time, and back.
+- `tools/bigmap.py` draws the land (`app/map.svg`), `tools/rivermap.py` the timeline (`app/time.svg`).
+
 ## 94.0.0 — 24 December 2026
 
 - **A new map.** The start page begins with four old questions: What moves the world? What can I know? What is alive? How shall we live together? Each is the source of a river that runs through time. Along it stand 32 answers, from notches in a bone to a switch built from genes. Each one raises the next question, some were wrong, and every one can be tried. The rivers end in what nobody knows yet.
