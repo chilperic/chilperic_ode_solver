@@ -1,3 +1,25 @@
+## 93.1.0 — 24 December 2026
+
+- Audit. The workshop now reads ordinary English: “if a, b”, “b if a”, “only if”, “if and only if”, “unless”, “it does not rain”, “isn’t”. Before, such sentences were taken as one piece and the answer could mislead. It also says when a word such as “all” or “nobody” is beyond it.
+- Wording: one voting sentence claimed more than Arrow’s theorem says; the check under “Where to draw the border” was only true for wide borders; the map shows many ways to model life, not all.
+- On phones the menu fits in one line. Flags on the shore no longer cover its label.
+
+## 93.0.0 — 24 December 2026
+
+- **When to stop**: a room about reasoning on reasoning, with two models, `border` and `stopping`. 51 models.
+
+## 92.0.0 — 24 December 2026
+
+- **When opposites meet** (`dialectic`): two opposites that act on each other settle, exclude each other or turn for ever.
+
+## 91.0.0 — 24 December 2026
+
+- Questions has rooms: who contains whom, what can be known, and a workshop for arguments. “But why?” ladders at the round table.
+
+## 90.0.0 — 24 December 2026
+
+- **A round table for big questions**, and the Society lab with vote, opinions, trust, milk; `ageing` in Evolution.
+
 ## 89.0.0 — 23 December 2026
 
 - New lab **Limits**: what can be known from inside. It has its own logo and Gödel's island on the map.

@@ -31,7 +31,7 @@ section.block{padding-top:52px}section.block>h2{margin-bottom:6px}
 .data-in.tall{min-height:250px;resize:vertical}.filelink{display:inline-block}.filelink:focus-within{outline:3px solid #6fa8dc;outline-offset:2px}
 .bookhead{display:flex;gap:40px;align-items:center}.bookhead img{border:1px solid var(--rule);border-radius:4px;flex:none;height:auto}.chap{margin:0 0 8px;padding-left:34px}.chap li{padding:4px 0}
 @media (max-width:640px){.bookhead{flex-direction:column;align-items:flex-start;gap:20px}.bookhead img{width:150px}}
-@media (max-width:640px){.bar nav{gap:0 13px}.bar nav a{font-size:14.5px}}
+@media (max-width:640px){.bar nav{gap:0 13px}.bar nav a{font-size:14.5px}}@media (max-width:440px){.bar nav{gap:0;justify-content:space-between;width:100%;flex-wrap:nowrap}.bar nav a{font-size:clamp(12.5px,3.45vw,14px)}}
 
 /* labs: every lab has its own hand-written logo */
 .labs-page{padding-top:30px}.labs-page .back{margin:0 0 6px}.labs-top{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}.labs-top input{margin-left:auto;width:210px}
