@@ -16,6 +16,7 @@
     soil: 'Water goes in, up through the {plants|plants} and out through their leaves. How fast each step runs is a question for {ode|equations of change}.',
     paradise: 'Nobody asked for these questions. Years later they turn up in {maths|shapes}, in knotted DNA in {cells|cells}, and in the {motion|weather}. Next door you reach the {limits|limits} of all this.',
     limits: 'The drawing shows the whole island, until it has to show itself. A model meets the same trouble. Then you need another view: {numbers|real numbers}, or another {ode|model}.',
+    society: 'Nobody sits at the head of this table. Follow single people and you have {agents|agents}. Follow a habit for a thousand years and you are in {populations|evolution}. What it all means is a question for {limits|the limits}.',
     ode: 'You need to know how fast things flow in and out. Measured {numbers|numbers} tell you whether the speeds are right.',
     agents: 'When everybody is alike, a crowd behaves like {ode|a smooth flow}. When a few know everyone, it does not.',
     optimization: 'The highest point is only as good as the landscape. Check it against {numbers|real numbers}.',
@@ -26,6 +27,7 @@
     own: 'Start with {ode|how fast things change}. Then bring {numbers|your numbers}.',
   };
   const MORE = {
+    society: [['questions.html', 'What can nine sciences say about truth, death or right and wrong?'], ['run.html?m=vote', 'Can a group want nothing clear when everybody in it does?'], ['run.html?m=opinions', 'When does talking bring people together?'], ['run.html?m=trust', 'When is it worth being kind first?']],
     numbers: [['data.html?q=groups', 'Are the groups different?'], ['data.html?q=together', 'Do two things go together?'], ['data.html?q=curve', 'Which curve fits?']],
     learning: [['data.html?q=predict', 'Can one column be predicted from the others?'], ['data.html?q=curve', 'Which curve fits?']],
     own: [['run.html?own=1', 'Write one line per equation'], ['book.html', 'Learn how in the free book']],
@@ -59,7 +61,7 @@
     const p = find(k); if (!p) return; clearWay(); now = k; const [name, says] = C.LABS[k], img = p.querySelector('image').getAttribute('href'), title = el('h2'); title.tabIndex = -1; const pic = el('img'); pic.src = img; pic.alt = name; title.append(pic);
     const list = el('ul', 'here'), own = MORE[k], items = own || C.inLab(k).slice(0, 4).map((m) => ['run.html?m=' + m.id, m.ask, m.id]);
     items.forEach(([href, text, id]) => { const li = el('li'), a = el('a'); a.href = href; if (id) { const i = el('img'); i.src = `app/tiles/${id}.svg?${key}`; i.alt = ''; i.width = 80; i.height = 45; a.append(i); } a.append(el('span', '', text)); li.append(a); if (id) { const s = (v) => { const g = svg.querySelector(`.signs[data-of="${k}"] [data-m="${id}"]`); if (g) g.classList.toggle('lit', v); }; li.onmouseenter = () => s(true); li.onmouseleave = () => s(false); } list.append(li); });
-    const n = own ? 0 : C.inLab(k).length, all = el('a', 'btn', own ? { numbers: 'Bring a table', learning: 'Let it learn', own: 'Write a model' }[k] : n > 4 ? `Enter the lab: ${n} models` : 'Enter the lab'); all.href = p.getAttribute('href');
+    const n = own ? 0 : C.inLab(k).length, all = el('a', 'btn', own ? { numbers: 'Bring a table', learning: 'Let it learn', own: 'Write a model', society: 'Enter the lab' }[k] : n > 4 ? `Enter the lab: ${n} models` : 'Enter the lab'); all.href = p.getAttribute('href');
     card.replaceChildren(head(title), el('p', '', says), list, rich(NEXT[k]), all); card.hidden = false; card.scrollTop = 0; mark(k); signs(k); go(frameOf(boxOf(p))); if (focus) title.focus({ preventScroll: true }); if (small() && focus) card.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   }
   const trail = svg.querySelector('#trail');

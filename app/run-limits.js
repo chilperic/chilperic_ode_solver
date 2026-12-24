@@ -115,6 +115,31 @@
       eqs: 'come = 10 % + 80 % ÷ (1 + e<sup>± k (forecast − 60 %)</sup>)<br>honest forecast: come(forecast) = forecast', sources: 'Grunberg and Modigliani (1954), The predictability of social events, Journal of Political Economy 62, 465. Simon (1954), Bandwagon and underdog effects, Public Opinion Quarterly 18, 245. The bar that nobody can predict: Arthur (1994), American Economic Review 84, 406. The reaction curve is made up.',
     });
 
-    return Object.assign(earlier ? earlier(t) : {}, { line, shadow, rivals, forecast });
+    const border = () => ({
+      asks: one,
+      side(box) { box.append(slider({ key: 'c', label: 'How strongly neighbours act on each other', lo: 0.05, hi: 0.495, step: 0.005, value: val('c', 0.42), on: set('c') }), slider({ key: 'n', label: 'Neighbours you keep on each side', lo: 0, hi: 30, step: 1, value: val('n', 3), on: set('n') })); },
+      draw() {
+        const c = val('c', 0.42), n = val('n', 3), miss = S.missed(c, n), need = S.enough(c, 0.01), small = innerWidth < 600, x = Array.from({ length: 31 }, (_, i) => i), d = { x, series: [{ name: 'what you miss', y: x.map((k) => 100 * S.missed(c, k)), color: RED }], xlabel: small ? 'neighbours kept' : 'neighbours kept on each side', ylabel: 'what you miss [%]', mark: n, markLabel: 'your border' };
+        plotBox(d); keep(d);
+        say(`${n ? `You keep ${n} on each side and call the rest “outside”.` : 'You look at one alone and call everything else “outside”.'} That misses ${miss < 0.001 ? 'less than 0.1' : num(100 * miss, miss < 0.1 ? 1 : 0)} % of what happens in the middle. ${miss <= 0.01 ? 'For most purposes you may stop here. The world goes on outside, but it hardly matters for this question.' : need > 30 ? `Here even the far neighbours matter. You would have to keep ${need} to come within 1 %. Such a system has no natural border.` : `Keep ${need} and you come within 1 %.`}`,
+          [{ pass: true, text: 'Once the border is wide, every further neighbour cuts the error by about the same factor. The error gets small, but never zero.' }, { pass: S.missed(c, 30) <= S.missed(c, 0), text: 'A wider border never makes this answer worse. In real models it can, because everything you add has to be measured.' }]);
+      },
+      eqs: 'x<sub>i</sub> = 1 + c · (x<sub>i−1</sub> + x<sub>i+1</sub>), &nbsp; the ones outside the border are set to 0<br>missed = 1 ÷ cosh((n + 1) · k), &nbsp; cosh k = 1 ÷ (2c)', sources: 'An exact solution of a linear chain, found for this page and compared with a direct calculation. Real neighbours are not alike, and real ties are not all the same.',
+    });
+
+    const stopping = () => ({
+      asks: one,
+      side(box) { box.append(slider({ key: 'sure', label: 'Stop when you are this sure', lo: 55, hi: 99.5, step: 0.5, unit: '%', value: val('sure', 95), on: set('sure') }), slider({ key: 'clear', label: 'How clear each look is', lo: 0.05, hi: 0.5, step: 0.01, value: val('clear', 0.1), on: set('clear') }), slider({ key: 'cost', label: 'Price of 100 looks (a right answer is worth 100)', lo: 0.5, hi: 60, step: 0.5, value: val('cost', 10), on: set('cost') })); },
+      draw() {
+        const m = val('clear', 0.1), p = val('sure', 95) / 100, k = val('cost', 10) / 1e4, top = S.best(m, k), T = S.looks(m, p), x = Array.from({ length: 100 }, (_, i) => 50 + 0.5 * i).slice(1), d = { x, series: [{ name: 'worth in the end', y: x.map((v) => 100 * S.gain(m, k, v / 100)), color: BLUE }], xlabel: 'how sure you want to be [%]', ylabel: 'worth in the end', mark: 100 * p, markLabel: 'you stop' };
+        d.series[0].y = d.series[0].y.map((v) => Math.max(0, v)); plotBox(d); keep(d);
+        const off = 100 * (S.gain(m, k, top) - S.gain(m, k, p));
+        say(`To be ${num(100 * p, p * 100 % 1 ? 1 : 0)} % sure you need about ${Math.max(1, Math.round(T))} looks. ${off < 0.5 ? 'That is a good moment to stop. A little earlier or later hardly matters.' : p > top ? `You think too long. Beyond ${num(100 * top, 0)} % every bit of certainty costs more than it is worth.` : `You stop too early. Up to ${num(100 * top, 0)} %, another look is still worth its price.`}`,
+          [{ pass: true, text: `The best place to stop is ${num(100 * top, 1)} % sure, not 100 %. Full certainty would need looks without end.` }, { pass: S.gain(m, k, top) >= S.gain(m, k, p) - 1e-9, text: 'You could also ask how long to think about this choice. That question has the same shape, one level up.' }]);
+      },
+      eqs: 'looks needed on average = ln(p ÷ (1 − p)) · (2p − 1) ÷ (2 · clear²)<br>worth in the end = p − price · looks', sources: 'Wald (1945), Sequential tests of statistical hypotheses, Annals of Mathematical Statistics 16, 117. Two possible answers, equally likely at first, and many small looks that do not depend on each other.',
+    });
+
+    return Object.assign(earlier ? earlier(t) : {}, { line, shadow, rivals, forecast, border, stopping });
   };
 }(typeof self !== 'undefined' ? self : globalThis));

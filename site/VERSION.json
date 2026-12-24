@@ -1,8 +1,8 @@
 {
-  "version": "89.0.0",
-  "release": "The Limits lab: what can be known from inside",
-  "built": "2026-12-23",
+  "version": "93.1.0",
+  "release": "Reasoning about reasoning: where to draw the border, and when to stop",
+  "built": "2026-12-24",
   "legacy_branch": "legacy/82.1.0",
   "distribution": "GitHub Pages",
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }
