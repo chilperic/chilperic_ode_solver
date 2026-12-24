@@ -67,7 +67,15 @@
   }
   const correct = (kind, k, p, n) => { const out = [p]; for (let i = 0; i < n; i += 1) out.push(crowd(kind, k, out[i])); return out; };
 
-  const api = { VISITORS, cut, stay, butterfly, guessState, LAWS, measure, fit, mistaken, crowd, honest, correct };
+  /* ── Where to draw the border. A long row of neighbours, each fed from outside and by the two beside it (strength c < 1/2).
+   * Keep n on each side and forget the rest: how wrong is the one in the middle? The exact answer is 1/cosh((n + 1) k) with cosh k = 1/(2c) ── */
+  const missed = (c, n) => (c <= 0 ? 0 : 1 / Math.cosh((n + 1) * Math.acosh(1 / (2 * c))));
+  const enough = (c, small) => { let n = 0; while (missed(c, n) > small && n < 1e5) n += 1; return n; };
+  /* ── When to stop. Evidence comes in small noisy steps with drift m; stop as soon as you are p sure. Exact mean number of looks (Wald) ── */
+  const looks = (m, p) => Math.log(p / (1 - p)) / (2 * m * m) * (2 * p - 1);
+  const gain = (m, cost, p) => p - cost * looks(m, p);
+  const best = (m, cost) => { let lo = 0.5, hi = 1 - 1e-9; for (let k = 0; k < 200; k += 1) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (gain(m, cost, a) < gain(m, cost, b)) lo = a; else hi = b; } return (lo + hi) / 2; };
+  const api = { missed, enough, looks, gain, best, VISITORS, cut, stay, butterfly, guessState, LAWS, measure, fit, mistaken, crowd, honest, correct };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.FokoLimits = api;
 }(typeof self !== 'undefined' ? self : globalThis));

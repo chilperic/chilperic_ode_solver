@@ -6,11 +6,12 @@ Draw what you think will happen. Then let a mathematical model of a living syste
 | Page | What it is for |
 | --- | --- |
 | `index.html` | Eight questions. You draw the curve first; the model draws its own; one paragraph says why. |
-| `models.html` | Eighteen labs, each with its own logo; behind them 49 models, each opened by one question. |
+| `models.html` | Eighteen labs, each with its own logo; behind them 51 models, each opened by one question. |
 | `questions.html` | Seven big questions and nine sciences at one round table, with models to try. |
 | `sciences.html` | Which science contains which, and one bridge between every two of the nine. |
 | `shore.html` | Known, not yet known, never knowable, nobody can tell: twelve questions to sort. |
 | `think.html` | A workshop for logic: write down what you accept, see what follows, find the contradiction. |
+| `stop.html` | Reasoning about reasoning: the border of a system, the levels above it, and when to stop. |
 | `run.html` | Runs any model: what happens, where it settles, what if, chance, what matters most, comparison with data. `?own=1` runs your own equations. |
 | `data.html` | Your own table, four questions: are the groups different, do two things go together, which curve fits, can I predict it? |
 | `book.html` | The free book, by part and chapter. |
@@ -21,7 +22,7 @@ Everything runs in the browser. No data leave the computer.
 ## Change something
 
 ```bash
-node tools/build_app.mjs            # writes the ten pages and app/guesses.json (add --tiles to redraw the thumbnails)
+node tools/build_app.mjs            # writes the eleven pages and app/guesses.json (add --tiles to redraw the thumbnails)
 python3 -m http.server 8941         # then open http://localhost:8941/
 npm test                            # numerics, model cards, leaf model, experiments, statistics, guesses
 NODE_PATH=$(npm root -g) node tests/app-browser.mjs   # every model, page, link and old address in a real browser
