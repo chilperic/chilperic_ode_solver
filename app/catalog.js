@@ -2,7 +2,7 @@
  * Equations, units and sources are not repeated here; they live on the model cards (site/src/models/model-cards.js). */
 (function (root) {
   'use strict';
-  const GROUPS = { plants: ['Plants', 'green'], metabolism: ['Metabolism', 'ochre'], cells: ['Cells & genes', 'violet'], populations: ['Populations & evolution', 'red'], motion: ['Motion, control & pattern', 'blue'], maths: ['Shapes & numbers', 'blue'], soil: ['Soil', 'ochre'], paradise: ['Pure mathematics', 'violet'], limits: ['Limits', 'red'] };
+  const GROUPS = { plants: ['Plants', 'green'], metabolism: ['Metabolism', 'ochre'], cells: ['Cells & genes', 'violet'], populations: ['Populations & evolution', 'red'], motion: ['Motion, control & pattern', 'blue'], maths: ['Shapes & numbers', 'blue'], soil: ['Soil', 'ochre'], paradise: ['Pure mathematics', 'violet'], limits: ['Limits', 'red'], society: ['Society', 'ochre'] };
   // Each lab has its own hand-written logo, site/assets/brand/labs/<key>.svg, made by tools/labs.py in chilperic.github.io.
   // A model has one subject (its group) and appears in every lab by method that it uses.
   const LABS = {
@@ -10,11 +10,12 @@
     populations: ['Evolution', 'How animals, people and genes spread, compete and disappear.'], motion: ['Motion', 'How things swing, fire, settle or never repeat.'], maths: ['Shapes', 'How a few rules and numbers make a landscape, a plane or a fern.'],
     soil: ['Soil', 'What water, heat, roots and bacteria do under your feet.'], paradise: ['Paradise', 'Pure mathematics, for the joy of it: infinity, and loops that cannot come off.'],
     limits: ['Limits', 'What can you know from inside? Shadows, rival stories, forecasts that people read, and a true sentence that no rule can reach.'],
+    society: ['Society', 'How people decide, stop listening, trust one another, and change their own genes.'],
     ode: ['ODE', 'Ordinary differential equations: say how fast things change, and the lab works out what follows.'], agents: ['Agents', 'Give each one a simple rule and watch what the crowd does.'], optimization: ['Optimization', 'Look for the best choice, and see why a search can miss it.'],
     chance: ['Chance', 'Run the same rules again and get a different story.'], patterns: ['Patterns', 'How order appears in space without a plan.'], learning: ['Learning', 'Let a method learn from a table, and test it on rows it has not seen.'],
     numbers: ['Numbers', 'Paste a table and ask what it says.'], own: ['Model', 'Write your own equations.'],
   };
-  const WAYS = { ode: null, agents: ['town', 'contacts', 'climb', 'families'], optimization: ['season', 'climb'], chance: ['birth-death', 'drift', 'families', 'fern', 'epidemic'], patterns: ['patterns', 'seeds', 'ball', 'town', 'fern'] };
+  const WAYS = { ode: null, agents: ['town', 'opinions', 'contacts', 'climb', 'families'], optimization: ['season', 'climb'], chance: ['birth-death', 'drift', 'families', 'fern', 'epidemic'], patterns: ['patterns', 'seeds', 'ball', 'town', 'fern'] };
   // q: allowed questions. main: [key, label, low, high, step]. scan: value changed first in "What if". out: quantities shown first.
   const all = ['time', 'settle', 'scan', 'matters', 'fit'], M = [
     { id: 'leaf', kind: 'leaf', group: 'plants', name: 'C₃ and C₄ leaves', ask: 'When does a C₄ leaf beat a C₃ leaf?', mine: 'leaf-model', intro: 'Three leaves with the same enzyme capacity share one sky. Heat, water and carbon are solved together.' },
@@ -38,6 +39,7 @@
     { id: 'drift', kind: 'drift', group: 'populations', name: 'Selection against chance', ask: 'How often does a good gene get lost?', intro: 'A new gene variant starts in one copy. Selection pushes it up; chance pushes it anywhere.' },
     { id: 'contacts', kind: 'contacts', group: 'populations', name: 'Who meets whom', ask: 'Whom should you vaccinate first?', intro: 'A few people know many others; most know few.' },
     { id: 'town', kind: 'town', group: 'populations', name: 'Neighbours', ask: 'How does a town split when nobody wants it to?', intro: 'Blue and yellow households live side by side. Each stays put if enough neighbours are like itself.' },
+    { id: 'ageing', kind: 'ageing', group: 'populations', name: 'Why bodies wear out', ask: 'Why do we grow old at all?', intro: 'Imagine bodies that never weaken. Accidents still happen, a few every year.' },
     { id: 'wild', kind: 'wild', group: 'populations', name: 'Boom and bust', ask: 'When does a simple population turn wild?', intro: 'Many animals leave many young. Many young leave too little food.' },
     { id: 'soak', kind: 'soak', group: 'soil', name: 'Rain on dry ground', ask: 'Where does the rain go?', intro: 'The same rain falls on sand, loam and clay.' },
     { id: 'warmth', kind: 'warmth', group: 'soil', name: 'Summer under the ground', ask: 'How deep does the summer reach?', intro: 'Heat needs time to travel down, and fades on the way.' },
@@ -60,6 +62,10 @@
     { id: 'rivals', kind: 'rivals', group: 'limits', name: 'Two stories, one curve', ask: 'Which of two good models is right?', intro: 'Something grows. Two laws explain the points, and only one of them made them.' },
     { id: 'forecast', kind: 'forecast', group: 'limits', name: 'A forecast people read', ask: 'Can a forecast come true once everybody knows it?', intro: 'You announce how many people will come tonight. They read it, and then they decide.' },
     { id: 'godel', kind: 'godel', group: 'limits', name: 'What no machine can say', ask: 'Can one set of rules say everything true?', intro: 'This machine prints sentences about itself, and it never prints a false one. Give it a sentence.' },
+    { id: 'vote', kind: 'vote', group: 'society', name: 'A vote that goes in circles', ask: 'Can a group want nothing clear when everybody in it does?', intro: 'A village has money for one thing: a park, a school or a road. Three groups of voters, each with its own order of wishes.' },
+    { id: 'opinions', kind: 'opinions', group: 'society', name: 'Who still listens to whom', ask: 'When does talking bring people together?', intro: 'Ninety people talk. Each moves to the middle of the opinions that are not too far from their own.' },
+    { id: 'trust', kind: 'trust', group: 'society', name: 'Kindness that pays', ask: 'When is it worth being kind first?', intro: 'Two people meet. Helping costs a little and gives the other more. Some always take. Others help first, and then answer in kind.' },
+    { id: 'milk', kind: 'milk', group: 'society', name: 'A habit that changed the genes', ask: 'Can a way of life rewrite the genes?', intro: 'Few adult mammals can digest milk. Then some people began to keep cattle.' },
   ];
   // What each model cannot tell, however well it runs. Shown under the answer.
   const BLIND = {
@@ -105,6 +111,11 @@
     'line': 'whether we are such creatures. It is a picture of a limit, not a proof that we have it.',
     'shadow': 'whether your own measurement is a good shadow. Real ones are noisy and short.',
     'rivals': 'whether a third law made the points. It compares only the stories it was given.',
+    'vote': 'which wish is the right one, or who was not allowed to vote.',
+    'opinions': 'why people hold an opinion. Money, power and good arguments are missing.',
+    'trust': 'whether kindness is good. It shows only when it pays.',
+    'milk': 'which genes and habits really met, or when. That takes bones, pots and DNA.',
+    'ageing': 'what death means to someone who knows about it.',
     'forecast': 'how real people react to a forecast. That needs a study of people.',
   };
   M.forEach((m) => { m.blind = BLIND[m.id]; });
