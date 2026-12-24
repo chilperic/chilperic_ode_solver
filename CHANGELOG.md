@@ -1,3 +1,9 @@
+## 95.1.0 — 24 December 2026
+
+- **Correction in Dialectic.** With feed exactly 1, the page said that the point in the middle does not hold and that the curves turn for ever. That was wrong: they come to rest there, only slower and slower. The usual test treats the rules as straight lines, and exactly on this border it says nothing. There are now three verdicts (holds, does not hold, cannot tell), and in the middle the bend of the curves decides. The check that the turning lasts now follows the curves ten times longer and compares the size of the swing.
+- The same page now says that the names of the opposites never enter the numbers.
+- New tests on both sides of the border and exactly on it.
+
 ## 95.0.0 — 24 December 2026
 
 - **The landscape is back** as the main map: every place is a lab, as before. New: every road starts at one of six deep questions. A question leads from place to place, one answer after the other, and its trail grows on the land. Each place also shows the questions that led there.
