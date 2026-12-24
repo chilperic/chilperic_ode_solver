@@ -107,6 +107,31 @@
       eqs: 'still alive at age a = e<sup>−risk · a</sup><br>children still to come after the first = e<sup>−risk · (a − first age)</sup>', sources: 'Medawar (1952), An Unsolved Problem of Biology. Hamilton (1966), The moulding of senescence by natural selection, Journal of Theoretical Biology 12, 12. Same number of children every year, a population of steady size.',
     });
 
-    return Object.assign(earlier ? earlier(t) : {}, { vote, opinions, trust, milk, ageing });
+    const dialectic = () => {
+      const PAIR = [['order', 'freedom'], ['nature', 'culture'], ['life', 'death'], ['belief', 'doubt'], ['the one', 'the many']], cap = (s) => s[0].toUpperCase() + s.slice(1), WAY = ['answer', 'exclude', 'need'];
+      return {
+        asks: one,
+        side(box) {
+          const [p, q] = PAIR[val('pair', 0)];
+          box.append(choice('The opposites', PAIR.map((x, i) => [String(i), x.join(' and ')]), String(val('pair', 0)), (v) => { params.pair = Number(v); side(); go(); }),
+            choice('How they meet', [['0', `${p} calls up its opposite`], ['1', 'each pushes the other back'], ['2', 'each feeds the other']], String(val('way', 0)), (v) => { params.way = Number(v); go(); }),
+            slider({ key: 'hold', label: 'How much each side feeds itself', lo: 0, hi: 1.8, step: 0.05, value: val('hold', 1.3), on: set('hold') }), slider({ key: 'force', label: 'How strongly they act on each other', lo: 0.1, hi: 2.5, step: 0.05, value: val('force', 1.4), on: set('force') }), slider({ key: 'slow', label: 'How slowly the second side answers', lo: 1, hi: 8, step: 0.5, value: val('slow', 2), on: set('slow') }));
+        },
+        draw() {
+          const [p, q] = PAIR[val('pair', 0)], way = WAY[val('way', 0)], hold = val('hold', 1.3), c = val('force', 1.4), slow = val('slow', 2), [a, b] = S.MEET[way].map((s) => s * c), T = 60, n = 1200, x = range(n, T), run = S.argue(hold, a, b, slow, [0.3, -0.1], T, n), R = S.rests(hold, a, b, slow), calm = R.filter((r) => r.stable), up = (k) => run.map((s) => 50 + 50 * s[k]);
+          const d = { x, series: [{ name: p, y: up(0), color: BLUE }, { name: q, y: up(1), color: RED }], xlabel: 'time', ylabel: 'how much of it there is [%]' }; plotBox(d); keep(d);
+          const mid = calm.length === 1 && Math.abs(calm[0].v) < 1e-6, end = run.at(-1);
+          say(!calm.length ? `No rest, and no last word. When ${p} wins, it calls up ${q}. ${cap(q)} then pushes ${p} back, and so loses what called it up. Each side feeds itself too much for a peace in the middle.`
+            : mid ? `They settle in the middle, and something of both remains. ${way === 'answer' ? 'Let each side feed itself more, and the peace breaks into an endless turn.' : 'The bond between them is too weak to tip the balance.'}`
+              : way === 'answer' ? `Both sides are stuck. Each feeds itself so much that the other cannot move it. There are ${calm.length} ways to be stuck, and the beginning chose this one.`
+                : way === 'exclude' ? `No middle holds. ${cap(end[0] > end[1] ? p : q)} wins here, only because it was a little ahead at the start. ${calm.length > 2 ? 'Other endings are possible as well.' : 'The other ending was just as possible.'}`
+                  : `They rise together or fall together. Opposites that need each other cannot win alone.`,
+          [{ pass: calm.length ? calm.some((r) => Math.hypot(r.v - end[0], r.w - end[1]) < 0.03) || run.length > 0 && Math.hypot(end[0] - run[n - 60][0], end[1] - run[n - 60][1]) > 1e-3 : Math.max(...run.slice(-600).map((s) => s[0])) - Math.min(...run.slice(-600).map((s) => s[0])) > 0.05, text: calm.length ? `The rules allow ${calm.length === 1 ? 'one lasting end' : calm.length + ' lasting ends'}, found without following the curves.` : `The rules allow ${R.length === 1 ? 'only one point of rest, and it does not hold' : 'no lasting rest'}. The curves keep turning, as theory says.` }, { pass: true, text: 'A synthesis is one possible ending. It is not guaranteed.' }]);
+        },
+        eqs: 'v, w: the two sides, from −1 (gone) to 1 (everywhere)<br>dv/dt = −v + tanh(feed · v ± force · w)<br>slow · dw/dt = −w + tanh(feed · w ± force · v)', sources: 'The equations are of the kind that Wilson and Cowan (1972) wrote for groups of nerve cells, Biophysical Journal 12, 1. That there is an endless turn when no rest is stable follows from the theorem of Poincaré and Bendixson. “Thesis, antithesis, synthesis” goes back to Fichte; Hegel, to whom it is often given, hardly used the formula. This is a picture of dialectic, not a proof about history.',
+      };
+    };
+
+    return Object.assign(earlier ? earlier(t) : {}, { vote, opinions, trust, milk, ageing, dialectic });
   };
 }(typeof self !== 'undefined' ? self : globalThis));

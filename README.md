@@ -6,7 +6,7 @@ Draw what you think will happen. Then let a mathematical model of a living syste
 | Page | What it is for |
 | --- | --- |
 | `index.html` | Eight questions. You draw the curve first; the model draws its own; one paragraph says why. |
-| `models.html` | Eighteen labs, each with its own logo; behind them 48 models, each opened by one question. |
+| `models.html` | Eighteen labs, each with its own logo; behind them 49 models, each opened by one question. |
 | `questions.html` | Seven big questions and nine sciences at one round table, with models to try. |
 | `sciences.html` | Which science contains which, and one bridge between every two of the nine. |
 | `shore.html` | Known, not yet known, never knowable, nobody can tell: twelve questions to sort. |

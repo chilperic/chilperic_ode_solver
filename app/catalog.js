@@ -65,6 +65,7 @@
     { id: 'vote', kind: 'vote', group: 'society', name: 'A vote that goes in circles', ask: 'Can a group want nothing clear when everybody in it does?', intro: 'A village has money for one thing: a park, a school or a road. Three groups of voters, each with its own order of wishes.' },
     { id: 'opinions', kind: 'opinions', group: 'society', name: 'Who still listens to whom', ask: 'When does talking bring people together?', intro: 'Ninety people talk. Each moves to the middle of the opinions that are not too far from their own.' },
     { id: 'trust', kind: 'trust', group: 'society', name: 'Kindness that pays', ask: 'When is it worth being kind first?', intro: 'Two people meet. Helping costs a little and gives the other more. Some always take. Others help first, and then answer in kind.' },
+    { id: 'dialectic', kind: 'dialectic', group: 'society', name: 'Dialectic', ask: 'What happens when opposites act on each other?', intro: 'A thesis calls up its opposite. Do they make peace, does one win, or do they turn for ever? It depends on how they are tied together.' },
     { id: 'milk', kind: 'milk', group: 'society', name: 'A habit that changed the genes', ask: 'Can a way of life rewrite the genes?', intro: 'Few adult mammals can digest milk. Then some people began to keep cattle.' },
   ];
   // What each model cannot tell, however well it runs. Shown under the answer.
@@ -114,6 +115,7 @@
     'vote': 'which wish is the right one, or who was not allowed to vote.',
     'opinions': 'why people hold an opinion. Money, power and good arguments are missing.',
     'trust': 'whether kindness is good. It shows only when it pays.',
+    'dialectic': 'what the two sides mean, or which of them is right.',
     'milk': 'which genes and habits really met, or when. That takes bones, pots and DNA.',
     'ageing': 'what death means to someone who knows about it.',
     'forecast': 'how real people react to a forecast. That needs a study of people.',

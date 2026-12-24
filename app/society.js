@@ -41,7 +41,18 @@
   /* ── Why bodies wear out. The same risk of death every year, children from `from` on ── */
   const alive = (risk, age) => Math.exp(-risk * age), ahead = (risk, from, age) => (age <= from ? 1 : Math.exp(-risk * (age - from)));
 
-  const api = { ORDERS, duel, count, circles, talk, crowd, camps, payoff, needed, spread, milk, able, alive, ahead };
+  /* ── Dialectic. Two opposites v and w between −1 (gone) and 1 (everywhere):
+   * dv/dt = −v + tanh(hold·v + a·w), slow·dw/dt = −w + tanh(hold·w + b·v). hold: how much a side feeds itself; a, b: what the other side does to it ── */
+  const MEET = { answer: [-1, 1], exclude: [-1, -1], need: [1, 1] };
+  const pull = (hold, a, b, slow) => ([v, w]) => [-v + Math.tanh(hold * v + a * w), (-w + Math.tanh(hold * w + b * v)) / slow];
+  function argue(hold, a, b, slow, start, T, n) { const f = pull(hold, a, b, slow), h = T / n, out = [start]; let x = start; const go = (k, d) => [x[0] + d * k[0], x[1] + d * k[1]]; for (let i = 0; i < n; i += 1) { const p = f(x), q = f(go(p, h / 2)), r = f(go(q, h / 2)), s = f(go(r, h)); x = [0, 1].map((j) => x[j] + h * (p[j] + 2 * q[j] + 2 * r[j] + s[j]) / 6); out.push(x); } return out; }
+  /* every place where both sides can rest, by scanning one side: w follows from v, because atanh(v) = hold·v + a·w */
+  function rests(hold, a, b, slow) {
+    const w = (v) => (Math.atanh(v) - hold * v) / a, g = (v) => -w(v) + Math.tanh(hold * w(v) + b * v), N = 40001, out = []; let v0 = -1 + 1e-9, g0 = g(v0);
+    for (let i = 1; i < N; i += 1) { const v1 = Math.tanh(-10.7 + 21.4 * i / (N - 1)), g1 = g(v1); if (g0 === 0 || g0 * g1 < 0) { let lo = v0, hi = v1; for (let k = 0; k < 60; k += 1) { const m = (lo + hi) / 2; if (g(lo) * g(m) <= 0) hi = m; else lo = m; } const v = (lo + hi) / 2, y = w(v), sv = 1 - v * v, sy = 1 - y * y, tr = -1 + hold * sv + (-1 + hold * sy) / slow, det = ((-1 + hold * sv) * (-1 + hold * sy) - a * b * sv * sy) / slow; if (!out.some((o) => Math.abs(o.v - v) < 1e-6)) out.push({ v, w: y, stable: tr < 0 && det > 0 }); } v0 = v1; g0 = g1; }
+    return out;
+  }
+  const api = { MEET, argue, rests, ORDERS, duel, count, circles, talk, crowd, camps, payoff, needed, spread, milk, able, alive, ahead };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.FokoSociety = api;
 }(typeof self !== 'undefined' ? self : globalThis));

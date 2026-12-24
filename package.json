@@ -1,6 +1,6 @@
 {
   "name": "fokolab-integrated-update",
-  "version": "91.0.0",
+  "version": "92.0.0",
   "private": true,
   "description": "Static FokoLab application; Node is used only for optional developer verification.",
   "scripts": {
