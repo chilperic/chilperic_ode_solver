@@ -1,10 +1,10 @@
 {
   "name": "fokolab-integrated-update",
-  "version": "89.0.0",
+  "version": "93.0.0",
   "private": true,
   "description": "Static FokoLab application; Node is used only for optional developer verification.",
   "scripts": {
-    "test": "node tests/preservation-regression.mjs && node tests/additive-smoke.mjs && node tests/stiff-solver.mjs && node tests/ask-cards.mjs && node tests/leaf-c3c4.mjs && node tests/app-ops.mjs && node tests/app-special.mjs && node tests/app-more.mjs && node tests/app-deep.mjs && node tests/app-limits.mjs && node tests/app-live.mjs && node tests/app-data.mjs && node tests/app-guesses.mjs",
+    "test": "node tests/preservation-regression.mjs && node tests/additive-smoke.mjs && node tests/stiff-solver.mjs && node tests/ask-cards.mjs && node tests/leaf-c3c4.mjs && node tests/app-ops.mjs && node tests/app-special.mjs && node tests/app-more.mjs && node tests/app-deep.mjs && node tests/app-limits.mjs && node tests/app-society.mjs && node tests/app-logic.mjs && node tests/app-live.mjs && node tests/app-data.mjs && node tests/app-guesses.mjs",
     "test:python": "python3 tests/python_comparison.py",
     "test:browser": "node tests/app-browser.mjs"
   },
