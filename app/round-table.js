@@ -14,7 +14,7 @@
       computing: 'Give me a claim and a way to check it. Checking can be much easier than finding.',
       anthropology: 'Other people have sorted the world differently, and found their way in it.',
       biology: 'Our senses were shaped to keep us alive, not to show us everything.' },
-    need: 'Logic shows how far proof can reach. Measurement shows what survives a test. Social science asks who was heard before the test began. Leave one out, and you may be sure of something wrong.', tries: ['godel', 'rivals'], open: 'Is there anything that stays true in every frame, or only in the frames we can imagine?' },
+    need: 'Logic shows how far proof can reach. Measurement shows what survives a test. Social science asks who was heard before the test began. Leave one out, and you may be sure of something wrong.', tries: ['godel', 'rivals'], dig: [['How do we know that something is true?', 'We check it.'], ['How do we know that the check is good?', 'It worked before, and it agrees with other checks.'], ['Why trust what worked before?', 'Because trusting it has worked so far.']], ends: ['circle', 'We use experience to defend learning from experience. David Hume saw this circle in the 1700s, and nobody has fully left it since.'], open: 'Is there anything that stays true in every frame, or only in the frames we can imagine?' },
     { id: 'morals', ask: 'Where do right and wrong come from?', short: 'Right and wrong', say: {
       maths: 'If two will meet again often enough, being kind first can pay.',
       philosophy: 'From what is, alone, no “you should” follows.',
@@ -25,7 +25,7 @@
       computing: 'A machine follows a rule. Somebody had to choose the rule.',
       anthropology: 'Rules differ from place to place. Rules about hurting others turn up again and again.',
       biology: 'Pain is much older than people. Some animals even comfort one another.' },
-    need: 'Morals are made by people, but that does not make them arbitrary. A bridge is made by people too, and it falls if it ignores the load. Perhaps pain is part of the load that morals must carry.', tries: ['trust', 'town'], open: 'If nobody could feel pain, would anything still be wrong?' },
+    need: 'Morals are made by people, but that does not make them arbitrary. A bridge is made by people too, and it falls if it ignores the load. Perhaps pain is part of the load that morals must carry.', tries: ['trust', 'town'], dig: [['Why should I not hurt you?', 'Because it hurts me.'], ['Why should your pain count for me?', 'Because yours counts for you, and I am not so different.'], ['Why treat alike what is alike?', 'Try to argue about it without already doing it.']], ends: ['start', 'Here you stand on an axiom. You can accept it or refuse it. You cannot prove it from something deeper.'], open: 'If nobody could feel pain, would anything still be wrong?' },
     { id: 'death', ask: 'What does death do to the living?', short: 'Death', say: {
       maths: 'Give everybody the same risk each year. Nobody lives for ever, and yet no age is the last.',
       philosophy: 'Epicurus said that where death is, we are not. Then what is it that we fear?',
@@ -36,7 +36,7 @@
       computing: 'A copy can outlive its machine. Would you call that surviving?',
       anthropology: 'Almost everywhere, the living do something for their dead.',
       biology: 'Selection hardly sees what happens after most children are born. So bodies wear out, and nobody planned it.' },
-    need: 'Biology can explain why a body ends. It cannot explain why we sing at a grave. A stone is not dead, because it never lived: death came into the world with life, and its meaning came with us.', tries: ['ageing', 'birth-death'], open: 'Would we love in the same way if we had endless time?' },
+    need: 'Biology can explain why a body ends. It cannot explain why we sing at a grave. A stone is not dead, because it never lived: death came into the world with life, and its meaning came with us.', tries: ['ageing', 'birth-death'], dig: [['Why do we fear death?', 'Because almost everything we care about needs a tomorrow.'], ['Would endless tomorrows help?', 'Then nothing would have to be done today.'], ['So does the end give life its value?', 'Perhaps a part of it. But nobody calls a life better because it was cut short.']], ends: ['start', 'Here you have to choose where to begin: is life good because it ends, or although it ends?'], open: 'Would we love in the same way if we had endless time?' },
     { id: 'nature', ask: 'Is it nature or culture?', short: 'Nature and culture', say: {
       maths: 'When two causes multiply, “which one did more?” has no answer.',
       philosophy: 'The word to doubt is “or”.',
@@ -47,7 +47,7 @@
       computing: 'Some messages travel in genes, others in words. Words can cross the world in a day.',
       anthropology: 'I have looked for people without a culture. There are none.',
       biology: 'Where people kept cattle, many adults came to digest milk. The habit changed the genes.' },
-    need: 'Culture is not paint on top of nature. It is part of the world that selects. Genes and habits change each other, at very different speeds, and it takes both kinds of science to see it.', tries: ['milk', 'drift'], open: 'What would be left of you without everything you learned from others?' },
+    need: 'Culture is not paint on top of nature. It is part of the world that selects. Genes and habits change each other, at very different speeds, and it takes both kinds of science to see it.', tries: ['milk', 'drift'], dig: [['Why do you speak?', 'My genes gave me a throat, and a brain that learns.'], ['Why this language?', 'Because people around me spoke it.'], ['Why did people speak at all?', 'Probably because it helped those who could, and they had children.']], ends: ['circle', 'Genes made room for words, and words changed which genes did well. This circle has turned for a very long time.'], open: 'What would be left of you without everything you learned from others?' },
     { id: 'together', ask: 'Can many wills become one?', short: 'Deciding together', say: {
       maths: 'A majority can prefer A to B, B to C, and C to A, all at once.',
       philosophy: 'What everybody wants and what is good for everybody: are they the same?',
@@ -58,7 +58,7 @@
       computing: 'Everyone follows a small rule, and the crowd does something that nobody chose.',
       anthropology: 'Some communities talk until nobody objects any more. It takes long, and it can hold.',
       biology: 'A swarm of bees picks its new home when enough scouts agree on one place.' },
-    need: 'Mathematics shows that no way of counting is innocent. Politics and sociology show who gains by each of them. A fair decision needs the proof, and it needs the history.', tries: ['vote', 'opinions', 'town'], open: 'Can a group want something that none of its members wants?' },
+    need: 'Mathematics shows that no way of counting is innocent. Politics and sociology show who gains by each of them. A fair decision needs the proof, and it needs the history.', tries: ['vote', 'opinions', 'town'], dig: [['Who should decide?', 'The majority.'], ['Who decided that the majority decides?', 'An earlier agreement.'], ['And who decided how to agree on that?', 'An agreement before it.']], ends: ['stairs', 'Every rule for deciding needs a rule before it. Somewhere people simply began, and others went along.'], open: 'Can a group want something that none of its members wants?' },
     { id: 'mind', ask: 'What is it like to be you?', short: 'Consciousness', say: {
       maths: 'A thing can contain a full description of itself without falling into an endless loop.',
       philosophy: 'There are two questions here: what it is to feel, and what it is to know that you feel.',
@@ -69,7 +69,7 @@
       computing: 'A short program can print its own code. Nobody thinks that it feels anything.',
       anthropology: 'Not everybody draws the border of the self where you draw it.',
       biology: 'An octopus learns and explores with a brain built very differently from yours.' },
-    need: 'From outside we can measure what goes along with a feeling. From inside there is the feeling itself. No science at this table has yet shown how to get from one to the other.', tries: ['line', 'shadow', 'nerve'], open: 'Does a self begin with feeling, or with knowing that one feels?' },
+    need: 'From outside we can measure what goes along with a feeling. From inside there is the feeling itself. No science at this table has yet shown how to get from one to the other.', tries: ['line', 'shadow', 'nerve'], dig: [['How do you know that you feel?', 'I notice it.'], ['Who notices?', 'I do.'], ['And who notices the one who notices?', 'I again, one step later.']], ends: ['stairs', 'Either the stairs end in a feeling that needs no witness, or they never end.'], open: 'Does a self begin with feeling, or with knowing that one feels?' },
     { id: 'society', ask: 'Can we know people the way we know planets?', short: 'Knowing society', say: {
       maths: 'If people react without sudden jumps, some forecast can come true even after everybody has read it.',
       philosophy: 'To explain an act from outside and to understand it from inside are two jobs.',
@@ -80,9 +80,11 @@
       computing: 'I may guess what you will click. That does not mean I know why.',
       anthropology: 'Live there for a year before you explain it.',
       biology: 'We too study things with a history. No two cases are quite the same.' },
-    need: 'A model makes an idea about society clear enough to be wrong. Social science reminds the model that its categories have a history, and that the people in it can read.', tries: ['forecast', 'opinions'], open: 'Can a theory of society stay true once society knows it?' },
+    need: 'A model makes an idea about society clear enough to be wrong. Social science reminds the model that its categories have a history, and that the people in it can read.', tries: ['forecast', 'opinions'], dig: [['Why do people follow a rule?', 'Because others follow it.'], ['Why do the others?', 'Because they expect the rest to do so.'], ['And if everybody stopped expecting it?', 'Then the rule would soon be gone. Money works like that too.']], ends: ['circle', 'A circle that holds itself up. It is made of nothing but expectations, and still you can lean on it.'], open: 'Can a theory of society stay true once society knows it?' },
   ];
-  const api = { SEATS, QUESTIONS };
+  /* Ask “why?” long enough and you reach one of three places (the old trilemma of Agrippa) */
+  const ENDS = { start: 'You have reached a starting point.', circle: 'You have reached a circle.', stairs: 'You have reached stairs without an end.' };
+  const api = { SEATS, QUESTIONS, ENDS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.FokoTable = api;
   if (typeof document === 'undefined' || !document.getElementById('table')) return;
@@ -95,6 +97,10 @@
   };
   const read = () => show(QUESTIONS.find((q) => q.id === location.hash.slice(1)) || QUESTIONS[0]);
   picks.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', '#' + a.id); read(); }));
+  document.querySelectorAll('.dig').forEach((d) => { // one step further down with every click
+    const steps = [...d.querySelectorAll('.step')], b = d.querySelector('button'), end = d.querySelector('.end'); let n = 0;
+    b.addEventListener('click', () => { if (n < steps.length) { steps[n].hidden = false; n += 1; b.textContent = n < steps.length ? 'Deeper' : 'And the last level?'; return; } end.hidden = false; b.hidden = true; });
+  });
   seats.forEach((b) => b.addEventListener('click', () => speak(b.dataset.seat)));
   addEventListener('hashchange', read); read();
 }(typeof self !== 'undefined' ? self : globalThis));
