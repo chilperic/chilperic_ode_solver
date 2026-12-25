@@ -1,3 +1,44 @@
+## 95.1.0 — 24 December 2026
+
+- **Correction in Dialectic.** With feed exactly 1, the page said that the point in the middle does not hold and that the curves turn for ever. That was wrong: they come to rest there, only slower and slower. The usual test treats the rules as straight lines, and exactly on this border it says nothing. There are now three verdicts (holds, does not hold, cannot tell), and in the middle the bend of the curves decides. The check that the turning lasts now follows the curves ten times longer and compares the size of the swing.
+- The same page now says that the names of the opposites never enter the numbers.
+- New tests on both sides of the border and exactly on it.
+
+## 95.0.0 — 24 December 2026
+
+- **The landscape is back** as the main map: every place is a lab, as before. New: every road starts at one of six deep questions. A question leads from place to place, one answer after the other, and its trail grows on the land. Each place also shows the questions that led there.
+- **Through time** (`time.html`): the same questions as a long timeline with 62 answers in ten ages. New are the golden age of mathematics (Euler, Galois, Riemann, Hilbert, Noether, Grothendieck, Wiles), zero in India, relativity and the atom, DNA, gene scissors, protein folding, the printing press, the internet, the web, social media, deep learning, machines that talk, and the vaccines of 2020.
+- Two new questions: “Is mathematics found or invented?” and “Can a machine think?”. Every answer on the land links to its moment in time, and back.
+- `tools/bigmap.py` draws the land (`app/map.svg`), `tools/rivermap.py` the timeline (`app/time.svg`).
+
+## 94.0.0 — 24 December 2026
+
+- **A new map.** The start page begins with four old questions: What moves the world? What can I know? What is alive? How shall we live together? Each is the source of a river that runs through time. Along it stand 32 answers, from notches in a bone to a switch built from genes. Each one raises the next question, some were wrong, and every one can be tried. The rivers end in what nobody knows yet.
+- A slider and “Let time run” show what was known in which year. The scale is stretched where much happened.
+- Every lab has its place on a river. The data are in `app/rivers.js`; `tools/rivermap.py` in the repository chilperic.github.io draws them. The old landscape and its five trails are gone.
+
+## 93.1.0 — 24 December 2026
+
+- Audit. The workshop now reads ordinary English: “if a, b”, “b if a”, “only if”, “if and only if”, “unless”, “it does not rain”, “isn’t”. Before, such sentences were taken as one piece and the answer could mislead. It also says when a word such as “all” or “nobody” is beyond it.
+- Wording: one voting sentence claimed more than Arrow’s theorem says; the check under “Where to draw the border” was only true for wide borders; the map shows many ways to model life, not all.
+- On phones the menu fits in one line. Flags on the shore no longer cover its label.
+
+## 93.0.0 — 24 December 2026
+
+- **When to stop**: a room about reasoning on reasoning, with two models, `border` and `stopping`. 51 models.
+
+## 92.0.0 — 24 December 2026
+
+- **When opposites meet** (`dialectic`): two opposites that act on each other settle, exclude each other or turn for ever.
+
+## 91.0.0 — 24 December 2026
+
+- Questions has rooms: who contains whom, what can be known, and a workshop for arguments. “But why?” ladders at the round table.
+
+## 90.0.0 — 24 December 2026
+
+- **A round table for big questions**, and the Society lab with vote, opinions, trust, milk; `ageing` in Evolution.
+
 ## 89.0.0 — 23 December 2026
 
 - New lab **Limits**: what can be known from inside. It has its own logo and Gödel's island on the map.

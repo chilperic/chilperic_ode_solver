@@ -11,7 +11,7 @@
   const B = {
     'maths philosophy': ['Logic', 'What follows from what, whatever the words mean?', 'godel'], 'maths physics': ['Symmetry', 'Emmy Noether showed it in 1918: if a law of motion stays the same under a smooth change, something is conserved.'],
     'maths sociology': ['Networks', 'Why do a few unlikely friendships make a large world small?', 'contacts'], 'maths statistics': ['Probability', 'How much can chance do all by itself?', 'birth-death'],
-    'maths politics': ['Voting theory', 'With three or more choices, every way of counting votes breaks some simple rule of fairness.', 'vote'], 'maths computing': ['Computability', 'Some questions are perfectly clear, and still no program can answer them all.', 'godel'],
+    'maths politics': ['Voting theory', 'With three or more choices, every way of adding up rankings breaks some simple rule of fairness.', 'vote'], 'maths computing': ['Computability', 'Some questions are perfectly clear, and still no program can answer them all.', 'godel'],
     'maths anthropology': ['Kinship', 'In 1949 the mathematician André Weil wrote the marriage rules of an Australian people as algebra.'], 'maths biology': ['Patterns', 'Can two substances that spread draw the spots on a fish?', 'patterns'],
     'philosophy physics': ['Time', 'Is the past as real as this moment?'], 'philosophy sociology': ['Made by people, true for all?', 'A fact is found by some people, in some place. How can it hold for everybody?'],
     'philosophy statistics': ['Learning from the past', 'The sun has risen every day so far. What exactly does that tell you about tomorrow?', 'rivals'], 'philosophy politics': ['Justice', 'Which rules would you choose if you did not know who you were going to be?', 'trust'],

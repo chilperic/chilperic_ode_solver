@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "portrait_source": "assets/profile-chilperic.webp",
   "portrait_sha256": "82831d92a306952f303010b43faeeaee763f2ce283e443b40feeb1cbfded0fd3",
   "portrait_changes": "Lossless format conversion and proportional PDF placement only; no retouching or cropping.",
@@ -8,7 +8,7 @@
       "id": "industry_cv",
       "photo": false,
       "pages": 3,
-      "pdf_sha256": "0f9bfb375511502738a132ffcb82dca16daf7dae19887781a1ac12b174f132fc",
+      "pdf_sha256": "26a6fdfd6433fa0ce5799451ad2c98d36ecda00186d533cdbd7c8334cd68d1e3",
       "source_sha256": "274522df16c00ff8170ba345b0513b9b2c67e53e65b1e2a322c478f7e9f4240d",
       "href": "cv/industry_cv.pdf"
     },
@@ -16,7 +16,7 @@
       "id": "industry_cv_with_photo",
       "photo": true,
       "pages": 3,
-      "pdf_sha256": "81f5df27d5ef47baaab3bf996d66dcff68ff619d3383de0fcbc2fc4cfa0a00c7",
+      "pdf_sha256": "29063865af388ec0a7a1f6cac3366499cc32da70dd11bd2f5518fdea9893096e",
       "source_sha256": "6845eeed0cd75cda1bed269b0a39c30f88e6efbaefd80e1cca74f657b0bd26f8",
       "href": "cv/industry_cv_with_photo.pdf"
     },
@@ -24,7 +24,7 @@
       "id": "academic_cv",
       "photo": false,
       "pages": 4,
-      "pdf_sha256": "492b92337b4dcdafc5e10421ab434088a026d35a6889c19a1e71d6e3fe355fe4",
+      "pdf_sha256": "60df6d83b1fe3686aaeff8fb41beb9f55beb93d873f9d96c3ed733555b64f173",
       "source_sha256": "75ebc34b8b1a4ec300857b616079b17f889af36d6914c16d36ca100dac81e99b",
       "href": "cv/academic_cv.pdf"
     },
@@ -32,7 +32,7 @@
       "id": "academic_cv_with_photo",
       "photo": true,
       "pages": 4,
-      "pdf_sha256": "6edb219c442c8ee1266cfd4cdd1e0029cb544b1e0712610ed2f16bc931e7876e",
+      "pdf_sha256": "ec8a9c2cf6ed2fa4bdc3846189e4cdc52a7af0c69e8fd61c6054d6a7609cf14b",
       "source_sha256": "25d013c21be7db261a94f40f31714a6a4d917aa788d4958057d090e6da2df0b0",
       "href": "cv/academic_cv_with_photo.pdf"
     },
@@ -40,7 +40,7 @@
       "id": "industry_cv_german",
       "photo": false,
       "pages": 3,
-      "pdf_sha256": "31758eb3debf54ad19db938f7d8084db2fe73ab82def306af3de389196f8266c",
+      "pdf_sha256": "94d2e02a4fca8ccb65346651c50d752f3b0f6c0e101ae4403f6f2eee05dfd425",
       "source_sha256": "ed8871d3eb2c357d038f3fc79272c300369dbb3db3b69213aa39c2e541c685a8",
       "href": "cv/industry_cv_german.pdf"
     },
@@ -48,15 +48,15 @@
       "id": "industry_cv_german_with_photo",
       "photo": true,
       "pages": 3,
-      "pdf_sha256": "d42972df4371dddff64a0b35f6dff905e9c2a3400751da85965895c2e18c5ad1",
+      "pdf_sha256": "bb8a3976b891f15a53ea2e51a2b52f4482795d1f0238779b45db3cd5a9f73d14",
       "source_sha256": "ab5116615038a76ee9bbbc8350cfb982d379d33a1abdd15d3e36c6a26f86c024",
       "href": "cv/industry_cv_german_with_photo.pdf"
     }
   ],
   "shared_sources_sha256": {
     "notebookcv.sty": "d61b4c9b3e582624873e4cc407f2dff781d47d6a30daad543011f2a9efa05981",
-    "cv-english.tex": "9c93a3cea9b4dc664332a92f6fb47e048f617bf601c9ad1d7e5aa476b07d19cf",
-    "cv-german.tex": "97dbe2c56feb0ecc3e216d82796fdd79eae4c65ecfe14491884e58ba5b90a963",
+    "cv-english.tex": "6cf634ee2dd392efa06aa804ccd552959e5f4ddb6c822740af8106deaf3cf3c8",
+    "cv-german.tex": "4eae08708a3dd283e92c7b703753fe90e9c6edfee08ed27b155875f63dd76505",
     "scales.pdf": "978ea6e02123c1cf9a391580745006b0805a76d730ffed527152783589c92580",
     "profile_photo.png": "0992abd38c68c4578141a8513755fc47b66b2402f1d4032bfddf34a65dda4ceb",
     "icons/book.pdf": "05f64371a1cecc1f4e2f3d95a6afa6febc8614429d483f770fdeea89f79af17c",

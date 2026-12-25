@@ -23,7 +23,7 @@
 
   const $ = (id) => document.getElementById(id), el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }, NS = 'http://www.w3.org/2000/svg';
   // where the flags stand in the drawing (tools/table.py): three to four for each place
-  const SPOT = { known: [[190, 150], [270, 118], [120, 118]], yet: [[505, 226], [560, 262]], never: [[650, 280], [730, 224], [812, 268], [900, 230]], fog: [[640, 92], [760, 70], [880, 100]] }, used = { known: 0, yet: 0, never: 0, fog: 0 };
+  const SPOT = { known: [[190, 150], [270, 118], [120, 118]], yet: [[505, 226], [560, 262]], never: [[650, 280], [730, 224], [812, 268], [900, 230]], fog: [[650, 128], [770, 134], [890, 126]] }, used = { known: 0, yet: 0, never: 0, fog: 0 };
   const picks = [...document.querySelectorAll('[data-place]')]; let n = 0, right = 0;
   const flag = (k, i) => { const [x, y] = SPOT[k][used[k]++], g = document.createElementNS(NS, 'g'), c = { known: '#1f6a57', yet: '#005a9d', never: '#822e88', fog: '#51626f' }[k]; g.setAttribute('transform', `translate(${x} ${y})`); g.setAttribute('class', 'flag'); g.innerHTML = `<path d="M0 0V-52" stroke="#192c3a" stroke-width="4" stroke-linecap="round"/><path d="M2 -52L42 -43L2 -29Z" fill="${c}"/><text x="13" y="-37" font-size="17" font-weight="700" fill="#fff">${i + 1}</text>`; $('shore').append(g); };
   const ask = () => { $('s-ask').textContent = ASK[n][0]; $('s-no').textContent = `${n + 1} of ${ASK.length}`; $('s-after').hidden = true; $('s-pick').hidden = false; };

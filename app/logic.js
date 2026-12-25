@@ -9,8 +9,27 @@
   /* ── Reading ── */
   const LATER = /^(that|which|who|when|whether|what|because)$/i; // a “not” after these words belongs to a smaller sentence inside
   const clean = (s) => s.replace(/[.,;:!?“”"]/g, ' ').replace(/\s+/g, ' ').trim();
+  /* Ordinary English, turned into “if … then”: “if a, b”, “b if a”, “a only if b”, “a if and only if b”, “a unless b”, and short forms such as “isn’t” */
+  const ASKING = /\b(wonder|wonders|know|knows|ask|asks|see|check|as|even)$/i;
+  const thirdPerson = (v) => (v === 'have' ? 'has' : /(s|x|z|ch|sh|o)$/.test(v) ? v + 'es' : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + 'ies' : v + 's');
+  function plain(text) {
+    let s = String(text).trim().replace(/’/g, "'").replace(/\bwon't\b/gi, 'will not').replace(/\b(is|are|was|were|does|do|did)n't\b/gi, '$1 not'), m;
+    if (!/[()]/.test(s)) {
+      if ((m = /^(.+?),? if and only if (.+)$/i.exec(s))) return `(if (${plain(m[1])}) then (${plain(m[2])})) and (if (${plain(m[2])}) then (${plain(m[1])}))`;
+      if ((m = /^unless ([^,]+), (.+)$/i.exec(s))) return `if not (${plain(m[1])}) then (${plain(m[2])})`;
+      if (!/^if\b/i.test(s) && !/\bthen\b/i.test(s)) {
+        if ((m = /^(.+?),? only if (.+)$/i.exec(s))) return `if (${plain(m[1])}) then (${plain(m[2])})`;
+        if ((m = /^(.+?),? unless (.+)$/i.exec(s))) return `if not (${plain(m[2])}) then (${plain(m[1])})`;
+        if ((m = /^(.+?),? if (.+)$/i.exec(s)) && !ASKING.test(m[1])) return `if (${plain(m[2])}) then (${plain(m[1])})`;
+      }
+      if (/^if\b/i.test(s) && !/\bthen\b/i.test(s) && (m = /^if ([^,]+), (.+)$/i.exec(s))) return `if ${plain(m[1])} then ${plain(m[2])}`;
+    }
+    return s;
+  }
+  /* words that say something about many things at once; a sentence with such a word is taken as one piece */
+  const many = (text) => (/\b(all|every|everybody|everyone|each|some|somebody|someone|no|none|nobody|never|always|most|did not|didn't)\b/i.exec(String(text)) || [null])[0];
   function read(text) {
-    const s = clean(text), bad = (m) => { throw new Error(m); }; if (!s) bad('This line is empty.');
+    const s = clean(plain(text)), bad = (m) => { throw new Error(m); }; if (!s) bad('This line is empty.'); if (/^unless\b/i.test(s)) bad('Put a comma after the first part: “unless …, …”.');
     const cut = (words, w) => { let depth = 0, inside = 0; for (let i = 0; i < words.length; i += 1) { const x = words[i].toLowerCase(); if (x === '(') inside += 1; if (x === ')') inside -= 1; if (inside < 0) bad('A bracket is missing.'); if (inside) continue; if (w === 'then') { if (x === 'if') depth += 1; if (x === 'then') { depth -= 1; if (!depth) return i; } } else if (x === w) return i; } if (inside) bad('A bracket is missing.'); return -1; };
     const go = (words) => {
       if (!words.length) bad('Something is missing in this sentence.');
@@ -25,6 +44,8 @@
       const n = words.findIndex((w, i) => i && !words.slice(0, i).some((v) => LATER.test(v)) && w.toLowerCase() === 'not' && /^(is|am|are|was|were|can|will)$/i.test(words[i - 1])); // “it is not cold” is the opposite of “it is cold”
       if (n > 0) return neg(go(words.filter((_, i) => i !== n)));
       const c = words.findIndex((w) => /^(cannot|can't)$/i.test(w)); if (c > 0) return neg(go(words.map((w, i) => (i === c ? 'can' : w))));
+      const d = words.findIndex((w, i) => i && !words.slice(0, i).some((v) => LATER.test(v)) && /^(do|does)$/i.test(w) && /^not$/i.test(words[i + 1] || '') && words[i + 2]); // “it does not rain” is the opposite of “it rains”
+      if (d > 0) return neg(go(words.slice(0, d).concat(/^does$/i.test(words[d]) ? thirdPerson(words[d + 2].toLowerCase()) : words[d + 2], words.slice(d + 3))));
       const say = words.join(' '); return { t: 'atom', k: say.toLowerCase(), say: /^(I|I'm)\b/.test(say) ? say : say[0].toLowerCase() + say.slice(1) };
     };
     return go(s.replace(/[()]/g, ' $& ').trim().split(/\s+/));
@@ -97,7 +118,7 @@
   /* A world in words: what is so, and what is not */
   const tell = (w, list) => [...atoms(list)].map(([k, s]) => ({ say: s, so: w[k] }));
 
-  const api = { MOST, read, say, sentence, atoms, holds, worlds, judge, steps, tell, neg };
+  const api = { MOST, read, many, say, sentence, atoms, holds, worlds, judge, steps, tell, neg };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.FokoLogic = api;
 }(typeof self !== 'undefined' ? self : globalThis));
