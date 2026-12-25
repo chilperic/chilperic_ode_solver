@@ -21,7 +21,7 @@ EDITIONS = ["industry_cv", "industry_cv_with_photo", "academic_cv", "academic_cv
             "industry_cv_german", "industry_cv_german_with_photo"]
 SUPPORT = ["notebookcv.sty", "cv-english.tex", "cv-german.tex", "scales.pdf", "profile_photo.png"]
 SUPPORT += sorted(f"icons/{p.name}" for p in (SRC / "icons").glob("*.pdf"))
-UPDATED = "2026-12-24"
+UPDATED = "2026-12-25"
 
 
 def compile_tex(name, out):
